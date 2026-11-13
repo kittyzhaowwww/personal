@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wind River Dashboard</title>
+<!--
+  Wind River competitive marketing dashboard (standalone)
+  ------------------------------------------------------
+  Files: index.html (this page) + data.json (all numbers and text).
+  - Host both files in the same folder (GitHub Pages, Netlify, S3, any web server).
+  - To update numbers, edit data.json and re-upload it. Nothing else changes.
+  - If data.json is missing or can't be read (for example when this file is opened
+    straight from your computer), the page uses the snapshot built into this file,
+    so viewers never see an error.
+  - Passcode: set PASSCODE_SHA256 below to the SHA-256 hash of a new passcode.
+    (Mac/Linux: printf 'NewPasscode' | shasum -a 256)
+    This screen keeps casual visitors out; it is not real security, because the
+    page and data.json are public files. See the notes in the hand-off.
+-->
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+<script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/@tailwindcss/browser@4.1.4/dist/index.global.js"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --color-brand: #2f6f6a;
+    --color-brand-soft: #e3efed;
+  }
+  @custom-variant dark (&:where(.dark, .dark *));
+</style>
+<style>
+  html, body { margin: 0; background: #f7f6f2; }
+  html.dark, html.dark body { background: #151716; }
+  #boot { font: 14px system-ui, sans-serif; color: #6b6b6b; padding: 48px 16px; text-align: center; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+</style>
+<script>
+  // Follow the viewer's light/dark setting.
+  (function () {
+    var m = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+    var set = function () { document.documentElement.classList.toggle('dark', !!(m && m.matches)); };
+    set(); if (m && m.addEventListener) m.addEventListener('change', set);
+  })();
+</script>
+</head>
+<body>
+<div id="root"><div id="boot">Loading dashboard…</div></div>
+
+<!-- Built-in snapshot: used whenever data.json can't be loaded. Same shape as data.json. -->
+<script type="application/json" id="wr-snapshot">/*__SNAPSHOT__*/</script>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useMemo, useRef } = React;
+
+// ---------- Settings ----------
+const PASSCODE_SHA256 = '0d20ef88b4c9bd329fbdedfe31a11d0cc446550c3bcf1ec7db036e62735768ce'; // "WindRiver2026"
+const DATA_URL = 'data.json';
+const UNLOCK_KEY = 'wr-dash-unlocked';
+
+// ---------- Small helpers ----------
+const BRANDS = ['Wind River Chimes', 'Woodstock Chimes', 'ChimeTime', 'Astarin'];
+const BRAND_COLOR = { 'Wind River Chimes': '#2f6f6a', 'Woodstock Chimes': '#b5793a', 'ChimeTime': '#6a5fa8', 'Astarin': '#9a4f6b' };
+const fmtN = (v) => (typeof v === 'number' && isFinite(v) ? v.toLocaleString('en-US') : v === null || v === undefined || v === '' ? '—' : String(v));
+const fmtUSD = (v) => (typeof v === 'number' && isFinite(v) ? '$' + v.toLocaleString('en-US') : '—');
+const fmtPct = (v) => (typeof v === 'number' && isFinite(v) ? (v * 100).toFixed(1) + '%' : '—');
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDate = (s) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ''));
+  return m ? `${MONTHS[+m[2] - 1]} ${+m[3]}, ${m[1]}` : (s ? String(s) : '—');
+};
+const safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//.test(u) ? u : null);
+const bare = (d) => String(d || '').replace(/^www\./, '');
+
+// SHA-256 (small, dependency-free) so the passcode check works on http, https and file://
+function sha256(ascii) {
+  const rr = (v, a) => (v >>> a) | (v << (32 - a));
+  const maxWord = Math.pow(2, 32); let result = '';
+  const words = []; const len = ascii.length * 8;
+  const hash = []; const k = []; let primeCounter = 0; const isComposite = {};
+  for (let c = 2; primeCounter < 64; c++) {
+    if (!isComposite[c]) {
+      for (let i = 0; i < 313; i += c) isComposite[i] = c;
+      hash[primeCounter] = (Math.pow(c, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (Math.pow(c, 1 / 3) * maxWord) | 0;
+    }
+  }
+  const h = hash.slice(0, 8);
+  const bytes = unescape(encodeURIComponent(ascii)); let s = bytes + '\x80';
+  while (s.length % 64 - 56) s += '\x00';
+  for (let i = 0; i < s.length; i++) { const j = s.charCodeAt(i); words[i >> 2] |= j << ((3 - i) % 4) * 8; }
+  const bitLen = bytes.length * 8;
+  words[words.length] = ((bitLen / maxWord) | 0); words[words.length] = bitLen;
+  for (let j = 0; j < words.length;) {
+    const w = words.slice(j, j += 16); const old = h.slice(0);
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2]; const a = h[0], e = h[4];
+      const t1 = h[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & h[5]) ^ ((~e) & h[6])) + k[i]
+        + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+      const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+      h.unshift((t1 + t2) | 0); h[4] = (h[4] + t1) | 0; h.pop();
+    }
+    for (let i = 0; i < 8; i++) h[i] = (h[i] + old[i]) | 0;
+  }
+  for (let i = 0; i < 8; i++) for (let j = 3; j + 1; j--) { const b = (h[i] >> (j * 8)) & 255; result += (b < 16 ? '0' : '') + b.toString(16); }
+  return result;
+}
+
+// Lucide icon from the UMD bundle
+function Icon({ name, className = 'w-4 h-4', strokeWidth }) {
+  const node = window.lucide && window.lucide.icons && window.lucide.icons[name];
+  if (!node) return null;
+  const camel = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k.replace(/-([a-z])/g, (_, c) => c.toUpperCase()), v]));
+  const [, attrs, children] = node;
+  const a = camel(attrs); delete a.width; delete a.height;
+  if (strokeWidth) a.strokeWidth = strokeWidth;
+  return React.createElement('svg', { ...a, className, 'aria-hidden': true },
+    (children || []).map(([tag, ca], i) => React.createElement(tag, { key: i, ...camel(ca) })));
+}
+
+// ---------- Data loading ----------
+function readSnapshot() {
+  try { return JSON.parse(document.getElementById('wr-snapshot').textContent); } catch (e) { return null; }
+}
+const SECTION_KEYS = ['meta', 'research', 'search', 'ai'];
+function mergeData(fromFile, snapshot) {
+  // Use each section from data.json when it is present and well formed; otherwise the built-in snapshot.
+  const out = {}; const used = {};
+  SECTION_KEYS.forEach((k) => {
+    const ok = fromFile && fromFile[k] && typeof fromFile[k] === 'object';
+    out[k] = ok ? fromFile[k] : snapshot[k];
+    used[k] = ok ? 'data.json' : 'built-in snapshot';
+  });
+  return { data: out, used };
+}
+async function loadData() {
+  const snapshot = readSnapshot();
+  try {
+    const res = await fetch(DATA_URL + '?v=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    return mergeData(json, snapshot);
+  } catch (e) {
+    return mergeData(null, snapshot);
+  }
+}
+
+// ---------- Derived tables (same logic as the Claude dashboard) ----------
+function deriveAI(ai) {
+  const serp = ai.serp_results || {};
+  const ownSites = Object.fromEntries((ai.domains || []).map((d) => [d.brand, (d.own_sites || [d.domain]).map(bare)]));
+  const siteToBrand = {};
+  Object.entries(ownSites).forEach(([b, list]) => list.forEach((s) => { siteToBrand[s] = b; }));
+  const tag = (domain, url) => {
+    const d = bare(domain); const u = String(url).toLowerCase();
+    if (siteToBrand[d]) return [siteToBrand[d], 'Brand site'];
+    if (u.includes('astarin')) return ['Astarin', 'Reseller or marketplace'];
+    if (u.includes('corinthian') || u.includes('wind-river') || u.includes('windriver')) return ['Wind River Chimes', 'Reseller or marketplace'];
+    if (u.includes('woodstock')) return ['Woodstock Chimes', 'Reseller or marketplace'];
+    const t = d === 'google.com' ? 'Google' : /wikipedia/.test(d) ? 'Reference' : /reddit|quora|facebook/.test(d) ? 'Forums and social' : /youtube/.test(d) ? 'Video'
+      : /amazon|lowes|homedepot|etsy|ebay|wayfair|walmart/.test(d) ? 'Marketplace or big-box retailer' : 'Other retailer or site';
+    return ['', t];
+  };
+  const rows = [];
+  Object.entries(serp).forEach(([keyword, list]) => (list || []).filter((r) => r.position_type === 52).forEach((r) => {
+    const id = keyword + ' | ' + r.url;
+    if (rows.some((o) => o.id === id)) return;
+    const [brand, source_type] = tag(r.domain, r.url);
+    rows.push({ id, keyword, domain: bare(r.domain), url: r.url, brand, source_type });
+  }));
+  const matrix = Object.entries(serp).map(([keyword, list]) => {
+    const cites = rows.filter((r) => r.keyword === keyword);
+    const cell = (brand) => {
+      const c = cites.filter((r) => r.brand === brand);
+      if (c.some((r) => r.source_type === 'Brand site')) return 'Cited';
+      if (c.length) return 'Cited via reseller';
+      const pos = (list || []).filter((r) => r.position_type === -1 && (ownSites[brand] || []).includes(bare(r.domain))).map((r) => r.position);
+      return pos.length ? '#' + Math.min(...pos) + ', not cited' : '—';
+    };
+    const t = (ai.key_searches || []).find((x) => x.keyword === keyword);
+    const cells = Object.fromEntries(BRANDS.map((b) => [b, cell(b)]));
+    return {
+      keyword, search_volume: t ? t.search_volume : null, ai_overview: cites.length ? 'Yes' : 'No', cells,
+      other_sites: [...new Set(cites.filter((r) => !r.brand && r.domain !== 'google.com').map((r) => r.domain))].join(', '),
+    };
+  });
+  const compare = (ai.domains || []).map((r) => {
+    const a = (ai.authority || []).find((x) => bare(x.target) === bare(r.domain));
+    const b = (ai.brand_searches || []).find((x) => x.keyword === r.brand_search_keyword);
+    return {
+      brand: r.brand, domain: r.domain, aio_searches: r.serp_ai_overview_keywords, aio_cited: r.serp_ai_overview_positions,
+      cite_rate: r.serp_ai_overview_keywords ? r.serp_ai_overview_positions / r.serp_ai_overview_keywords : null,
+      terms_cited: matrix.filter((m) => String(m.cells[r.brand]).startsWith('Cited')).length,
+      authority_score: a ? a.ascore : null, brand_searches: b ? b.search_volume : null,
+    };
+  });
+  return { rows, matrix, compare, termCount: matrix.length };
+}
+
+// ---------- UI building blocks ----------
+function Card({ title, note, children, className = '', id }) {
+  return (
+    <div id={id} className={'rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 p-5 min-w-0 ' + className}>
+      {title && <h3 className="text-base font-medium text-stone-900 dark:text-stone-100 mb-1">{title}</h3>}
+      {note && <p className="text-xs text-stone-500 dark:text-stone-400 mb-4 leading-relaxed">{note}</p>}
+      {children}
+    </div>
+  );
+}
+function Tile({ label, value, sub, icon }) {
+  return (
+    <div className="rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 p-5">
+      <div className="flex items-center gap-2 text-xs text-stone-500 dark:text-stone-400">{icon && <Icon name={icon} className="w-3.5 h-3.5" />}{label}</div>
+      <div className="font-serif text-3xl text-stone-900 dark:text-stone-50 my-1.5 tabular">{value}</div>
+      <div className="text-xs text-stone-500 dark:text-stone-400">{sub}</div>
+    </div>
+  );
+}
+function Ext({ href, children }) {
+  const u = safeUrl(href);
+  if (!u) return <>{children}</>;
+  return <a href={u} target="_blank" rel="noopener noreferrer" className="underline decoration-stone-300 dark:decoration-stone-600 underline-offset-2 hover:decoration-stone-700 dark:hover:decoration-stone-300">{children}</a>;
+}
+// cols: [{key, label, num, render(row)}]
+function Table({ cols, rows, maxH = 'max-h-[32rem]' }) {
+  return (
+    <div className={'scroll-x overflow-y-auto ' + maxH}>
+      <table className="w-full border-collapse text-xs tabular">
+        <thead>
+          <tr>{cols.map((c) => (
+            <th key={c.key} className={'sticky top-0 bg-white dark:bg-stone-900 font-medium text-stone-500 dark:text-stone-400 px-2 py-1.5 border-b border-stone-200 dark:border-stone-700 ' + (c.num ? 'text-right' : 'text-left')}>{c.label}</th>
+          ))}</tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className="align-top">
+              {cols.map((c) => (
+                <td key={c.key} className={'px-2 py-2 border-b border-stone-100 dark:border-stone-800 text-stone-800 dark:text-stone-200 ' + (c.num ? 'text-right whitespace-nowrap' : '')}>
+                  {c.render ? c.render(r) : c.num ? fmtN(r[c.key]) : (r[c.key] ?? '')}
+                </td>
+              ))}
+            </tr>
+          ))}
+          {!rows.length && <tr><td colSpan={cols.length} className="px-2 py-6 text-center text-stone-400">No rows</td></tr>}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+function Bars({ rows, label, value, format = fmtN, colorOf }) {
+  const max = Math.max(1, ...rows.map((r) => Number(value(r)) || 0));
+  return (
+    <div className="space-y-3">
+      {rows.map((r, i) => {
+        const v = Number(value(r)) || 0;
+        return (
+          <div key={i} title={label(r) + ': ' + format(v)}>
+            <div className="text-xs text-stone-600 dark:text-stone-300 mb-1 truncate">{label(r)}</div>
+            <div className="flex items-center gap-2">
+              <div className="h-3.5 rounded" style={{ width: Math.max(0.5, (v / max) * 82) + '%', background: colorOf ? colorOf(r) : BRAND_COLOR['Wind River Chimes'] }} />
+              <span className="text-xs font-medium text-stone-900 dark:text-stone-100 tabular whitespace-nowrap">{format(v)}</span>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+function Pill({ children, tone }) {
+  const cls = tone === 'good' ? 'text-emerald-700 border-emerald-300 dark:text-emerald-300 dark:border-emerald-800'
+    : tone === 'bad' ? 'text-rose-700 border-rose-300 dark:text-rose-300 dark:border-rose-800'
+    : tone === 'warn' ? 'text-amber-700 border-amber-300 dark:text-amber-300 dark:border-amber-800'
+    : 'text-stone-600 border-stone-300 dark:text-stone-300 dark:border-stone-600';
+  return <span className={'inline-block px-1.5 rounded border whitespace-nowrap ' + cls}>{children}</span>;
+}
+function H2({ children }) { return <h2 className="text-lg font-medium text-stone-900 dark:text-stone-100 mt-8 mb-3">{children}</h2>; }
+
+// News timeline (SVG lanes per brand, 2026 items)
+function Timeline({ news }) {
+  const ref = useRef(null); const [w, setW] = useState(800); const [tip, setTip] = useState(null);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const ro = new ResizeObserver(() => setW(el.clientWidth || 800)); ro.observe(el); return () => ro.disconnect();
+  }, []);
+  const lanes = ['Wind River Chimes', 'Woodstock Chimes', 'ChimeTime'];
+  const items = news.filter((r) => String(r.date).startsWith('2026')).map((r) => ({ ...r, t: Date.parse(r.date + 'T00:00:00Z') })).filter((r) => isFinite(r.t));
+  const narrow = w < 520; const left = narrow ? 8 : 150; const right = 16; const laneH = narrow ? 56 : 46; const top = 8;
+  const H = top + lanes.length * laneH + 28;
+  const lo = Date.UTC(2026, 0, 1);
+  const maxT = items.length ? Math.max(...items.map((r) => r.t)) : Date.UTC(2026, 11, 1);
+  const hiM = new Date(maxT).getUTCMonth() + 1; const hi = Date.UTC(2026, hiM, 1);
+  const x = (t) => left + ((t - lo) / (hi - lo)) * (w - left - right);
+  const step = w < 420 ? 3 : w < 700 ? 2 : 1;
+  const ticks = []; for (let m = 0; m <= hiM; m += step) ticks.push(m);
+  return (
+    <div ref={ref} className="relative">
+      <svg width="100%" viewBox={`0 0 ${w} ${H}`} className="block">
+        {lanes.map((b, i) => {
+          const y = top + i * laneH + (narrow ? 34 : laneH / 2);
+          const mine = items.filter((r) => r.brand === b);
+          return (
+            <g key={b}>
+              <line x1={left} x2={w - right} y1={y} y2={y} className="stroke-stone-200 dark:stroke-stone-700" />
+              <text x={narrow ? left : 0} y={narrow ? y - 14 : y + 4} className="fill-stone-500 dark:fill-stone-400 text-[11px]">{b}</text>
+              {!mine.length && <text x={narrow ? left + 140 : left + 4} y={narrow ? y - 14 : y - 8} className="fill-stone-400 text-[11px]">No 2026 items found</text>}
+              {mine.map((r, j) => (
+                <circle key={j} cx={x(r.t)} cy={y} r="6" fill={BRAND_COLOR[b]} className="stroke-white dark:stroke-stone-900 cursor-pointer" strokeWidth="2"
+                  onMouseEnter={(e) => setTip({ x: x(r.t), y, r })} onMouseLeave={() => setTip(null)}
+                  onClick={() => { const u = safeUrl(r.url); if (u) window.open(u, '_blank', 'noopener'); }} />
+              ))}
+            </g>
+          );
+        })}
+        <line x1={left} x2={w - right} y1={H - 24} y2={H - 24} className="stroke-stone-300 dark:stroke-stone-600" />
+        {ticks.map((m) => { const t = Date.UTC(2026, m, 1); const xx = x(t); return (
+          <g key={m}><line x1={xx} x2={xx} y1={H - 24} y2={H - 20} className="stroke-stone-300 dark:stroke-stone-600" />
+            <text x={xx} y={H - 8} textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 text-[11px]">{MONTHS[m % 12]}</text></g>
+        ); })}
+      </svg>
+      {tip && (
+        <div className="absolute pointer-events-none z-10 max-w-64 rounded-md border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 shadow-lg px-2.5 py-1.5 text-xs"
+          style={{ left: Math.min(Math.max(0, (tip.x / w) * (ref.current ? ref.current.clientWidth : w) - 20), (ref.current ? ref.current.clientWidth : w) - 260), top: tip.y + 12 }}>
+          <div className="text-stone-500 dark:text-stone-400">{fmtDate(tip.r.date)} · {tip.r.outlet}</div>
+          <div className="text-stone-900 dark:text-stone-100">{tip.r.headline}</div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---------- Passcode screen ----------
+function Gate({ onUnlock }) {
+  const [val, setVal] = useState(''); const [err, setErr] = useState(false); const [show, setShow] = useState(false);
+  const submit = (e) => {
+    e.preventDefault();
+    if (sha256(val.trim()) === PASSCODE_SHA256) {
+      try { sessionStorage.setItem(UNLOCK_KEY, PASSCODE_SHA256); } catch (x) {}
+      onUnlock();
+    } else { setErr(true); }
+  };
+  return (
+    <div className="min-h-screen flex items-center justify-center px-4 font-sans">
+      <form onSubmit={submit} className="w-full max-w-sm rounded-2xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 p-7 shadow-sm">
+        <div className="w-10 h-10 rounded-full bg-brand-soft dark:bg-stone-800 text-brand dark:text-teal-300 flex items-center justify-center mb-4"><Icon name="Lock" className="w-5 h-5" /></div>
+        <h1 className="font-serif text-2xl text-stone-900 dark:text-stone-50 mb-1">Wind River dashboard</h1>
+        <p className="text-sm text-stone-500 dark:text-stone-400 mb-5">Enter the passcode you were given to view the competitive marketing dashboard.</p>
+        <label htmlFor="pc" className="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1.5">Passcode</label>
+        <div className="relative">
+          <input id="pc" type={show ? 'text' : 'password'} autoFocus autoComplete="current-password" value={val}
+            onChange={(e) => { setVal(e.target.value); setErr(false); }}
+            className={'w-full rounded-lg border bg-white dark:bg-stone-950 text-stone-900 dark:text-stone-100 px-3 py-2.5 pr-10 text-sm outline-none focus:ring-2 focus:ring-brand/40 ' + (err ? 'border-rose-400' : 'border-stone-300 dark:border-stone-600')} />
+          <button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Hide passcode' : 'Show passcode'} className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200">
+            <Icon name={show ? 'EyeOff' : 'Eye'} />
+          </button>
+        </div>
+        {err && <p className="text-xs text-rose-600 dark:text-rose-400 mt-2">That passcode isn’t right. Check it and try again.</p>}
+        <button type="submit" className="mt-5 w-full rounded-lg bg-brand hover:opacity-90 text-white text-sm font-medium py-2.5">View dashboard</button>
+        <p className="text-[11px] text-stone-400 mt-4">Prepared by Communica for Wind River Chimes.</p>
+      </form>
+    </div>
+  );
+}
+
+// ---------- Tabs ----------
+const TABS = [
+  ['overview', 'Overview', 'LayoutDashboard'], ['reviews', 'Reviews', 'Star'], ['news', 'News & PR', 'Newspaper'],
+  ['content', 'Content & social', 'PenLine'], ['search', 'Search & pricing', 'Search'], ['ai', 'AI visibility', 'Sparkles'], ['vetting', 'Source vetting', 'ShieldCheck'],
+];
+
+function Overview({ d }) {
+  const R = d.research;
+  const wr = (R.reviews || []).find((r) => r.id === 'wr_site') || {};
+  const wdTp = (R.reviews || []).find((r) => r.id === 'wd_tp') || {};
+  const seoWr = (d.search.sites || []).find((s) => s.brand === 'Wind River Chimes') || {};
+  const posts = (R.blog_posts || []).filter((r) => r.brand === 'Wind River Chimes' && String(r.date).startsWith('2026')).length;
+  return (
+    <>
+      <div className="grid gap-4 mb-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 11rem), 1fr))' }}>
+        <Tile icon="Star" label="Wind River rating, own site" value={wr.rating ?? '—'} sub="Stars out of 5, verified buyers" />
+        <Tile icon="MessageSquare" label="Wind River reviews, own site" value={fmtN(wr.review_count)} sub="All time" />
+        <Tile icon="StarHalf" label="Woodstock on Trustpilot" value={wdTp.rating ?? '—'} sub="Stars out of 5, small sample" />
+        <Tile icon="TrendingUp" label="Wind River organic search visits" value={fmtN(seoWr.organic_traffic)} sub={'Per month, US, Semrush, ' + fmtDate(d.search.saved_on)} />
+        <Tile icon="PenLine" label="Wind River blog posts, 2026" value={posts} sub="ChimeTime: none since mid-2024" />
+      </div>
+      <Card title="What it means for Wind River" note="One finding per row, each with the source it rests on.">
+        <Table rows={R.insights || []} cols={[
+          { key: 'area', label: 'Area', render: (r) => <span className="whitespace-nowrap">{r.area}</span> },
+          { key: 'takeaway', label: 'Takeaway' },
+          { key: 'outlet', label: 'Source', render: (r) => <Ext href={r.url}>{r.outlet}</Ext> },
+          { key: 'date', label: 'Dated', render: (r) => <span className="whitespace-nowrap">{fmtDate(r.date)}</span> },
+        ]} />
+      </Card>
+      <H2>Brand snapshot</H2>
+      <Card note="Ownership, positioning and the offers on each home page.">
+        <Table rows={R.brands || []} cols={[
+          { key: 'brand', label: 'Brand' }, { key: 'owner', label: 'Owner' }, { key: 'base', label: 'Based' }, { key: 'founded', label: 'Founded' },
+          { key: 'positioning', label: 'Positioning' }, { key: 'current_promo', label: 'Current offer' },
+          { key: 'outlet', label: 'Source', render: (r) => <Ext href={r.url}>{r.outlet}</Ext> },
+        ]} />
+      </Card>
+    </>
+  );
+}
+
+function Reviews({ d }) {
+  const R = d.research;
+  const withCount = (R.reviews || []).filter((r) => r.review_count !== null && r.review_count !== undefined).sort((a, b) => b.review_count - a.review_count);
+  const toneOf = (t) => (/praise|pos/i.test(t) ? 'good' : /complaint|neg/i.test(t) ? 'bad' : 'warn');
+  return (
+    <>
+      <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 24rem), 1fr))' }}>
+        <Card title="Review volume by platform" note="Count of reviews or testimonials each brand shows. Own-site counts are self-reported.">
+          <Bars rows={withCount} label={(r) => r.brand + ' · ' + r.platform} value={(r) => r.review_count} colorOf={(r) => BRAND_COLOR[r.brand]} />
+        </Card>
+        <Card title="Ratings and standing" note="A dash means the platform shows no figure.">
+          <Table rows={R.reviews || []} cols={[
+            { key: 'brand', label: 'Brand' }, { key: 'platform', label: 'Platform' },
+            { key: 'rating', label: 'Rating', num: true }, { key: 'review_count', label: 'Reviews', num: true },
+            { key: 'detail', label: 'Detail' }, { key: 'outlet', label: 'Source', render: (r) => <Ext href={r.url}>{r.outlet}</Ext> },
+          ]} />
+        </Card>
+      </div>
+      <H2>What customers say</H2>
+      <Card note="Recurring themes, paraphrased from the reviews on each source.">
+        <Table rows={(R.review_themes || []).slice().sort((a, b) => a.brand.localeCompare(b.brand) || String(a.tone).localeCompare(String(b.tone)))} cols={[
+          { key: 'brand', label: 'Brand', render: (r) => <span className="whitespace-nowrap">{r.brand}</span> },
+          { key: 'tone', label: 'Tone', render: (r) => <Pill tone={toneOf(r.tone)}>{r.tone}</Pill> },
+          { key: 'theme', label: 'Theme' }, { key: 'outlet', label: 'Source', render: (r) => <Ext href={r.url}>{r.outlet}</Ext> },
+        ]} />
+      </Card>
+    </>
+  );
+}
+
+function News({ d }) {
+  const news = d.research.news || [];
+  return (
+    <>
+      <Card title="2026 timeline" note="News, PR, launches and promotions this year, by brand. Hover a dot for the headline; click to open it.">
+        <Timeline news={news} />
+      </Card>
+      <H2>All items</H2>
+      <Card note="Newest first. Older items are kept only as context.">
+        <Table rows={news.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)))} cols={[
+          { key: 'date', label: 'Date', render: (r) => <span className="whitespace-nowrap">{fmtDate(r.date)}</span> },
+          { key: 'brand', label: 'Brand', render: (r) => <span className="whitespace-nowrap">{r.brand}</span> },
+          { key: 'kind', label: 'Type' }, { key: 'headline', label: 'Headline' },
+          { key: 'outlet', label: 'Source', render: (r) => <Ext href={r.url}>{r.outlet}</Ext> },
+        ]} />
+      </Card>
+    </>
+  );
+}
+
+function Content({ d }) {
+  const R = d.research;
+  const linked = (v) => <Pill tone={/^linked/i.test(String(v)) ? 'good' : undefined}>{v}</Pill>;
+  return (
+    <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 24rem), 1fr))' }}>
+      <Card title="Blog publishing" note="Wind River's 2026 posts and ChimeTime's most recent post.">
+        <Table rows={(R.blog_posts || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)))} cols={[
+          { key: 'date', label: 'Date', render: (r) => <span className="whitespace-nowrap">{fmtDate(r.date)}</span> },
+          { key: 'brand', label: 'Brand' }, { key: 'title', label: 'Title', render: (r) => <Ext href={r.url}>{r.title}</Ext> },
+        ]} />
+      </Card>
+      <Card title="Social channels" note="Accounts each brand links from its home page. Follower counts are left out: Instagram and Facebook block automated reads, so they couldn't be verified.">
+        <Table rows={R.social || []} cols={[
+          { key: 'platform', label: 'Platform' }, { key: 'wind_river', label: 'Wind River', render: (r) => linked(r.wind_river) },
+          { key: 'woodstock', label: 'Woodstock', render: (r) => linked(r.woodstock) }, { key: 'chimetime', label: 'ChimeTime', render: (r) => linked(r.chimetime) },
+        ]} />
+      </Card>
+    </div>
+  );
+}
+
+function Search({ d }) {
+  const S = d.search; const R = d.research;
+  const sites = (S.sites || []).slice().sort((a, b) => b.organic_traffic - a.organic_traffic);
+  const kwCols = [
+    { key: 'keyword', label: 'Keyword', render: (r) => <Ext href={r.url}>{r.keyword}</Ext> },
+    { key: 'position', label: 'Pos.', num: true }, { key: 'search_volume', label: 'Volume', num: true }, { key: 'traffic', label: 'Visits', num: true },
+  ];
+  const kwNotes = { 'Wind River Chimes': 'Ten keywords sending the most visits. Click a keyword for the ranking page.', 'Woodstock Chimes': 'Ten keywords sending the most visits.', 'ChimeTime': 'Ten keywords sending the most visits. Watch for Corinthian Bells terms.' };
+  const grid = { gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 24rem), 1fr))' };
+  return (
+    <>
+      <p className="text-sm text-stone-500 dark:text-stone-400 mb-4">Search figures saved from {S.source || 'Semrush'} on <b className="text-stone-700 dark:text-stone-200">{fmtDate(S.saved_on)}</b>. Pricing and shipping are from the {fmtDate(R.saved_on)} research snapshot.</p>
+      <div className="grid gap-4" style={grid}>
+        <Card title="Organic search visits per month" note="Semrush estimate of monthly visits from Google organic results, US.">
+          <Bars rows={sites} label={(r) => r.brand + ' · ' + r.domain} value={(r) => r.organic_traffic} colorOf={(r) => BRAND_COLOR[r.brand]} />
+        </Card>
+        <Card title="Search footprint" note="Keywords ranking in Google's top 100, estimated visits, what that traffic would cost in ads ($/mo), and paid keywords. Semrush, US.">
+          <Table rows={sites} cols={[
+            { key: 'domain', label: 'Site' }, { key: 'organic_keywords', label: 'Organic keywords', num: true },
+            { key: 'organic_traffic', label: 'Organic visits', num: true }, { key: 'organic_cost', label: 'Traffic value', num: true, render: (r) => fmtUSD(r.organic_cost) },
+            { key: 'adwords_keywords', label: 'Paid keywords', num: true },
+          ]} />
+        </Card>
+      </div>
+      <H2>Top organic keywords by traffic</H2>
+      <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 20rem), 1fr))' }}>
+        {Object.entries(S.top_keywords || {}).map(([brand, rows]) => (
+          <Card key={brand} title={brand === 'Wind River Chimes' ? 'Wind River' : brand} note={kwNotes[brand] || 'Top keywords by visits.'}>
+            <Table rows={rows || []} cols={kwCols} />
+          </Card>
+        ))}
+      </div>
+      <div className="grid gap-4 mt-4" style={grid}>
+        <Card title="Wind River's top paid-search keywords" note="Conversion value from Wind River's own Google Ads report (historical, all-time). Brand and Corinthian Bells terms lead; memorial and personalized are real clusters.">
+          <Bars rows={(R.keywords || []).slice().sort((a, b) => b.conv_value - a.conv_value)} label={(r) => r.keyword} value={(r) => r.conv_value} format={fmtUSD} />
+        </Card>
+      </div>
+      <div className="grid gap-4 mt-4" style={grid}>
+        <Card title="Corinthian Bells price check ($)" note="Same chime, Wind River direct vs ChimeTime, read from both sites.">
+          <Table rows={R.pricing || []} cols={[
+            { key: 'size', label: 'Size' }, { key: 'wind_river', label: 'Wind River', num: true, render: (r) => fmtUSD(r.wind_river) },
+            { key: 'chimetime', label: 'ChimeTime', num: true, render: (r) => fmtUSD(r.chimetime) },
+            { key: 'gap', label: 'Difference', num: true, render: (r) => { const g = Number(r.chimetime) - Number(r.wind_river); return isFinite(g) ? (g > 0 ? '+' : g < 0 ? '−' : '') + '$' + Math.abs(g).toLocaleString('en-US') : '—'; } },
+          ]} />
+        </Card>
+        <Card title="Free shipping and guarantees" note="Order minimum for free U.S. shipping ($), from each home page.">
+          <Table rows={R.brands || []} cols={[
+            { key: 'brand', label: 'Brand' }, { key: 'free_ship_over', label: 'Free shipping over', num: true, render: (r) => fmtUSD(r.free_ship_over) },
+            { key: 'guarantee', label: 'Guarantee' }, { key: 'outlet', label: 'Source', render: (r) => <Ext href={r.url}>{r.outlet}</Ext> },
+          ]} />
+        </Card>
+      </div>
+      <H2>Similarweb traffic rank (snapshot, Sep 2026)</H2>
+      <Card>
+        <Table rows={R.web_rank || []} cols={[
+          { key: 'domain', label: 'Site' }, { key: 'global_rank', label: 'Global rank', num: true }, { key: 'us_rank', label: 'US rank', num: true },
+          { key: 'category_rank', label: 'Home & garden rank', num: true }, { key: 'outlet', label: 'Source', render: (r) => <Ext href={r.url}>{r.outlet}</Ext> },
+        ]} />
+      </Card>
+    </>
+  );
+}
+
+function AIVis({ d }) {
+  const A = d.ai;
+  const { rows, matrix, compare, termCount } = useMemo(() => deriveAI(A), [A]);
+  const wr = compare.find((c) => c.brand === 'Wind River Chimes') || {};
+  const sorted = compare.slice().sort((a, b) => (b.cite_rate || 0) - (a.cite_rate || 0));
+  const cellTone = (v) => (v === 'Cited' ? 'good' : v === 'Cited via reseller' ? 'warn' : undefined);
+  return (
+    <>
+      <p className="text-sm text-stone-500 dark:text-stone-400 mb-5 max-w-4xl leading-relaxed">How often AI answers point shoppers to Wind River versus Woodstock Chimes, ChimeTime and Astarin. <b className="text-stone-700 dark:text-stone-200">Google AI search</b> (AI Overviews) is measured from Semrush, saved <b className="text-stone-700 dark:text-stone-200">{fmtDate(A.saved_on)}</b>{A.next_refresh ? <>; next refresh <b className="text-stone-700 dark:text-stone-200">{fmtDate(A.next_refresh)}</b></> : null}. <b className="text-stone-700 dark:text-stone-200">ChatGPT and Gemini</b> are not measured yet.</p>
+      <div className="grid gap-4 mb-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 11rem), 1fr))' }}>
+        <Tile icon="Sparkles" label="Wind River searches citing it in Google AI" value={fmtN(wr.aio_cited)} sub="AI Overviews that cite windriverchimes.com, US" />
+        <Tile icon="Percent" label="Wind River AI citation rate" value={fmtPct(wr.cite_rate)} sub="Of its searches that show an AI Overview" />
+        <Tile icon="ListChecks" label="Key wind chime searches citing Wind River" value={wr.terms_cited ?? '—'} sub={`Out of ${termCount} checked below`} />
+        <Tile icon="Award" label="Wind River Authority Score" value={wr.authority_score ?? '—'} sub="Semrush, 0–100, from backlink strength" />
+      </div>
+      <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 24rem), 1fr))' }}>
+        <Card title="Google AI citation rate by brand" note="Of each site's ranking searches that show a Google AI Overview, the share where the AI cites that site. Astarin is measured on astarinchimes.com; most of its sales are on Amazon.">
+          <Bars rows={sorted} label={(r) => r.brand + ' · ' + r.domain} value={(r) => r.cite_rate || 0} format={fmtPct} colorOf={(r) => BRAND_COLOR[r.brand]} />
+        </Card>
+        <Card title="AI visibility, authority and brand demand" note="Brand searches: monthly US searches for each brand's name. Authority: Semrush's 0–100 backlink strength score.">
+          <Table rows={sorted} cols={[
+            { key: 'brand', label: 'Brand' }, { key: 'aio_searches', label: 'AI Overview searches', num: true }, { key: 'aio_cited', label: 'Cited in', num: true },
+            { key: 'cite_rate', label: 'Rate', num: true, render: (r) => fmtPct(r.cite_rate) }, { key: 'terms_cited', label: `Key searches cited (of ${termCount})`, num: true },
+            { key: 'authority_score', label: 'Authority', num: true }, { key: 'brand_searches', label: 'Brand searches/mo', num: true },
+          ]} />
+        </Card>
+      </div>
+      <H2>Who Google's AI cites for key wind chime searches</H2>
+      <Card note={'"Cited" means the brand appears as a source in the AI Overview; "via reseller" means only a reseller or marketplace page for that brand does. "#3, not cited" means the brand ranks in the regular results but the AI doesn\'t cite it. A dash means neither.'}>
+        <Table rows={matrix} cols={[
+          { key: 'keyword', label: 'Search' }, { key: 'search_volume', label: 'Searches/mo', num: true }, { key: 'ai_overview', label: 'AI Overview' },
+          ...BRANDS.map((b) => ({ key: b, label: b === 'Wind River Chimes' ? 'Wind River' : b === 'Woodstock Chimes' ? 'Woodstock' : b, render: (r) => <Pill tone={cellTone(r.cells[b])}>{r.cells[b]}</Pill> })),
+          { key: 'other_sites', label: 'Other sites the AI cites' },
+        ]} />
+      </Card>
+      <div className="grid gap-4 mt-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 24rem), 1fr))' }}>
+        <Card title="Every Google AI citation" note="Each page Google's AI cites for the searches above. Click a site to open the cited page.">
+          <Table rows={rows.slice().sort((a, b) => a.keyword.localeCompare(b.keyword) || String(b.brand).localeCompare(String(a.brand)))} cols={[
+            { key: 'keyword', label: 'Search' }, { key: 'domain', label: 'Cited site', render: (r) => <Ext href={r.url}>{r.domain}</Ext> },
+            { key: 'brand', label: 'Brand' }, { key: 'source_type', label: 'Type' },
+          ]} />
+        </Card>
+        <Card title="ChatGPT and Gemini: not measured yet" note="Semrush, the source above, covers Google's AI answers only.">
+          <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed mb-3">An AI visibility tracker (such as Amplitude AI Visibility) can measure how ChatGPT, Gemini, Claude and Google's AI Overviews mention a brand, its rivals and the sources they cite. Once Wind River is set up there, those scores can be added to this tab.</p>
+          <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed"><b className="text-stone-700 dark:text-stone-200">Suggested setup:</b> brand Wind River Chimes (windriverchimes.com), with Corinthian Bells, Arabesque and Shenandoah Melodies as aliases; competitors Woodstock Chimes, ChimeTime and Astarin; prompts such as "best wind chimes", "best memorial wind chime gift", "deep tone wind chimes made in USA", "large wind chimes for outside".</p>
+        </Card>
+      </div>
+    </>
+  );
+}
+
+function Vetting({ d }) {
+  const tone = (v) => (v === 'Used' ? 'good' : v === 'Rejected' ? 'bad' : 'warn');
+  return (
+    <Card title="Source vetting log" note="Every source considered. Used: dated and primary. Used with caution: dated but third-party or thin. Rejected: undated, stale despite a current-year title, or an aggregator.">
+      <Table rows={d.research.sources_log || []} cols={[
+        { key: 'source', label: 'Source', render: (r) => <Ext href={r.url}>{r.source}</Ext> },
+        { key: 'published', label: 'Published', render: (r) => <span className="whitespace-nowrap">{r.published}</span> },
+        { key: 'verdict', label: 'Verdict', render: (r) => <Pill tone={tone(r.verdict)}>{r.verdict}</Pill> },
+        { key: 'reason', label: 'Why' },
+      ]} />
+    </Card>
+  );
+}
+
+function Freshness({ d, used }) {
+  const items = [
+    ['Search', d.search.saved_on, d.search.next_refresh ? 'next ' + fmtDate(d.search.next_refresh) : 'Semrush', used.search],
+    ['AI visibility', d.ai.saved_on, d.ai.next_refresh ? 'next ' + fmtDate(d.ai.next_refresh) : 'Semrush', used.ai],
+    ['Reviews, news, content, pricing', d.research.saved_on, 'research snapshot', used.research],
+  ];
+  return (
+    <div className="flex flex-wrap gap-2 mb-6">
+      {items.map(([label, date, extra, src]) => (
+        <span key={label} className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-1 text-xs text-stone-600 dark:text-stone-300"
+          title={'Loaded from ' + src}>
+          <Icon name="CalendarClock" className="w-3.5 h-3.5 text-stone-400" />
+          <span className="font-medium text-stone-800 dark:text-stone-100">{label}</span> saved {fmtDate(date)} · {extra}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function Dashboard({ d, used, onLock }) {
+  const initial = (location.hash || '').slice(1);
+  const [tab, setTab] = useState(TABS.some((t) => t[0] === initial) ? initial : 'overview');
+  useEffect(() => { try { history.replaceState(null, '', '#' + tab); } catch (e) {} }, [tab]);
+  const View = { overview: Overview, reviews: Reviews, news: News, content: Content, search: Search, ai: AIVis, vetting: Vetting }[tab];
+  const fallback = Object.values(used).includes('built-in snapshot');
+  return (
+    <div className="font-sans text-stone-800 dark:text-stone-200 max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <div className="flex items-start justify-between gap-4 mb-2">
+        <h1 className="font-serif text-3xl sm:text-4xl text-stone-900 dark:text-stone-50">{d.meta.title || 'Wind River competitive marketing'}</h1>
+        <button onClick={onLock} className="shrink-0 inline-flex items-center gap-1.5 text-xs text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 border border-stone-200 dark:border-stone-700 rounded-lg px-2.5 py-1.5"><Icon name="LogOut" className="w-3.5 h-3.5" />Lock</button>
+      </div>
+      <p className="text-sm text-stone-500 dark:text-stone-400 mb-4 max-w-4xl leading-relaxed">Wind River Chimes against Woodstock Chimes and ChimeTime (and Astarin for AI visibility) across reviews, news and PR, content, social, search, pricing and AI search. Every row links to the page it came from; the Source vetting tab lists what was used and what was thrown out, and why.</p>
+      <Freshness d={d} used={used} />
+      {fallback && <p className="text-[11px] text-stone-400 -mt-4 mb-5">Showing the built-in snapshot for part of this page (data.json not found or unreadable).</p>}
+      <nav role="tablist" className="flex gap-1 border-b border-stone-200 dark:border-stone-700 mb-6 overflow-x-auto">
+        {TABS.map(([id, label, icon]) => (
+          <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
+            className={'inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-2 text-sm border-b-2 -mb-px ' + (tab === id ? 'border-brand text-stone-900 dark:text-stone-50 dark:border-teal-400' : 'border-transparent text-stone-500 hover:text-stone-800 dark:hover:text-stone-200')}>
+            <Icon name={icon} className="w-4 h-4" />{label}
+          </button>
+        ))}
+      </nav>
+      <View d={d} />
+      <footer className="mt-12 pt-4 border-t border-stone-200 dark:border-stone-800 text-[11px] text-stone-400">Prepared by Communica · Search and AI data: Semrush (US) · Research sources are cited on every row.</footer>
+    </div>
+  );
+}
+
+function App() {
+  const [unlocked, setUnlocked] = useState(() => { try { return sessionStorage.getItem(UNLOCK_KEY) === PASSCODE_SHA256; } catch (e) { return false; } });
+  const [state, setState] = useState(null);
+  useEffect(() => { if (unlocked && !state) loadData().then(setState); }, [unlocked]);
+  if (!unlocked) return <Gate onUnlock={() => setUnlocked(true)} />;
+  if (!state) return <div id="boot">Loading dashboard…</div>;
+  return <Dashboard d={state.data} used={state.used} onLock={() => { try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) {} setUnlocked(false); }} />;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

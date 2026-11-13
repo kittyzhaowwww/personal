@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wind River Dashboard</title>
+<!--
+  Wind River competitive marketing dashboard (standalone)
+  ------------------------------------------------------
+  Files: index.html (this page) + data.json (all numbers and text).
+  - Host both files in the same folder (GitHub Pages, Netlify, S3, any web server).
+  - To update numbers, edit data.json and re-upload it. Nothing else changes.
+  - If data.json is missing or can't be read (for example when this file is opened
+    straight from your computer), the page uses the snapshot built into this file,
+    so viewers never see an error.
+  - Passcode: set PASSCODE_SHA256 below to the SHA-256 hash of a new passcode.
+    (Mac/Linux: printf 'NewPasscode' | shasum -a 256)
+    This screen keeps casual visitors out; it is not real security, because the
+    page and data.json are public files. See the notes in the hand-off.
+-->
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+<script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/@tailwindcss/browser@4.1.4/dist/index.global.js"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --color-brand: #2f6f6a;
+    --color-brand-soft: #e3efed;
+  }
+  @custom-variant dark (&:where(.dark, .dark *));
+</style>
+<style>
+  html, body { margin: 0; background: #f7f6f2; }
+  html.dark, html.dark body { background: #151716; }
+  #boot { font: 14px system-ui, sans-serif; color: #6b6b6b; padding: 48px 16px; text-align: center; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+</style>
+<script>
+  // Follow the viewer's light/dark setting.
+  (function () {
+    var m = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+    var set = function () { document.documentElement.classList.toggle('dark', !!(m && m.matches)); };
+    set(); if (m && m.addEventListener) m.addEventListener('change', set);
+  })();
+</script>
+</head>
+<body>
+<div id="root"><div id="boot">Loading dashboard…</div></div>
+
+<!-- Built-in snapshot: used whenever data.json can't be loaded. Same shape as data.json. -->
+<script type="application/json" id="wr-snapshot">{"_readme":"Edit the numbers and text below, save, and re-upload next to index.html. Dates are YYYY-MM-DD. Each section has its own 'saved_on' date shown in the dashboard header.","meta":{"title":"Wind River competitive marketing","client":"Wind River Chimes","competitors":["Woodstock Chimes","ChimeTime","Astarin"]},"research":{"saved_on":"2026-10-21","note":"Research snapshot: reviews, news and PR, content, social, pricing and source vetting.","insights":[{"id":"i1","area":"News & PR","takeaway":"Woodstock Chimes now belongs to Evergreen Enterprises, a wholesale décor company whose products are mostly made in China and which cut its direct-to-consumer staff in 2024. Wind River can lean harder on hand-tuned, made-in-Virginia, sold-direct.","outlet":"Richmond BizSense","url":"https://richmondbizsense.com/2026/02/10/local-home-and-garden-decor-company-evergreen-acquires-wind-chime-brand/","date":"2026-02-10"},{"id":"i2","area":"Search & pricing","takeaway":"ChimeTime sells Wind River's own collections (Corinthian Bells, Arabesque, Shenandoah Melodies and more) at the same prices, and competes for the same searches. Treat it as a reseller: win the click with what only Wind River offers direct, such as the giveaway, charity fund and new engraving options.","outlet":"ChimeTime.com","url":"https://chimetime.com/collections/all","date":"2026-10-21"},{"id":"i3","area":"News & PR","takeaway":"In the most recent third-party memorial roundup, Woodstock fills 8 of 15 spots and takes Best overall; Wind River has 4, though In Loving Memory is the top personalized pick. Memorial is a high-converting cluster for Wind River, so this is the clearest earned-media gap.","outlet":"Funeral Home Directories","url":"https://funeralhomedirectories.com/blog/best-memorial-wind-chimes","date":"2026-05-21"},{"id":"i4","area":"Reviews","takeaway":"Wind River shows 4.98 stars on 3,208 reviews on its own site. Woodstock's only independent score found is 3.6 on Trustpilot from 8 reviews, with complaints about service and slow personalized orders. An independent review profile would make Wind River's lead verifiable.","outlet":"Trustpilot","url":"https://www.trustpilot.com/review/chimes.com","date":"2026-04-05"},{"id":"i5","area":"Search & pricing","takeaway":"Free shipping starts at $75 at Woodstock, $95 at ChimeTime and $149 at Wind River. So a 27- or 30-inch Corinthian Bells ($101 or $124) ships free from ChimeTime but not from Wind River, at the same price.","outlet":"Brand home pages","url":"https://windriverchimes.com/","date":"2026-10-21"},{"id":"i6","area":"Content & social","takeaway":"Wind River has published a blog post every month of 2026; ChimeTime's blog has one post, from July 2024. Woodstock's new arrivals lean holiday, patriotic and sports décor, not memorial or personalized.","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news","date":"2026-10-14"}],"brands":[{"brand":"Wind River Chimes","owner":"QMT Associates Inc. (independent)","base":"Manassas Park, VA","founded":"1986","positioning":"Premium wind chimes made in the USA; hand-tuned","free_ship_over":149,"guarantee":"Not stated on home page","current_promo":"Free hook with any chime through Oct 25; monthly giveaway","outlet":"windriverchimes.com","url":"https://windriverchimes.com/"},{"brand":"Woodstock Chimes","owner":"Evergreen Enterprises (since Jan 2026)","base":"Shokan, NY (brand); Richmond, VA (owner)","founded":"1979","positioning":"Musically tuned chimes plus bells, gongs, suncatchers, kids' instruments","free_ship_over":75,"guarantee":"Not stated on home page","current_promo":"Sale collection up to 50% off; Personalize It! line","outlet":"chimes.com","url":"https://chimes.com/"},{"brand":"ChimeTime","owner":"Family-owned retailer","base":"Roanoke, VA","founded":"1998","positioning":"Wind chime specialist reselling Wind River collections; price match","free_ship_over":95,"guarantee":"60-day money-back","current_promo":"Free shipping on featured items; holiday shopping banner","outlet":"chimetime.com","url":"https://www.chimetime.com/"}],"reviews":[{"id":"wr_site","brand":"Wind River Chimes","platform":"Own site (verified buyers)","rating":4.98,"review_count":3208,"detail":"98% five-star; 0 one- or two-star","outlet":"windriverchimes.com","url":"https://windriverchimes.com/pages/wind-river-chimes-reviews"},{"id":"wr_bbb","brand":"Wind River Chimes","platform":"BBB (as QMT Associates)","rating":null,"review_count":null,"detail":"A+ rating; BBB accredited since Nov 2012","outlet":"BBB","url":"https://www.bbb.org/us/va/manassas-park/profile/chimes/qmt-associates-inc-0241-235991019"},{"id":"wd_site","brand":"Woodstock Chimes","platform":"Own site","rating":null,"review_count":4324,"detail":"Review count shown; no average displayed","outlet":"chimes.com","url":"https://chimes.com/"},{"id":"wd_tp","brand":"Woodstock Chimes","platform":"Trustpilot","rating":3.6,"review_count":8,"detail":"Unclaimed profile; 2 reviews in last 12 months; 4 five-star, 2 two-star, 2 one-star","outlet":"Trustpilot","url":"https://www.trustpilot.com/review/chimes.com"},{"id":"wd_bbb","brand":"Woodstock Chimes","platform":"BBB","rating":null,"review_count":null,"detail":"A+ rating; not accredited; 0 complaints","outlet":"BBB","url":"https://www.bbb.org/us/ny/shokan/profile/lawn-and-garden/woodstock-chimes-0121-87144265/complaints"},{"id":"ct_site","brand":"ChimeTime","platform":"Own site testimonials","rating":null,"review_count":15,"detail":"15 undated testimonials shown; no star average","outlet":"chimetime.com","url":"https://chimetime.com/pages/chimetime-customer-testimonials"},{"id":"ct_bbb","brand":"ChimeTime","platform":"BBB","rating":null,"review_count":null,"detail":"A+ rating; not accredited; 28 years in business","outlet":"BBB","url":"https://www.bbb.org/us/va/roanoke/profile/online-retailer/chimetimecom-0613-90015150"}],"review_themes":[{"id":"t1","brand":"Wind River Chimes","tone":"Praise","theme":"Deep, rich, soothing tone","outlet":"windriverchimes.com","url":"https://windriverchimes.com/pages/wind-river-chimes-reviews"},{"id":"t2","brand":"Wind River Chimes","tone":"Praise","theme":"Memorial and milestone gifting; engraving","outlet":"windriverchimes.com","url":"https://windriverchimes.com/pages/wind-river-chimes-reviews"},{"id":"t3","brand":"Wind River Chimes","tone":"Praise","theme":"Responsive service; fast replacement of damaged parts","outlet":"windriverchimes.com","url":"https://windriverchimes.com/pages/wind-river-chimes-reviews"},{"id":"t4","brand":"Wind River Chimes","tone":"Complaint","theme":"Occasional broken string, damaged sail or tangle in shipping; no S-hook included","outlet":"windriverchimes.com","url":"https://windriverchimes.com/pages/wind-river-chimes-reviews"},{"id":"t5","brand":"Woodstock Chimes","tone":"Praise","theme":"Calming sound; audio clips help choose","outlet":"Trustpilot","url":"https://www.trustpilot.com/review/chimes.com"},{"id":"t6","brand":"Woodstock Chimes","tone":"Complaint","theme":"Hard to reach service; no phone line","outlet":"Trustpilot","url":"https://www.trustpilot.com/review/chimes.com"},{"id":"t7","brand":"Woodstock Chimes","tone":"Complaint","theme":"Personalized orders slow to ship; address errors","outlet":"Trustpilot","url":"https://www.trustpilot.com/review/chimes.com"},{"id":"t8","brand":"Woodstock Chimes","tone":"Complaint","theme":"Some bell chimes need strong wind to ring","outlet":"Trustpilot","url":"https://www.trustpilot.com/review/chimes.com"},{"id":"t9","brand":"ChimeTime","tone":"Praise","theme":"Fast shipping and careful packaging","outlet":"chimetime.com","url":"https://chimetime.com/pages/chimetime-customer-testimonials"},{"id":"t10","brand":"ChimeTime","tone":"Praise","theme":"Lower prices than elsewhere; small family business","outlet":"chimetime.com","url":"https://chimetime.com/pages/chimetime-customer-testimonials"}],"news":[{"id":"n1","date":"2026-10-21","brand":"Wind River Chimes","kind":"Promotion","headline":"Free hook with any chime, through Oct 25","outlet":"windriverchimes.com","url":"https://windriverchimes.com/"},{"id":"n2","date":"2026-10-14","brand":"Wind River Chimes","kind":"Cause campaign","headline":"Breast Cancer Awareness Month: For the Girls pink chimes give to BCRF and Joy to Life Foundation","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news/breast-cancer-awareness-month-turning-awareness-into-support"},{"id":"n3","date":"2026-10-01","brand":"Wind River Chimes","kind":"Product","headline":"Zodiac engravings added to the Elements collection","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news/introducing-zodiac-engravings-for-the-elements-wind-chime-collection"},{"id":"n4","date":"2026-09-04","brand":"Wind River Chimes","kind":"Content","headline":"Sympathy gifts that arrive quickly","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news/sympathy-gifts-that-arrive-quickly"},{"id":"n5","date":"2026-08-20","brand":"Wind River Chimes","kind":"Product","headline":"ChimeOut wind chime silencers launched for high winds","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news/new-chimeout%E2%84%A2-wind-chime-silencers-help-protect-chimes-during-high-winds"},{"id":"n6","date":"2026-05-21","brand":"Woodstock Chimes","kind":"Earned media","headline":"Memorial chimes roundup: Woodstock 8 of 15 picks and Best overall; Wind River 4 of 15, In Loving Memory top personalized pick","outlet":"Funeral Home Directories","url":"https://funeralhomedirectories.com/blog/best-memorial-wind-chimes"},{"id":"n7","date":"2026-02-10","brand":"Woodstock Chimes","kind":"Business","headline":"Evergreen deal detailed: Woodstock revenue estimated at $15M to $20M; Sullivans sold amid tariff pressure","outlet":"Richmond BizSense","url":"https://richmondbizsense.com/2026/02/10/local-home-and-garden-decor-company-evergreen-acquires-wind-chime-brand/"},{"id":"n8","date":"2026-01-26","brand":"Wind River Chimes","kind":"Content","headline":"Elements collection: in-depth musical analysis","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news/wind-river-chimes-new-elements-collection-an-in-depth-musical-analysis"},{"id":"n9","date":"2026-01-07","brand":"Woodstock Chimes","kind":"Business","headline":"Evergreen Enterprises acquires Woodstock Chimes; OneCoast to rep it in U.S. wholesale","outlet":"Gifts & Decorative Accessories","url":"https://www.giftsanddec.com/business-news/evergreen-enterprises-acquires-iconic-outdoor-decor-brand/"},{"id":"n10","date":"2026-10-21","brand":"Wind River Chimes","kind":"Promotion","headline":"2026 monthly giveaway running (seen today): two winners on the 15th, chimes up to $280, runs to Dec 31","outlet":"Calling All Contestants","url":"https://callingallcontestants.com/sweepstakes/cacs/2026-wind-river-chimes-monthly-wind-chime-giveaway/"},{"id":"n11","date":"2024-07-15","brand":"ChimeTime","kind":"Content","headline":"ChimeTime launches a new website (its latest blog post)","outlet":"ChimeTime blog","url":"https://chimetime.com/blogs/chimetime/chimetime-has-a-brand-new-website"}],"blog_posts":[{"id":"b0","brand":"Wind River Chimes","date":"2026-10-14","title":"Breast Cancer Awareness Month: Turning Awareness Into Support","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news"},{"id":"b1","brand":"Wind River Chimes","date":"2026-10-01","title":"Introducing Zodiac Engravings for the Elements Wind Chime Collection","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news"},{"id":"b2","brand":"Wind River Chimes","date":"2026-09-04","title":"Sympathy Gifts That Arrive Quickly","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news"},{"id":"b3","brand":"Wind River Chimes","date":"2026-08-20","title":"New ChimeOut Wind Chime Silencers","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news"},{"id":"b4","brand":"Wind River Chimes","date":"2026-07-31","title":"How to Choose the Best Wind Chime for You","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news"},{"id":"b5","brand":"Wind River Chimes","date":"2026-06-29","title":"Musical Frequencies Explained","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news"},{"id":"b6","brand":"Wind River Chimes","date":"2026-05-26","title":"Tips for Hosting an Unforgettable Outdoor Gathering","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news"},{"id":"b7","brand":"Wind River Chimes","date":"2026-04-28","title":"How to Add Personalized Engraving to Your Wind River Chime","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news"},{"id":"b8","brand":"Wind River Chimes","date":"2026-03-31","title":"How to Choose the Best Deep-Toned Wind Chimes","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news"},{"id":"b9","brand":"Wind River Chimes","date":"2026-02-23","title":"Wind Chime Gift Ideas for Every Occasion","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news"},{"id":"b10","brand":"Wind River Chimes","date":"2026-01-26","title":"Elements Collection: An In-Depth Musical Analysis","outlet":"Wind River blog","url":"https://windriverchimes.com/blogs/news"},{"id":"bct","brand":"ChimeTime","date":"2024-07-15","title":"ChimeTime has a Brand-New Website!","outlet":"ChimeTime blog","url":"https://chimetime.com/blogs/chimetime"}],"social":[{"platform":"Instagram","wind_river":"Linked","woodstock":"Linked","chimetime":"Not linked"},{"platform":"Facebook","wind_river":"Linked","woodstock":"Linked","chimetime":"Not linked"},{"platform":"Pinterest","wind_river":"Linked","woodstock":"Linked","chimetime":"Not linked"},{"platform":"TikTok","wind_river":"Linked","woodstock":"Linked","chimetime":"Not linked"},{"platform":"YouTube","wind_river":"Linked","woodstock":"Linked","chimetime":"Not linked"},{"platform":"LinkedIn","wind_river":"Not linked","woodstock":"Linked","chimetime":"Not linked"},{"platform":"X","wind_river":"Account found","woodstock":"Not linked","chimetime":"Not linked"},{"platform":"Spotify","wind_river":"Linked","woodstock":"Not linked","chimetime":"Not linked"}],"keywords":[{"keyword":"wind river chimes","conv_value":104057,"clicks":4308},{"keyword":"corinthian bells wind chimes","conv_value":42717,"clicks":3170},{"keyword":"wind chimes","conv_value":41444,"clicks":2788},{"keyword":"corinthian bells","conv_value":32001,"clicks":2445},{"keyword":"wind river wind chimes","conv_value":24793,"clicks":1525},{"keyword":"unique wind chimes","conv_value":11968,"clicks":1531},{"keyword":"memorial wind chimes","conv_value":8455,"clicks":648},{"keyword":"personalized wind chimes","conv_value":7458,"clicks":422},{"keyword":"custom wind chimes memorial","conv_value":4604,"clicks":334},{"keyword":"wind chimes made in usa","conv_value":3374,"clicks":250}],"pricing":[{"size":"27-inch","wind_river":101,"chimetime":101},{"size":"30-inch","wind_river":124,"chimetime":124},{"size":"36-inch","wind_river":149,"chimetime":149},{"size":"44-inch","wind_river":200,"chimetime":200}],"web_rank":[{"domain":"windriverchimes.com","brand":"Wind River Chimes","global_rank":311206,"us_rank":72833,"category_rank":940,"outlet":"Similarweb, Sep 2026","url":"https://www.similarweb.com/fr/website/chimetime.com/competitors/"},{"domain":"chimes.com","brand":"Woodstock Chimes","global_rank":414099,"us_rank":145781,"category_rank":2066,"outlet":"Similarweb, Sep 2026","url":"https://www.similarweb.com/fr/website/chimetime.com/competitors/"},{"domain":"chimetime.com","brand":"ChimeTime","global_rank":1789786,"us_rank":453130,"category_rank":5869,"outlet":"Similarweb, Sep 2026","url":"https://www.similarweb.com/fr/website/chimetime.com/competitors/"}],"sources_log":[{"id":"s1","source":"Gifts & Decorative Accessories: Evergreen acquires Woodstock","published":"2026-01-07","verdict":"Used","reason":"Trade press, dated, named editor","url":"https://www.giftsanddec.com/business-news/evergreen-enterprises-acquires-iconic-outdoor-decor-brand/"},{"id":"s2","source":"Richmond BizSense: Evergreen acquires wind-chime brand","published":"2026-02-10","verdict":"Used","reason":"Local business press, CEO quoted on record","url":"https://richmondbizsense.com/2026/02/10/local-home-and-garden-decor-company-evergreen-acquires-wind-chime-brand/"},{"id":"s3","source":"Funeral Home Directories: best memorial chimes","published":"2026-05-21","verdict":"Used with caution","reason":"Dated and prices checked May 2026, but affiliate-supported","url":"https://funeralhomedirectories.com/blog/best-memorial-wind-chimes"},{"id":"s4","source":"Trustpilot: chimes.com","published":"2026-04-05","verdict":"Used with caution","reason":"Independent, but only 8 reviews on an unclaimed profile","url":"https://www.trustpilot.com/review/chimes.com"},{"id":"s5","source":"Similarweb competitors for chimetime.com","published":"2026-09-30","verdict":"Used with caution","reason":"Third-party estimate; ranks used, unlabeled visit figures left out","url":"https://www.similarweb.com/fr/website/chimetime.com/competitors/"},{"id":"s6","source":"Brand sites and BBB profiles","published":"2026-10-21","verdict":"Used","reason":"First-party facts read today; self-reported review counts labeled as such","url":"https://windriverchimes.com/"},{"id":"s7","source":"This Old House: best wind chimes","published":"2025-06-19","verdict":"Rejected","reason":"Titled 2026 but last updated June 2025","url":"https://www.thisoldhouse.com/patios/best-wind-chimes"},{"id":"s8","source":"WindChimesGuide: Woodstock review","published":"2023-04-18","verdict":"Rejected","reason":"Titled October 2026 but last modified 2023; affiliate survey","url":"https://windchimesguide.com/reviews/woodstock-chimes/"},{"id":"s9","source":"G&DA: Woodstock Rainbow Makers","published":"2018-03-05","verdict":"Rejected","reason":"Eight years old","url":"https://www.giftsanddec.com/business-news/woodstock-chimes-expands-popular-chakra-offerings-new-woodstock-rainbow-makers-series/"},{"id":"s10","source":"Garden Center: OneCoast extends Woodstock deal","published":"Undated","verdict":"Rejected","reason":"No date; names Sullivans as owner, so pre-2026","url":"https://www.gardencentermag.com/news/onecoast-and-woodstock-chimes-extend-partnership/"},{"id":"s11","source":"Hardware Retailing: chime brands roundup","published":"Undated","verdict":"Rejected","reason":"No date or byline","url":"https://www.hardwareretailing.com/?p=81431"},{"id":"s12","source":"Promo-code, reseller and company-profile sites","published":"Various","verdict":"Rejected","reason":"Aggregators or paywalled; not primary sources","url":"https://tracxn.com/d/companies/woodstock-chimes/__Mx2jw85n86ZUlepv2gpAZoYBxzeef3FyiEOanwtL3h8"}]},"search":{"saved_on":"2026-11-13","source":"Semrush, US database (domain_rank and resource_organic reports)","sites":[{"brand":"Wind River Chimes","domain":"windriverchimes.com","organic_keywords":3251,"organic_traffic":21581,"organic_cost":108342,"adwords_keywords":8},{"brand":"Woodstock Chimes","domain":"chimes.com","organic_keywords":3436,"organic_traffic":27350,"organic_cost":16697,"adwords_keywords":1},{"brand":"ChimeTime","domain":"chimetime.com","organic_keywords":642,"organic_traffic":5772,"organic_cost":3832,"adwords_keywords":1}],"top_keywords":{"Wind River Chimes":[{"keyword":"wind chime wind chime","position":1,"search_volume":27100,"traffic":3577,"url":"https://windriverchimes.com/"},{"keyword":"wind river chimes","position":1,"search_volume":2400,"traffic":1920,"url":"https://windriverchimes.com/"},{"keyword":"windchimes","position":1,"search_volume":12100,"traffic":992,"url":"https://windriverchimes.com/"},{"keyword":"wind river wind chimes","position":1,"search_volume":880,"traffic":704,"url":"https://windriverchimes.com/"},{"keyword":"windriver chimes","position":1,"search_volume":880,"traffic":704,"url":"https://windriverchimes.com/"},{"keyword":"large wind chimes","position":1,"search_volume":1600,"traffic":396,"url":"https://windriverchimes.com/"},{"keyword":"windchime","position":1,"search_volume":2900,"traffic":382,"url":"https://windriverchimes.com/"},{"keyword":"corinthian bells wind chimes","position":1,"search_volume":4400,"traffic":360,"url":"https://windriverchimes.com/collections/corinthian-bells"},{"keyword":"wind river chimes corinthian bells","position":1,"search_volume":320,"traffic":256,"url":"https://windriverchimes.com/collections/corinthian-bells"},{"keyword":"wind river chimes discount code","position":1,"search_volume":260,"traffic":208,"url":"https://windriverchimes.com/pages/wind-river-coupon"}],"Woodstock Chimes":[{"keyword":"woodstock windchimes","position":1,"search_volume":1600,"traffic":1280,"url":"https://chimes.com/"},{"keyword":"windsong chimes","position":1,"search_volume":3600,"traffic":892,"url":"https://chimes.com/"},{"keyword":"wind chime wind chime","position":2,"search_volume":27100,"traffic":813,"url":"https://chimes.com/collections/shop-all-decorative-wind-chimes"},{"keyword":"suncatcher","position":1,"search_volume":9900,"traffic":811,"url":"https://chimes.com/collections/collections-crystal-suncatchers"},{"keyword":"windchimes","position":2,"search_volume":12100,"traffic":786,"url":"https://chimes.com/collections/shop-all-decorative-wind-chimes"},{"keyword":"wind chimes","position":3,"search_volume":33100,"traffic":628,"url":"https://chimes.com/collections/the-woodstock-chimes-sound-room"},{"keyword":"woodstock wind bell","position":1,"search_volume":4400,"traffic":580,"url":"https://chimes.com/collections/heroic-windbells"},{"keyword":"woodstock wind chimes","position":1,"search_volume":3600,"traffic":475,"url":"https://chimes.com/collections/large-woodstock-chimes-products-31-to-49-inches"},{"keyword":"crystal suncatcher","position":1,"search_volume":1900,"traffic":471,"url":"https://chimes.com/collections/collections-crystal-suncatchers"},{"keyword":"wooden wind chimes","position":1,"search_volume":1600,"traffic":396,"url":"https://chimes.com/collections/bamboo-chimes"}],"ChimeTime":[{"keyword":"wind chimes","position":1,"search_volume":33100,"traffic":2714,"url":"https://chimetime.com/collections/wind-chimes-made-in-usa"},{"keyword":"wind chimes","position":2,"search_volume":33100,"traffic":728,"url":"https://chimetime.com/collections/all-wind-chimes"},{"keyword":"wind chime","position":1,"search_volume":8100,"traffic":664,"url":"https://chimetime.com/collections/all-wind-chimes"},{"keyword":"wind chime wind chime","position":3,"search_volume":27100,"traffic":189,"url":"https://chimetime.com/collections/deep-tone-wind-chimes"},{"keyword":"metal wind chimes","position":1,"search_volume":2900,"traffic":188,"url":"https://chimetime.com/collections/all-wind-chimes"},{"keyword":"corinthian bells wind chimes","position":4,"search_volume":4400,"traffic":105,"url":"https://chimetime.com/collections/corinthian-bells"},{"keyword":"corinthian chimes","position":2,"search_volume":1000,"traffic":65,"url":"https://chimetime.com/collections/corinthian-bells"},{"keyword":"corinthian bell wind chimes","position":2,"search_volume":390,"traffic":51,"url":"https://chimetime.com/collections/corinthian-bells"},{"keyword":"wind chimes","position":13,"search_volume":33100,"traffic":49,"url":"https://chimetime.com/collections/wind-chimes-made-in-usa"},{"keyword":"corinthians wind chimes","position":2,"search_volume":720,"traffic":46,"url":"https://chimetime.com/collections/corinthian-bells"}]},"next_refresh":"2026-11-16"},"ai":{"saved_on":"2026-11-10","next_refresh":"2026-11-16","source":"Semrush, US database: Google AI Overview citations (SERP feature 52), Authority Score and brand-name search volume","domains":[{"brand":"Wind River Chimes","domain":"windriverchimes.com","organic_keywords":3280,"organic_traffic":21739,"serp_ai_overview_keywords":2523,"serp_ai_overview_positions":596,"brand_search_keyword":"wind river chimes","own_sites":["windriverchimes.com"]},{"brand":"Woodstock Chimes","domain":"chimes.com","organic_keywords":3411,"organic_traffic":27006,"serp_ai_overview_keywords":2549,"serp_ai_overview_positions":505,"brand_search_keyword":"woodstock chimes","own_sites":["chimes.com","woodstockchimes.com"]},{"brand":"ChimeTime","domain":"chimetime.com","organic_keywords":639,"organic_traffic":5770,"serp_ai_overview_keywords":490,"serp_ai_overview_positions":50,"brand_search_keyword":"chimetime","own_sites":["chimetime.com"]},{"brand":"Astarin","domain":"astarinchimes.com","organic_keywords":489,"organic_traffic":661,"serp_ai_overview_keywords":345,"serp_ai_overview_positions":43,"brand_search_keyword":"astarin wind chimes","own_sites":["astarinchimes.com"]}],"authority":[{"target":"windriverchimes.com","ascore":35,"backlinks_num":195802,"domains_num":9332},{"target":"chimes.com","ascore":37,"backlinks_num":20554,"domains_num":3315},{"target":"chimetime.com","ascore":11,"backlinks_num":15998,"domains_num":2916},{"target":"astarinchimes.com","ascore":17,"backlinks_num":3513,"domains_num":1748}],"brand_searches":[{"keyword":"astarin wind chimes","search_volume":320},{"keyword":"astarin","search_volume":20},{"keyword":"wind river chimes","search_volume":2400},{"keyword":"woodstock chimes","search_volume":4400},{"keyword":"chimetime","search_volume":320},{"keyword":"chime time wind chimes","search_volume":50},{"keyword":"corinthian bells wind chimes","search_volume":3600}],"key_searches":[{"keyword":"wind chimes","search_volume":33100},{"keyword":"best wind chimes","search_volume":1300},{"keyword":"memorial wind chimes","search_volume":3600},{"keyword":"deep tone wind chimes","search_volume":720},{"keyword":"large wind chimes","search_volume":1600},{"keyword":"personalized wind chimes","search_volume":1600},{"keyword":"wind chimes made in usa","search_volume":590},{"keyword":"corinthian bells wind chimes","search_volume":3600}],"serp_results":{"wind chimes":[{"position":1,"position_type":52,"domain":"windriverchimes.com","url":"https://windriverchimes.com/"},{"position":1,"position_type":52,"domain":"chimes.com","url":"https://chimes.com/collections/shop-all-decorative-wind-chimes"},{"position":1,"position_type":52,"domain":"en.wikipedia.org","url":"https://en.wikipedia.org/wiki/Wind_chime"},{"position":1,"position_type":52,"domain":"windriverchimes.com","url":"https://windriverchimes.com/"},{"position":1,"position_type":52,"domain":"www.google.com","url":"https://www.google.com/"},{"position":1,"position_type":-1,"domain":"windriverchimes.com","url":"https://windriverchimes.com/"},{"position":2,"position_type":-1,"domain":"chimes.com","url":"https://chimes.com/collections/shop-all-decorative-wind-chimes"},{"position":3,"position_type":-1,"domain":"www.amazon.com","url":"https://www.amazon.com/wind-chimes/s?k=wind+chimes"},{"position":4,"position_type":-1,"domain":"en.wikipedia.org","url":"https://en.wikipedia.org/wiki/Wind_chime"},{"position":4,"position_type":20,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=cyIwkola82Q"},{"position":4,"position_type":20,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=ZhJNPpmui-Q"},{"position":4,"position_type":20,"domain":"www.amazon.com","url":"https://www.amazon.com/live/video/082f5ca477ef4e1492ce27cc11a2b55b"},{"position":4,"position_type":20,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=Z1LAc5BDWfE"},{"position":5,"position_type":-1,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=s03IVmf-fKc"},{"position":6,"position_type":-1,"domain":"happygardens.com","url":"https://happygardens.com/collections/mobiles-wind-chimes"},{"position":6,"position_type":5,"domain":"www.amazon.com","url":"https://www.amazon.com/FDOCOI-Outside-Wind-Decor-Wind-Grandma-Sympathy-Housewarming/dp/B08Y91NL37"},{"position":6,"position_type":5,"domain":"www.grandinroad.com","url":"https://www.grandinroad.com/flower-wind-chime-set-of-two/1825361"},{"position":6,"position_type":5,"domain":"www.willsplacenc.org","url":"http://www.willsplacenc.org/donation-shop/memorial-wind-chime"},{"position":6,"position_type":5,"domain":"www.etsy.com","url":"https://www.etsy.com/listing/1653366167/seashell-wind-chime-coastal-home-decor"},{"position":7,"position_type":-1,"domain":"www.windandweather.com","url":"https://www.windandweather.com/category/wind-chimes"},{"position":8,"position_type":-1,"domain":"www.southernliving.com","url":"https://www.southernliving.com/best-wind-chimes-8634476"},{"position":9,"position_type":-1,"domain":"chimes.com","url":"https://chimes.com/"},{"position":10,"position_type":-1,"domain":"www.amazon.com","url":"https://www.amazon.com/live/video/0519c26af1944ab7b30bf779adaafe3f"}],"best wind chimes":[{"position":1,"position_type":52,"domain":"windriverchimes.com","url":"https://windriverchimes.com/"},{"position":1,"position_type":52,"domain":"chimes.com","url":"https://chimes.com/"},{"position":1,"position_type":52,"domain":"www.reddit.com","url":"https://www.reddit.com/r/BuyItForLife/comments/1lhy4du/what_is_the_very_best_wind_chime/"},{"position":1,"position_type":52,"domain":"www.reddit.com","url":"https://www.reddit.com/r/BuyItForLife/comments/1lhy4du/what_is_the_very_best_wind_chime/"},{"position":1,"position_type":52,"domain":"windriverchimes.com","url":"https://windriverchimes.com/"},{"position":1,"position_type":-1,"domain":"windriverchimes.com","url":"https://windriverchimes.com/"},{"position":2,"position_type":-1,"domain":"chimes.com","url":"https://chimes.com/collections/best-sellers"},{"position":3,"position_type":-1,"domain":"www.reddit.com","url":"https://www.reddit.com/r/BuyItForLife/comments/1lhy4du/what_is_the_very_best_wind_chime/"},{"position":4,"position_type":-1,"domain":"www.amazon.com","url":"https://www.amazon.com/Best-Sellers-Wind-Chimes/zgbs/lawn-garden/553806"},{"position":5,"position_type":-1,"domain":"www.bhg.com","url":"https://www.bhg.com/best-wind-chimes-7370636"},{"position":5,"position_type":20,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=cyIwkola82Q"},{"position":5,"position_type":20,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=ZhJNPpmui-Q"},{"position":5,"position_type":20,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=UOpCrrD0hRE&vl=en-US&t=148"},{"position":6,"position_type":-1,"domain":"www.homedepot.com","url":"https://www.homedepot.com/b/Outdoors-Garden-Center-Outdoor-Decor-Wind-Catchers-Wind-Chimes/Best-Rated/N-5yc1vZcl2aZbwo5q"},{"position":6,"position_type":45,"domain":"www.facebook.com","url":"https://www.facebook.com/groups/addictedtogardening/posts/2641018486082862/"},{"position":6,"position_type":45,"domain":"www.quora.com","url":"https://www.quora.com/What-is-the-best-wind-chime"},{"position":7,"position_type":-1,"domain":"chimes.com","url":"https://chimes.com/"},{"position":8,"position_type":-1,"domain":"www.facebook.com","url":"https://www.facebook.com/groups/addictedtogardening/posts/2641018486082862/"},{"position":9,"position_type":-1,"domain":"www.wayfair.com","url":"https://www.wayfair.com/sca/ideas-and-advice/guides/the-best-wind-chimes-to-uplift-your-outdoors-T21936"},{"position":10,"position_type":-1,"domain":"www.gardenista.com","url":"https://www.gardenista.com/posts/best-wind-chimes-wind-bells-10-easy-pieces/"}],"memorial wind chimes":[{"position":1,"position_type":52,"domain":"remembermegiftsonline.com","url":"https://remembermegiftsonline.com/memorial-wind-chimes/"},{"position":1,"position_type":52,"domain":"thewindchime.co","url":"https://thewindchime.co/collections/frontpage"},{"position":1,"position_type":52,"domain":"windriverchimes.com","url":"https://windriverchimes.com/pages/memorial-chimes"},{"position":1,"position_type":52,"domain":"www.laurelbox.com","url":"https://www.laurelbox.com/collections/memorial-wind-chimes"},{"position":1,"position_type":52,"domain":"remembermegiftsonline.com","url":"https://remembermegiftsonline.com/memorial-wind-chimes/"},{"position":1,"position_type":-1,"domain":"www.hearttoheartsympathygifts.com","url":"https://www.hearttoheartsympathygifts.com/personalized-memorial-wind-chimes.html"},{"position":2,"position_type":-1,"domain":"www.thecomfortcompany.com","url":"https://www.thecomfortcompany.com/collections/eternal-blessings-memorial-wind-chimes"},{"position":3,"position_type":-1,"domain":"www.firewoodcreations.com","url":"https://www.firewoodcreations.com/collections/windchimes"},{"position":4,"position_type":-1,"domain":"28collective.com","url":"https://28collective.com/collections/memorial-wind-chimes"},{"position":5,"position_type":-1,"domain":"thespiritwindcollection.com","url":"https://thespiritwindcollection.com/collections/memorial-wind-chimes"},{"position":6,"position_type":-1,"domain":"chimes.com","url":"https://chimes.com/products/rml"},{"position":7,"position_type":-1,"domain":"www.amazon.com","url":"https://www.amazon.com/Inside-Sympathy-Funeral-Memorial-Someone/dp/B07MKZBY34"},{"position":8,"position_type":-1,"domain":"www.theasherhouse.com","url":"https://www.theasherhouse.com/products/new-memorial-wind-chime"},{"position":9,"position_type":-1,"domain":"us.amazon.com","url":"https://us.amazon.com/listen-wind-memorial-chime/s?k=listen+to+the+wind+memorial+wind+chime"},{"position":10,"position_type":-1,"domain":"www.thingsremembered.com","url":"https://www.thingsremembered.com/Personalized-Memorial-Wind-Chimes-Listen-To-The-Wind-p22407.prod"}],"deep tone wind chimes":[{"position":1,"position_type":-1,"domain":"windriverchimes.com","url":"https://windriverchimes.com/products/corinthian-bells-78"},{"position":2,"position_type":-1,"domain":"chimes.com","url":"https://chimes.com/collections/deep-toned"},{"position":3,"position_type":-1,"domain":"perfectpitchchimes.com","url":"https://perfectpitchchimes.com/collections/deep-tone-wind-chimes"},{"position":3,"position_type":20,"domain":"www.facebook.com","url":"https://www.facebook.com/WoodstockChimes/videos/discover-the-depth-of-deep-toned-chimes-with-a-lower-register-and-fuller-resonan/2094515154537007/"},{"position":3,"position_type":20,"domain":"www.amazon.com","url":"https://www.amazon.com/live/video/082f5ca477ef4e1492ce27cc11a2b55b"},{"position":3,"position_type":20,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=s03IVmf-fKc"},{"position":3,"position_type":52,"domain":"perfectpitchchimes.com","url":"https://perfectpitchchimes.com/collections/deep-tone-wind-chimes"},{"position":3,"position_type":52,"domain":"www.reddit.com","url":"https://www.reddit.com/r/gardening/comments/1sulfbc/deep_tone_windchimes/"},{"position":3,"position_type":52,"domain":"www.google.com","url":"https://www.google.com/"},{"position":3,"position_type":52,"domain":"www.amazon.com","url":"https://www.amazon.com/Outside-WindChimes-Outdoor-Hanging-Sympathy/dp/B0DKX978TN"},{"position":3,"position_type":52,"domain":"windriverchimes.com","url":"https://windriverchimes.com/products/corinthian-bells-78"},{"position":4,"position_type":-1,"domain":"www.amazon.com","url":"https://www.amazon.com/Outside-Sympathy-Memorial-Clearance-Aluminum/dp/B0BF56JCQZ"},{"position":5,"position_type":-1,"domain":"www.reddit.com","url":"https://www.reddit.com/r/gardening/comments/1sulfbc/deep_tone_windchimes/"},{"position":6,"position_type":-1,"domain":"chimetime.com","url":"https://chimetime.com/collections/deep-tone-wind-chimes"},{"position":6,"position_type":5,"domain":"www.amazon.com","url":"https://www.amazon.com/Outdoor-Relaxing-Soothing-Memorial-Sympathy/dp/B07HNWVN76"},{"position":6,"position_type":5,"domain":"www.etsy.com","url":"https://www.etsy.com/listing/1411779800/large-50-wind-chimes-deep-tone-wind"},{"position":6,"position_type":5,"domain":"www.youtube.com","url":"https://www.youtube.com/shorts/1YgLldwt5oY"},{"position":6,"position_type":5,"domain":"www.homedepot.com","url":"https://www.homedepot.com/p/44-in-Black-Outdoor-Large-Deep-Sound-Wind-Chime-Memorial-Wind-Chime-with-6-Heavy-Duty-Tubes-B087N4GF7R/324090753"},{"position":7,"position_type":-1,"domain":"www.amazon.com","url":"https://www.amazon.com/live/video/05793d82bef94675a7aead3a99d512ef"},{"position":8,"position_type":-1,"domain":"astarinchimes.com","url":"https://astarinchimes.com/collections/deep-toned-chimes"},{"position":9,"position_type":-1,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=w6tMymvcs5Q&vl=en"},{"position":10,"position_type":-1,"domain":"windriverchimes.com","url":"https://windriverchimes.com/blogs/news/how-to-choose-the-best-deep-toned-wind-chimes-buyers-guide"}],"large wind chimes":[{"position":1,"position_type":-1,"domain":"windriverchimes.com","url":"https://windriverchimes.com/"},{"position":2,"position_type":-1,"domain":"chimes.com","url":"https://chimes.com/collections/oversized-woodstock-chimes-products-over-49-inches"},{"position":3,"position_type":-1,"domain":"www.amazon.com","url":"https://www.amazon.com/extra-large-wind-chimes/s?k=extra+large+wind+chimes"},{"position":3,"position_type":5,"domain":"www.etsy.com","url":"https://www.etsy.com/listing/481385390/wind-chime-metal-windchimes-garden"},{"position":3,"position_type":5,"domain":"www.amazon.com","url":"https://www.amazon.com/ASTARIN-Outdoor-Outside-Relaxing-Memorial/dp/B0B17QPY7C"},{"position":3,"position_type":5,"domain":"en.wikipedia.org","url":"https://en.wikipedia.org/wiki/World%27s_largest_windchime"},{"position":3,"position_type":5,"domain":"www.etsy.com","url":"https://www.etsy.com/listing/1411779800/large-50-wind-chimes-deep-tone-wind"},{"position":3,"position_type":52,"domain":"www.lowes.com","url":"https://www.lowes.com/pd/CYIKE-66-Inch-Large-Wind-Chimes-for-Outside-Deep-Tone-6-Thickened-Aluminum-Tubes-Tuned-Relaxing-Melody-Wind-Chime-for-Garden-Patio-Decor-Great/5022316385?user=shopping&feed=yes"},{"position":3,"position_type":52,"domain":"windriverchimes.com","url":"https://windriverchimes.com/products/corinthian-bells-78"},{"position":3,"position_type":52,"domain":"www.google.com","url":"https://www.google.com/"},{"position":3,"position_type":52,"domain":"www.youtube.com","url":"https://www.youtube.com/shorts/k16_aA7bTPQ"},{"position":4,"position_type":-1,"domain":"chimetime.com","url":"https://chimetime.com/collections/large-wind-chimes"},{"position":5,"position_type":-1,"domain":"www.amazon.com","url":"https://www.amazon.com/live/video/05793d82bef94675a7aead3a99d512ef"},{"position":6,"position_type":-1,"domain":"www.pinterest.com","url":"https://www.pinterest.com/ideas/giant-wind-chimes/942699863909/"},{"position":6,"position_type":20,"domain":"www.amazon.com","url":"https://www.amazon.com/live/video/082f5ca477ef4e1492ce27cc11a2b55b"},{"position":6,"position_type":20,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=LaIpOuEhkjk"},{"position":6,"position_type":20,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=deRHtxyS8Vg"},{"position":6,"position_type":20,"domain":"www.amazon.com","url":"https://www.amazon.com/live/video/0a05384691d64beba44d289dd479b03b"},{"position":6,"position_type":45,"domain":"www.facebook.com","url":"https://www.facebook.com/groups/1429464228625698/posts/1730871268484991/"},{"position":6,"position_type":45,"domain":"www.southernliving.com","url":"https://www.southernliving.com/best-wind-chimes-8634476"},{"position":7,"position_type":-1,"domain":"astarinchimes.com","url":"https://astarinchimes.com/products/5-tuned-tubes-black-wind-chimes"},{"position":8,"position_type":-1,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=deRHtxyS8Vg"},{"position":9,"position_type":-1,"domain":"www.ebay.com","url":"https://www.ebay.com/b/Size-Large-XXL-Wind-Chimes/20513/bn_55123022"},{"position":10,"position_type":-1,"domain":"www.amazon.com","url":"https://www.amazon.com/live/video/082f5ca477ef4e1492ce27cc11a2b55b"}],"personalized wind chimes":[{"position":1,"position_type":-1,"domain":"chimes.com","url":"https://chimes.com/collections/memorial-wind-chimes-shop-all"},{"position":2,"position_type":-1,"domain":"www.legacylane.com","url":"https://www.legacylane.com/memorial-wind-chimes"},{"position":3,"position_type":-1,"domain":"www.laurelbox.com","url":"https://www.laurelbox.com/products/custom-remembrance-wind-chime"},{"position":4,"position_type":-1,"domain":"thewindchime.co","url":"https://thewindchime.co/"},{"position":5,"position_type":-1,"domain":"windriverchimes.com","url":"https://windriverchimes.com/pages/memorial-chimes"},{"position":5,"position_type":52,"domain":"www.personalcreations.com","url":"https://www.personalcreations.com/product/design-130741?pla=1&universal_link=true&url_key=pcrpla1525"},{"position":5,"position_type":52,"domain":"www.firewoodcreations.com","url":"https://www.firewoodcreations.com/collections/windchimes"},{"position":5,"position_type":52,"domain":"windriverchimes.com","url":"https://windriverchimes.com/pages/memorial-chimes"},{"position":5,"position_type":52,"domain":"www.google.com","url":"https://www.google.com/"},{"position":5,"position_type":52,"domain":"www.firewoodcreations.com","url":"https://www.firewoodcreations.com/collections/windchimes"},{"position":6,"position_type":-1,"domain":"28collective.com","url":"https://28collective.com/collections/wind-chimes"},{"position":7,"position_type":-1,"domain":"astarinchimes.com","url":"https://astarinchimes.com/collections/personalized-wind-chimes"},{"position":8,"position_type":-1,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=TqeJ5N7IVbo&vl=en"},{"position":9,"position_type":-1,"domain":"www.amazon.com","url":"https://www.amazon.com/stores/PORTHO/page/229656EC-D1DD-4D74-9776-9D62B9FD2E61"},{"position":10,"position_type":-1,"domain":"www.amazon.com","url":"https://www.amazon.com/stores/PORTHO/page/229656EC-D1DD-4D74-9776-9D62B9FD2E61"}],"wind chimes made in usa":[{"position":1,"position_type":52,"domain":"windriverchimes.com","url":"https://windriverchimes.com/"},{"position":1,"position_type":52,"domain":"www.dutchcrafters.com","url":"https://www.dutchcrafters.com/Amish-Amethyst-Series-Morning-Glory-Wind-Chime/p/51260?so=1&utm_source=google&utm_medium=organic_shopping&utm_campaign=Amish%20Amethyst%20Morning%20Glory%20Wind%20Chime&utm_term=51260&utm_content=301"},{"position":1,"position_type":52,"domain":"chimetime.com","url":"https://chimetime.com/collections/wind-chimes-made-in-usa"},{"position":1,"position_type":52,"domain":"windriverchimes.com","url":"https://windriverchimes.com/"},{"position":1,"position_type":52,"domain":"beisswengers.com","url":"https://beisswengers.com/outdoor-living/outdoor-decor/windchimes/"},{"position":1,"position_type":-1,"domain":"windriverchimes.com","url":"https://windriverchimes.com/"},{"position":2,"position_type":-1,"domain":"perfectpitchchimes.com","url":"https://perfectpitchchimes.com/"},{"position":3,"position_type":-1,"domain":"chimetime.com","url":"https://chimetime.com/collections/wind-chimes-made-in-usa"},{"position":4,"position_type":-1,"domain":"chimes.com","url":"https://chimes.com/"},{"position":5,"position_type":-1,"domain":"beisswengers.com","url":"https://beisswengers.com/outdoor-living/outdoor-decor/windchimes/"},{"position":6,"position_type":-1,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=UOpCrrD0hRE&vl=en-US"},{"position":7,"position_type":-1,"domain":"www.weathervanefactory.com","url":"https://www.weathervanefactory.com/unique-wind-chimes/"},{"position":8,"position_type":-1,"domain":"www.musicofspheres.com","url":"https://www.musicofspheres.com/"},{"position":9,"position_type":-1,"domain":"www.firewoodcreations.com","url":"https://www.firewoodcreations.com/collections/wood-wind-chimes"},{"position":10,"position_type":-1,"domain":"www.madestl.com","url":"https://www.madestl.com/"}],"corinthian bells wind chimes":[{"position":1,"position_type":52,"domain":"windriverchimes.com","url":"https://windriverchimes.com/collections/corinthian-bells"},{"position":1,"position_type":52,"domain":"www.google.com","url":"https://www.google.com/"},{"position":1,"position_type":52,"domain":"corinthian-bell.com","url":"https://corinthian-bell.com/"},{"position":1,"position_type":52,"domain":"windriverchimes.com","url":"https://windriverchimes.com/collections/corinthian-bells"},{"position":1,"position_type":52,"domain":"www.amazon.com","url":"https://www.amazon.com/live/video/06bae5f41b67404eb69c5bb9f2f7c901"},{"position":1,"position_type":-1,"domain":"backyardbirdsbloomfield.com","url":"https://backyardbirdsbloomfield.com/products/corinthian-bells-wind-chimes-wind-river"},{"position":1,"position_type":20,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=TNrHbowadMM"},{"position":1,"position_type":20,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=xcIzjtq-hnU"},{"position":1,"position_type":20,"domain":"www.youtube.com","url":"https://www.youtube.com/watch?v=KGes1MFbHeQ"},{"position":2,"position_type":-1,"domain":"chimetime.com","url":"https://chimetime.com/products/corinthian-bells-60-inch-wind-chime"},{"position":3,"position_type":-1,"domain":"windriverchimes.com","url":"https://windriverchimes.com/products/corinthian-bells-duet-in-a"},{"position":4,"position_type":-1,"domain":"www.amazon.com","url":"https://www.amazon.com/stores/CorinthianBells/page/798AA076-061A-45BF-BD06-D991D9B4C5FF"},{"position":5,"position_type":-1,"domain":"www.maysemfg.com","url":"http://www.maysemfg.com/corinthian-bells-windchimes/55-corinthian-bells-windchime"},{"position":5,"position_type":38,"domain":"www.facebook.com","url":"https://www.facebook.com/MarshallHardwareLLC/videos/corinthian-bells-wind-river-chimes/1305608294352542/"},{"position":5,"position_type":38,"domain":"www.facebook.com","url":"https://www.facebook.com/WindRiverChimes/posts/the-deeper-the-resonance-the-heavier-the-chimes-physics-corinthian-bells-65-are-/1069469359274456/"},{"position":5,"position_type":38,"domain":"www.facebook.com","url":"https://www.facebook.com/WindRiverChimes/videos/for-over-three-decades-corinthian-bells-wind-chimes-have-filled-homes-across-the/1147043670125272/"},{"position":5,"position_type":38,"domain":"www.facebook.com","url":"https://www.facebook.com/mrskariclark/videos/these-are-the-most-beautifully-tuned-chimes-ive-ever-heard-corinthian-bells/4003199619815921/"},{"position":6,"position_type":-1,"domain":"soundcloud.com","url":"https://soundcloud.com/windriverchimes/sets/corinthian-bells-qmt"},{"position":7,"position_type":-1,"domain":"secretgardenshop.com","url":"https://secretgardenshop.com/products/wind-river-corinthian-bells-27-inch-windchime"},{"position":8,"position_type":-1,"domain":"www.pesches.com","url":"https://www.pesches.com/products/windchime-27-corinthian-bells"},{"position":9,"position_type":-1,"domain":"windriverchimes.com","url":"https://windriverchimes.com/products/corinthian-bells%C2%AE-windsail-for-44-74-chimes"},{"position":10,"position_type":-1,"domain":"windriverchimes.com","url":"https://windriverchimes.com/products/corinthian-bells-27"}]}}}</script>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useMemo, useRef } = React;
+
+// ---------- Settings ----------
+const PASSCODE_SHA256 = '0d20ef88b4c9bd329fbdedfe31a11d0cc446550c3bcf1ec7db036e62735768ce'; // "WindRiver2026"
+const DATA_URL = 'data.json';
+const UNLOCK_KEY = 'wr-dash-unlocked';
+
+// ---------- Small helpers ----------
+const BRANDS = ['Wind River Chimes', 'Woodstock Chimes', 'ChimeTime', 'Astarin'];
+const BRAND_COLOR = { 'Wind River Chimes': '#2f6f6a', 'Woodstock Chimes': '#b5793a', 'ChimeTime': '#6a5fa8', 'Astarin': '#9a4f6b' };
+const fmtN = (v) => (typeof v === 'number' && isFinite(v) ? v.toLocaleString('en-US') : v === null || v === undefined || v === '' ? '—' : String(v));
+const fmtUSD = (v) => (typeof v === 'number' && isFinite(v) ? '$' + v.toLocaleString('en-US') : '—');
+const fmtPct = (v) => (typeof v === 'number' && isFinite(v) ? (v * 100).toFixed(1) + '%' : '—');
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDate = (s) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ''));
+  return m ? `${MONTHS[+m[2] - 1]} ${+m[3]}, ${m[1]}` : (s ? String(s) : '—');
+};
+const safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//.test(u) ? u : null);
+const bare = (d) => String(d || '').replace(/^www\./, '');
+
+// SHA-256 (small, dependency-free) so the passcode check works on http, https and file://
+function sha256(ascii) {
+  const rr = (v, a) => (v >>> a) | (v << (32 - a));
+  const maxWord = Math.pow(2, 32); let result = '';
+  const words = []; const len = ascii.length * 8;
+  const hash = []; const k = []; let primeCounter = 0; const isComposite = {};
+  for (let c = 2; primeCounter < 64; c++) {
+    if (!isComposite[c]) {
+      for (let i = 0; i < 313; i += c) isComposite[i] = c;
+      hash[primeCounter] = (Math.pow(c, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (Math.pow(c, 1 / 3) * maxWord) | 0;
+    }
+  }
+  const h = hash.slice(0, 8);
+  const bytes = unescape(encodeURIComponent(ascii)); let s = bytes + '\x80';
+  while (s.length % 64 - 56) s += '\x00';
+  for (let i = 0; i < s.length; i++) { const j = s.charCodeAt(i); words[i >> 2] |= j << ((3 - i) % 4) * 8; }
+  const bitLen = bytes.length * 8;
+  words[words.length] = ((bitLen / maxWord) | 0); words[words.length] = bitLen;
+  for (let j = 0; j < words.length;) {
+    const w = words.slice(j, j += 16); const old = h.slice(0);
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2]; const a = h[0], e = h[4];
+      const t1 = h[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & h[5]) ^ ((~e) & h[6])) + k[i]
+        + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+      const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+      h.unshift((t1 + t2) | 0); h[4] = (h[4] + t1) | 0; h.pop();
+    }
+    for (let i = 0; i < 8; i++) h[i] = (h[i] + old[i]) | 0;
+  }
+  for (let i = 0; i < 8; i++) for (let j = 3; j + 1; j--) { const b = (h[i] >> (j * 8)) & 255; result += (b < 16 ? '0' : '') + b.toString(16); }
+  return result;
+}
+
+// Lucide icon from the UMD bundle
+function Icon({ name, className = 'w-4 h-4', strokeWidth }) {
+  const node = window.lucide && window.lucide.icons && window.lucide.icons[name];
+  if (!node) return null;
+  const camel = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k.replace(/-([a-z])/g, (_, c) => c.toUpperCase()), v]));
+  const [, attrs, children] = node;
+  const a = camel(attrs); delete a.width; delete a.height;
+  if (strokeWidth) a.strokeWidth = strokeWidth;
+  return React.createElement('svg', { ...a, className, 'aria-hidden': true },
+    (children || []).map(([tag, ca], i) => React.createElement(tag, { key: i, ...camel(ca) })));
+}
+
+// ---------- Data loading ----------
+function readSnapshot() {
+  try { return JSON.parse(document.getElementById('wr-snapshot').textContent); } catch (e) { return null; }
+}
+const SECTION_KEYS = ['meta', 'research', 'search', 'ai'];
+function mergeData(fromFile, snapshot) {
+  // Use each section from data.json when it is present and well formed; otherwise the built-in snapshot.
+  const out = {}; const used = {};
+  SECTION_KEYS.forEach((k) => {
+    const ok = fromFile && fromFile[k] && typeof fromFile[k] === 'object';
+    out[k] = ok ? fromFile[k] : snapshot[k];
+    used[k] = ok ? 'data.json' : 'built-in snapshot';
+  });
+  return { data: out, used };
+}
+async function loadData() {
+  const snapshot = readSnapshot();
+  try {
+    const res = await fetch(DATA_URL + '?v=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    return mergeData(json, snapshot);
+  } catch (e) {
+    return mergeData(null, snapshot);
+  }
+}
+
+// ---------- Derived tables (same logic as the Claude dashboard) ----------
+function deriveAI(ai) {
+  const serp = ai.serp_results || {};
+  const ownSites = Object.fromEntries((ai.domains || []).map((d) => [d.brand, (d.own_sites || [d.domain]).map(bare)]));
+  const siteToBrand = {};
+  Object.entries(ownSites).forEach(([b, list]) => list.forEach((s) => { siteToBrand[s] = b; }));
+  const tag = (domain, url) => {
+    const d = bare(domain); const u = String(url).toLowerCase();
+    if (siteToBrand[d]) return [siteToBrand[d], 'Brand site'];
+    if (u.includes('astarin')) return ['Astarin', 'Reseller or marketplace'];
+    if (u.includes('corinthian') || u.includes('wind-river') || u.includes('windriver')) return ['Wind River Chimes', 'Reseller or marketplace'];
+    if (u.includes('woodstock')) return ['Woodstock Chimes', 'Reseller or marketplace'];
+    const t = d === 'google.com' ? 'Google' : /wikipedia/.test(d) ? 'Reference' : /reddit|quora|facebook/.test(d) ? 'Forums and social' : /youtube/.test(d) ? 'Video'
+      : /amazon|lowes|homedepot|etsy|ebay|wayfair|walmart/.test(d) ? 'Marketplace or big-box retailer' : 'Other retailer or site';
+    return ['', t];
+  };
+  const rows = [];
+  Object.entries(serp).forEach(([keyword, list]) => (list || []).filter((r) => r.position_type === 52).forEach((r) => {
+    const id = keyword + ' | ' + r.url;
+    if (rows.some((o) => o.id === id)) return;
+    const [brand, source_type] = tag(r.domain, r.url);
+    rows.push({ id, keyword, domain: bare(r.domain), url: r.url, brand, source_type });
+  }));
+  const matrix = Object.entries(serp).map(([keyword, list]) => {
+    const cites = rows.filter((r) => r.keyword === keyword);
+    const cell = (brand) => {
+      const c = cites.filter((r) => r.brand === brand);
+      if (c.some((r) => r.source_type === 'Brand site')) return 'Cited';
+      if (c.length) return 'Cited via reseller';
+      const pos = (list || []).filter((r) => r.position_type === -1 && (ownSites[brand] || []).includes(bare(r.domain))).map((r) => r.position);
+      return pos.length ? '#' + Math.min(...pos) + ', not cited' : '—';
+    };
+    const t = (ai.key_searches || []).find((x) => x.keyword === keyword);
+    const cells = Object.fromEntries(BRANDS.map((b) => [b, cell(b)]));
+    return {
+      keyword, search_volume: t ? t.search_volume : null, ai_overview: cites.length ? 'Yes' : 'No', cells,
+      other_sites: [...new Set(cites.filter((r) => !r.brand && r.domain !== 'google.com').map((r) => r.domain))].join(', '),
+    };
+  });
+  const compare = (ai.domains || []).map((r) => {
+    const a = (ai.authority || []).find((x) => bare(x.target) === bare(r.domain));
+    const b = (ai.brand_searches || []).find((x) => x.keyword === r.brand_search_keyword);
+    return {
+      brand: r.brand, domain: r.domain, aio_searches: r.serp_ai_overview_keywords, aio_cited: r.serp_ai_overview_positions,
+      cite_rate: r.serp_ai_overview_keywords ? r.serp_ai_overview_positions / r.serp_ai_overview_keywords : null,
+      terms_cited: matrix.filter((m) => String(m.cells[r.brand]).startsWith('Cited')).length,
+      authority_score: a ? a.ascore : null, brand_searches: b ? b.search_volume : null,
+    };
+  });
+  return { rows, matrix, compare, termCount: matrix.length };
+}
+
+// ---------- UI building blocks ----------
+function Card({ title, note, children, className = '', id }) {
+  return (
+    <div id={id} className={'rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 p-5 min-w-0 ' + className}>
+      {title && <h3 className="text-base font-medium text-stone-900 dark:text-stone-100 mb-1">{title}</h3>}
+      {note && <p className="text-xs text-stone-500 dark:text-stone-400 mb-4 leading-relaxed">{note}</p>}
+      {children}
+    </div>
+  );
+}
+function Tile({ label, value, sub, icon }) {
+  return (
+    <div className="rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 p-5">
+      <div className="flex items-center gap-2 text-xs text-stone-500 dark:text-stone-400">{icon && <Icon name={icon} className="w-3.5 h-3.5" />}{label}</div>
+      <div className="font-serif text-3xl text-stone-900 dark:text-stone-50 my-1.5 tabular">{value}</div>
+      <div className="text-xs text-stone-500 dark:text-stone-400">{sub}</div>
+    </div>
+  );
+}
+function Ext({ href, children }) {
+  const u = safeUrl(href);
+  if (!u) return <>{children}</>;
+  return <a href={u} target="_blank" rel="noopener noreferrer" className="underline decoration-stone-300 dark:decoration-stone-600 underline-offset-2 hover:decoration-stone-700 dark:hover:decoration-stone-300">{children}</a>;
+}
+// cols: [{key, label, num, render(row)}]
+function Table({ cols, rows, maxH = 'max-h-[32rem]' }) {
+  return (
+    <div className={'scroll-x overflow-y-auto ' + maxH}>
+      <table className="w-full border-collapse text-xs tabular">
+        <thead>
+          <tr>{cols.map((c) => (
+            <th key={c.key} className={'sticky top-0 bg-white dark:bg-stone-900 font-medium text-stone-500 dark:text-stone-400 px-2 py-1.5 border-b border-stone-200 dark:border-stone-700 ' + (c.num ? 'text-right' : 'text-left')}>{c.label}</th>
+          ))}</tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className="align-top">
+              {cols.map((c) => (
+                <td key={c.key} className={'px-2 py-2 border-b border-stone-100 dark:border-stone-800 text-stone-800 dark:text-stone-200 ' + (c.num ? 'text-right whitespace-nowrap' : '')}>
+                  {c.render ? c.render(r) : c.num ? fmtN(r[c.key]) : (r[c.key] ?? '')}
+                </td>
+              ))}
+            </tr>
+          ))}
+          {!rows.length && <tr><td colSpan={cols.length} className="px-2 py-6 text-center text-stone-400">No rows</td></tr>}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+function Bars({ rows, label, value, format = fmtN, colorOf }) {
+  const max = Math.max(1, ...rows.map((r) => Number(value(r)) || 0));
+  return (
+    <div className="space-y-3">
+      {rows.map((r, i) => {
+        const v = Number(value(r)) || 0;
+        return (
+          <div key={i} title={label(r) + ': ' + format(v)}>
+            <div className="text-xs text-stone-600 dark:text-stone-300 mb-1 truncate">{label(r)}</div>
+            <div className="flex items-center gap-2">
+              <div className="h-3.5 rounded" style={{ width: Math.max(0.5, (v / max) * 82) + '%', background: colorOf ? colorOf(r) : BRAND_COLOR['Wind River Chimes'] }} />
+              <span className="text-xs font-medium text-stone-900 dark:text-stone-100 tabular whitespace-nowrap">{format(v)}</span>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+function Pill({ children, tone }) {
+  const cls = tone === 'good' ? 'text-emerald-700 border-emerald-300 dark:text-emerald-300 dark:border-emerald-800'
+    : tone === 'bad' ? 'text-rose-700 border-rose-300 dark:text-rose-300 dark:border-rose-800'
+    : tone === 'warn' ? 'text-amber-700 border-amber-300 dark:text-amber-300 dark:border-amber-800'
+    : 'text-stone-600 border-stone-300 dark:text-stone-300 dark:border-stone-600';
+  return <span className={'inline-block px-1.5 rounded border whitespace-nowrap ' + cls}>{children}</span>;
+}
+function H2({ children }) { return <h2 className="text-lg font-medium text-stone-900 dark:text-stone-100 mt-8 mb-3">{children}</h2>; }
+
+// News timeline (SVG lanes per brand, 2026 items)
+function Timeline({ news }) {
+  const ref = useRef(null); const [w, setW] = useState(800); const [tip, setTip] = useState(null);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const ro = new ResizeObserver(() => setW(el.clientWidth || 800)); ro.observe(el); return () => ro.disconnect();
+  }, []);
+  const lanes = ['Wind River Chimes', 'Woodstock Chimes', 'ChimeTime'];
+  const items = news.filter((r) => String(r.date).startsWith('2026')).map((r) => ({ ...r, t: Date.parse(r.date + 'T00:00:00Z') })).filter((r) => isFinite(r.t));
+  const narrow = w < 520; const left = narrow ? 8 : 150; const right = 16; const laneH = narrow ? 56 : 46; const top = 8;
+  const H = top + lanes.length * laneH + 28;
+  const lo = Date.UTC(2026, 0, 1);
+  const maxT = items.length ? Math.max(...items.map((r) => r.t)) : Date.UTC(2026, 11, 1);
+  const hiM = new Date(maxT).getUTCMonth() + 1; const hi = Date.UTC(2026, hiM, 1);
+  const x = (t) => left + ((t - lo) / (hi - lo)) * (w - left - right);
+  const step = w < 420 ? 3 : w < 700 ? 2 : 1;
+  const ticks = []; for (let m = 0; m <= hiM; m += step) ticks.push(m);
+  return (
+    <div ref={ref} className="relative">
+      <svg width="100%" viewBox={`0 0 ${w} ${H}`} className="block">
+        {lanes.map((b, i) => {
+          const y = top + i * laneH + (narrow ? 34 : laneH / 2);
+          const mine = items.filter((r) => r.brand === b);
+          return (
+            <g key={b}>
+              <line x1={left} x2={w - right} y1={y} y2={y} className="stroke-stone-200 dark:stroke-stone-700" />
+              <text x={narrow ? left : 0} y={narrow ? y - 14 : y + 4} className="fill-stone-500 dark:fill-stone-400 text-[11px]">{b}</text>
+              {!mine.length && <text x={narrow ? left + 140 : left + 4} y={narrow ? y - 14 : y - 8} className="fill-stone-400 text-[11px]">No 2026 items found</text>}
+              {mine.map((r, j) => (
+                <circle key={j} cx={x(r.t)} cy={y} r="6" fill={BRAND_COLOR[b]} className="stroke-white dark:stroke-stone-900 cursor-pointer" strokeWidth="2"
+                  onMouseEnter={(e) => setTip({ x: x(r.t), y, r })} onMouseLeave={() => setTip(null)}
+                  onClick={() => { const u = safeUrl(r.url); if (u) window.open(u, '_blank', 'noopener'); }} />
+              ))}
+            </g>
+          );
+        })}
+        <line x1={left} x2={w - right} y1={H - 24} y2={H - 24} className="stroke-stone-300 dark:stroke-stone-600" />
+        {ticks.map((m) => { const t = Date.UTC(2026, m, 1); const xx = x(t); return (
+          <g key={m}><line x1={xx} x2={xx} y1={H - 24} y2={H - 20} className="stroke-stone-300 dark:stroke-stone-600" />
+            <text x={xx} y={H - 8} textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 text-[11px]">{MONTHS[m % 12]}</text></g>
+        ); })}
+      </svg>
+      {tip && (
+        <div className="absolute pointer-events-none z-10 max-w-64 rounded-md border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 shadow-lg px-2.5 py-1.5 text-xs"
+          style={{ left: Math.min(Math.max(0, (tip.x / w) * (ref.current ? ref.current.clientWidth : w) - 20), (ref.current ? ref.current.clientWidth : w) - 260), top: tip.y + 12 }}>
+          <div className="text-stone-500 dark:text-stone-400">{fmtDate(tip.r.date)} · {tip.r.outlet}</div>
+          <div className="text-stone-900 dark:text-stone-100">{tip.r.headline}</div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---------- Passcode screen ----------
+function Gate({ onUnlock }) {
+  const [val, setVal] = useState(''); const [err, setErr] = useState(false); const [show, setShow] = useState(false);
+  const submit = (e) => {
+    e.preventDefault();
+    if (sha256(val.trim()) === PASSCODE_SHA256) {
+      try { sessionStorage.setItem(UNLOCK_KEY, PASSCODE_SHA256); } catch (x) {}
+      onUnlock();
+    } else { setErr(true); }
+  };
+  return (
+    <div className="min-h-screen flex items-center justify-center px-4 font-sans">
+      <form onSubmit={submit} className="w-full max-w-sm rounded-2xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 p-7 shadow-sm">
+        <div className="w-10 h-10 rounded-full bg-brand-soft dark:bg-stone-800 text-brand dark:text-teal-300 flex items-center justify-center mb-4"><Icon name="Lock" className="w-5 h-5" /></div>
+        <h1 className="font-serif text-2xl text-stone-900 dark:text-stone-50 mb-1">Wind River dashboard</h1>
+        <p className="text-sm text-stone-500 dark:text-stone-400 mb-5">Enter the passcode you were given to view the competitive marketing dashboard.</p>
+        <label htmlFor="pc" className="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1.5">Passcode</label>
+        <div className="relative">
+          <input id="pc" type={show ? 'text' : 'password'} autoFocus autoComplete="current-password" value={val}
+            onChange={(e) => { setVal(e.target.value); setErr(false); }}
+            className={'w-full rounded-lg border bg-white dark:bg-stone-950 text-stone-900 dark:text-stone-100 px-3 py-2.5 pr-10 text-sm outline-none focus:ring-2 focus:ring-brand/40 ' + (err ? 'border-rose-400' : 'border-stone-300 dark:border-stone-600')} />
+          <button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Hide passcode' : 'Show passcode'} className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200">
+            <Icon name={show ? 'EyeOff' : 'Eye'} />
+          </button>
+        </div>
+        {err && <p className="text-xs text-rose-600 dark:text-rose-400 mt-2">That passcode isn’t right. Check it and try again.</p>}
+        <button type="submit" className="mt-5 w-full rounded-lg bg-brand hover:opacity-90 text-white text-sm font-medium py-2.5">View dashboard</button>
+        <p className="text-[11px] text-stone-400 mt-4">Prepared by Communica for Wind River Chimes.</p>
+      </form>
+    </div>
+  );
+}
+
+// ---------- Tabs ----------
+const TABS = [
+  ['overview', 'Overview', 'LayoutDashboard'], ['reviews', 'Reviews', 'Star'], ['news', 'News & PR', 'Newspaper'],
+  ['content', 'Content & social', 'PenLine'], ['search', 'Search & pricing', 'Search'], ['ai', 'AI visibility', 'Sparkles'], ['vetting', 'Source vetting', 'ShieldCheck'],
+];
+
+function Overview({ d }) {
+  const R = d.research;
+  const wr = (R.reviews || []).find((r) => r.id === 'wr_site') || {};
+  const wdTp = (R.reviews || []).find((r) => r.id === 'wd_tp') || {};
+  const seoWr = (d.search.sites || []).find((s) => s.brand === 'Wind River Chimes') || {};
+  const posts = (R.blog_posts || []).filter((r) => r.brand === 'Wind River Chimes' && String(r.date).startsWith('2026')).length;
+  return (
+    <>
+      <div className="grid gap-4 mb-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 11rem), 1fr))' }}>
+        <Tile icon="Star" label="Wind River rating, own site" value={wr.rating ?? '—'} sub="Stars out of 5, verified buyers" />
+        <Tile icon="MessageSquare" label="Wind River reviews, own site" value={fmtN(wr.review_count)} sub="All time" />
+        <Tile icon="StarHalf" label="Woodstock on Trustpilot" value={wdTp.rating ?? '—'} sub="Stars out of 5, small sample" />
+        <Tile icon="TrendingUp" label="Wind River organic search visits" value={fmtN(seoWr.organic_traffic)} sub={'Per month, US, Semrush, ' + fmtDate(d.search.saved_on)} />
+        <Tile icon="PenLine" label="Wind River blog posts, 2026" value={posts} sub="ChimeTime: none since mid-2024" />
+      </div>
+      <Card title="What it means for Wind River" note="One finding per row, each with the source it rests on.">
+        <Table rows={R.insights || []} cols={[
+          { key: 'area', label: 'Area', render: (r) => <span className="whitespace-nowrap">{r.area}</span> },
+          { key: 'takeaway', label: 'Takeaway' },
+          { key: 'outlet', label: 'Source', render: (r) => <Ext href={r.url}>{r.outlet}</Ext> },
+          { key: 'date', label: 'Dated', render: (r) => <span className="whitespace-nowrap">{fmtDate(r.date)}</span> },
+        ]} />
+      </Card>
+      <H2>Brand snapshot</H2>
+      <Card note="Ownership, positioning and the offers on each home page.">
+        <Table rows={R.brands || []} cols={[
+          { key: 'brand', label: 'Brand' }, { key: 'owner', label: 'Owner' }, { key: 'base', label: 'Based' }, { key: 'founded', label: 'Founded' },
+          { key: 'positioning', label: 'Positioning' }, { key: 'current_promo', label: 'Current offer' },
+          { key: 'outlet', label: 'Source', render: (r) => <Ext href={r.url}>{r.outlet}</Ext> },
+        ]} />
+      </Card>
+    </>
+  );
+}
+
+function Reviews({ d }) {
+  const R = d.research;
+  const withCount = (R.reviews || []).filter((r) => r.review_count !== null && r.review_count !== undefined).sort((a, b) => b.review_count - a.review_count);
+  const toneOf = (t) => (/praise|pos/i.test(t) ? 'good' : /complaint|neg/i.test(t) ? 'bad' : 'warn');
+  return (
+    <>
+      <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 24rem), 1fr))' }}>
+        <Card title="Review volume by platform" note="Count of reviews or testimonials each brand shows. Own-site counts are self-reported.">
+          <Bars rows={withCount} label={(r) => r.brand + ' · ' + r.platform} value={(r) => r.review_count} colorOf={(r) => BRAND_COLOR[r.brand]} />
+        </Card>
+        <Card title="Ratings and standing" note="A dash means the platform shows no figure.">
+          <Table rows={R.reviews || []} cols={[
+            { key: 'brand', label: 'Brand' }, { key: 'platform', label: 'Platform' },
+            { key: 'rating', label: 'Rating', num: true }, { key: 'review_count', label: 'Reviews', num: true },
+            { key: 'detail', label: 'Detail' }, { key: 'outlet', label: 'Source', render: (r) => <Ext href={r.url}>{r.outlet}</Ext> },
+          ]} />
+        </Card>
+      </div>
+      <H2>What customers say</H2>
+      <Card note="Recurring themes, paraphrased from the reviews on each source.">
+        <Table rows={(R.review_themes || []).slice().sort((a, b) => a.brand.localeCompare(b.brand) || String(a.tone).localeCompare(String(b.tone)))} cols={[
+          { key: 'brand', label: 'Brand', render: (r) => <span className="whitespace-nowrap">{r.brand}</span> },
+          { key: 'tone', label: 'Tone', render: (r) => <Pill tone={toneOf(r.tone)}>{r.tone}</Pill> },
+          { key: 'theme', label: 'Theme' }, { key: 'outlet', label: 'Source', render: (r) => <Ext href={r.url}>{r.outlet}</Ext> },
+        ]} />
+      </Card>
+    </>
+  );
+}
+
+function News({ d }) {
+  const news = d.research.news || [];
+  return (
+    <>
+      <Card title="2026 timeline" note="News, PR, launches and promotions this year, by brand. Hover a dot for the headline; click to open it.">
+        <Timeline news={news} />
+      </Card>
+      <H2>All items</H2>
+      <Card note="Newest first. Older items are kept only as context.">
+        <Table rows={news.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)))} cols={[
+          { key: 'date', label: 'Date', render: (r) => <span className="whitespace-nowrap">{fmtDate(r.date)}</span> },
+          { key: 'brand', label: 'Brand', render: (r) => <span className="whitespace-nowrap">{r.brand}</span> },
+          { key: 'kind', label: 'Type' }, { key: 'headline', label: 'Headline' },
+          { key: 'outlet', label: 'Source', render: (r) => <Ext href={r.url}>{r.outlet}</Ext> },
+        ]} />
+      </Card>
+    </>
+  );
+}
+
+function Content({ d }) {
+  const R = d.research;
+  const linked = (v) => <Pill tone={/^linked/i.test(String(v)) ? 'good' : undefined}>{v}</Pill>;
+  return (
+    <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 24rem), 1fr))' }}>
+      <Card title="Blog publishing" note="Wind River's 2026 posts and ChimeTime's most recent post.">
+        <Table rows={(R.blog_posts || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)))} cols={[
+          { key: 'date', label: 'Date', render: (r) => <span className="whitespace-nowrap">{fmtDate(r.date)}</span> },
+          { key: 'brand', label: 'Brand' }, { key: 'title', label: 'Title', render: (r) => <Ext href={r.url}>{r.title}</Ext> },
+        ]} />
+      </Card>
+      <Card title="Social channels" note="Accounts each brand links from its home page. Follower counts are left out: Instagram and Facebook block automated reads, so they couldn't be verified.">
+        <Table rows={R.social || []} cols={[
+          { key: 'platform', label: 'Platform' }, { key: 'wind_river', label: 'Wind River', render: (r) => linked(r.wind_river) },
+          { key: 'woodstock', label: 'Woodstock', render: (r) => linked(r.woodstock) }, { key: 'chimetime', label: 'ChimeTime', render: (r) => linked(r.chimetime) },
+        ]} />
+      </Card>
+    </div>
+  );
+}
+
+function Search({ d }) {
+  const S = d.search; const R = d.research;
+  const sites = (S.sites || []).slice().sort((a, b) => b.organic_traffic - a.organic_traffic);
+  const kwCols = [
+    { key: 'keyword', label: 'Keyword', render: (r) => <Ext href={r.url}>{r.keyword}</Ext> },
+    { key: 'position', label: 'Pos.', num: true }, { key: 'search_volume', label: 'Volume', num: true }, { key: 'traffic', label: 'Visits', num: true },
+  ];
+  const kwNotes = { 'Wind River Chimes': 'Ten keywords sending the most visits. Click a keyword for the ranking page.', 'Woodstock Chimes': 'Ten keywords sending the most visits.', 'ChimeTime': 'Ten keywords sending the most visits. Watch for Corinthian Bells terms.' };
+  const grid = { gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 24rem), 1fr))' };
+  return (
+    <>
+      <p className="text-sm text-stone-500 dark:text-stone-400 mb-4">Search figures saved from {S.source || 'Semrush'} on <b className="text-stone-700 dark:text-stone-200">{fmtDate(S.saved_on)}</b>. Pricing and shipping are from the {fmtDate(R.saved_on)} research snapshot.</p>
+      <div className="grid gap-4" style={grid}>
+        <Card title="Organic search visits per month" note="Semrush estimate of monthly visits from Google organic results, US.">
+          <Bars rows={sites} label={(r) => r.brand + ' · ' + r.domain} value={(r) => r.organic_traffic} colorOf={(r) => BRAND_COLOR[r.brand]} />
+        </Card>
+        <Card title="Search footprint" note="Keywords ranking in Google's top 100, estimated visits, what that traffic would cost in ads ($/mo), and paid keywords. Semrush, US.">
+          <Table rows={sites} cols={[
+            { key: 'domain', label: 'Site' }, { key: 'organic_keywords', label: 'Organic keywords', num: true },
+            { key: 'organic_traffic', label: 'Organic visits', num: true }, { key: 'organic_cost', label: 'Traffic value', num: true, render: (r) => fmtUSD(r.organic_cost) },
+            { key: 'adwords_keywords', label: 'Paid keywords', num: true },
+          ]} />
+        </Card>
+      </div>
+      <H2>Top organic keywords by traffic</H2>
+      <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 20rem), 1fr))' }}>
+        {Object.entries(S.top_keywords || {}).map(([brand, rows]) => (
+          <Card key={brand} title={brand === 'Wind River Chimes' ? 'Wind River' : brand} note={kwNotes[brand] || 'Top keywords by visits.'}>
+            <Table rows={rows || []} cols={kwCols} />
+          </Card>
+        ))}
+      </div>
+      <div className="grid gap-4 mt-4" style={grid}>
+        <Card title="Wind River's top paid-search keywords" note="Conversion value from Wind River's own Google Ads report (historical, all-time). Brand and Corinthian Bells terms lead; memorial and personalized are real clusters.">
+          <Bars rows={(R.keywords || []).slice().sort((a, b) => b.conv_value - a.conv_value)} label={(r) => r.keyword} value={(r) => r.conv_value} format={fmtUSD} />
+        </Card>
+      </div>
+      <div className="grid gap-4 mt-4" style={grid}>
+        <Card title="Corinthian Bells price check ($)" note="Same chime, Wind River direct vs ChimeTime, read from both sites.">
+          <Table rows={R.pricing || []} cols={[
+            { key: 'size', label: 'Size' }, { key: 'wind_river', label: 'Wind River', num: true, render: (r) => fmtUSD(r.wind_river) },
+            { key: 'chimetime', label: 'ChimeTime', num: true, render: (r) => fmtUSD(r.chimetime) },
+            { key: 'gap', label: 'Difference', num: true, render: (r) => { const g = Number(r.chimetime) - Number(r.wind_river); return isFinite(g) ? (g > 0 ? '+' : g < 0 ? '−' : '') + '$' + Math.abs(g).toLocaleString('en-US') : '—'; } },
+          ]} />
+        </Card>
+        <Card title="Free shipping and guarantees" note="Order minimum for free U.S. shipping ($), from each home page.">
+          <Table rows={R.brands || []} cols={[
+            { key: 'brand', label: 'Brand' }, { key: 'free_ship_over', label: 'Free shipping over', num: true, render: (r) => fmtUSD(r.free_ship_over) },
+            { key: 'guarantee', label: 'Guarantee' }, { key: 'outlet', label: 'Source', render: (r) => <Ext href={r.url}>{r.outlet}</Ext> },
+          ]} />
+        </Card>
+      </div>
+      <H2>Similarweb traffic rank (snapshot, Sep 2026)</H2>
+      <Card>
+        <Table rows={R.web_rank || []} cols={[
+          { key: 'domain', label: 'Site' }, { key: 'global_rank', label: 'Global rank', num: true }, { key: 'us_rank', label: 'US rank', num: true },
+          { key: 'category_rank', label: 'Home & garden rank', num: true }, { key: 'outlet', label: 'Source', render: (r) => <Ext href={r.url}>{r.outlet}</Ext> },
+        ]} />
+      </Card>
+    </>
+  );
+}
+
+function AIVis({ d }) {
+  const A = d.ai;
+  const { rows, matrix, compare, termCount } = useMemo(() => deriveAI(A), [A]);
+  const wr = compare.find((c) => c.brand === 'Wind River Chimes') || {};
+  const sorted = compare.slice().sort((a, b) => (b.cite_rate || 0) - (a.cite_rate || 0));
+  const cellTone = (v) => (v === 'Cited' ? 'good' : v === 'Cited via reseller' ? 'warn' : undefined);
+  return (
+    <>
+      <p className="text-sm text-stone-500 dark:text-stone-400 mb-5 max-w-4xl leading-relaxed">How often AI answers point shoppers to Wind River versus Woodstock Chimes, ChimeTime and Astarin. <b className="text-stone-700 dark:text-stone-200">Google AI search</b> (AI Overviews) is measured from Semrush, saved <b className="text-stone-700 dark:text-stone-200">{fmtDate(A.saved_on)}</b>{A.next_refresh ? <>; next refresh <b className="text-stone-700 dark:text-stone-200">{fmtDate(A.next_refresh)}</b></> : null}. <b className="text-stone-700 dark:text-stone-200">ChatGPT and Gemini</b> are not measured yet.</p>
+      <div className="grid gap-4 mb-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 11rem), 1fr))' }}>
+        <Tile icon="Sparkles" label="Wind River searches citing it in Google AI" value={fmtN(wr.aio_cited)} sub="AI Overviews that cite windriverchimes.com, US" />
+        <Tile icon="Percent" label="Wind River AI citation rate" value={fmtPct(wr.cite_rate)} sub="Of its searches that show an AI Overview" />
+        <Tile icon="ListChecks" label="Key wind chime searches citing Wind River" value={wr.terms_cited ?? '—'} sub={`Out of ${termCount} checked below`} />
+        <Tile icon="Award" label="Wind River Authority Score" value={wr.authority_score ?? '—'} sub="Semrush, 0–100, from backlink strength" />
+      </div>
+      <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 24rem), 1fr))' }}>
+        <Card title="Google AI citation rate by brand" note="Of each site's ranking searches that show a Google AI Overview, the share where the AI cites that site. Astarin is measured on astarinchimes.com; most of its sales are on Amazon.">
+          <Bars rows={sorted} label={(r) => r.brand + ' · ' + r.domain} value={(r) => r.cite_rate || 0} format={fmtPct} colorOf={(r) => BRAND_COLOR[r.brand]} />
+        </Card>
+        <Card title="AI visibility, authority and brand demand" note="Brand searches: monthly US searches for each brand's name. Authority: Semrush's 0–100 backlink strength score.">
+          <Table rows={sorted} cols={[
+            { key: 'brand', label: 'Brand' }, { key: 'aio_searches', label: 'AI Overview searches', num: true }, { key: 'aio_cited', label: 'Cited in', num: true },
+            { key: 'cite_rate', label: 'Rate', num: true, render: (r) => fmtPct(r.cite_rate) }, { key: 'terms_cited', label: `Key searches cited (of ${termCount})`, num: true },
+            { key: 'authority_score', label: 'Authority', num: true }, { key: 'brand_searches', label: 'Brand searches/mo', num: true },
+          ]} />
+        </Card>
+      </div>
+      <H2>Who Google's AI cites for key wind chime searches</H2>
+      <Card note={'"Cited" means the brand appears as a source in the AI Overview; "via reseller" means only a reseller or marketplace page for that brand does. "#3, not cited" means the brand ranks in the regular results but the AI doesn\'t cite it. A dash means neither.'}>
+        <Table rows={matrix} cols={[
+          { key: 'keyword', label: 'Search' }, { key: 'search_volume', label: 'Searches/mo', num: true }, { key: 'ai_overview', label: 'AI Overview' },
+          ...BRANDS.map((b) => ({ key: b, label: b === 'Wind River Chimes' ? 'Wind River' : b === 'Woodstock Chimes' ? 'Woodstock' : b, render: (r) => <Pill tone={cellTone(r.cells[b])}>{r.cells[b]}</Pill> })),
+          { key: 'other_sites', label: 'Other sites the AI cites' },
+        ]} />
+      </Card>
+      <div className="grid gap-4 mt-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 24rem), 1fr))' }}>
+        <Card title="Every Google AI citation" note="Each page Google's AI cites for the searches above. Click a site to open the cited page.">
+          <Table rows={rows.slice().sort((a, b) => a.keyword.localeCompare(b.keyword) || String(b.brand).localeCompare(String(a.brand)))} cols={[
+            { key: 'keyword', label: 'Search' }, { key: 'domain', label: 'Cited site', render: (r) => <Ext href={r.url}>{r.domain}</Ext> },
+            { key: 'brand', label: 'Brand' }, { key: 'source_type', label: 'Type' },
+          ]} />
+        </Card>
+        <Card title="ChatGPT and Gemini: not measured yet" note="Semrush, the source above, covers Google's AI answers only.">
+          <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed mb-3">An AI visibility tracker (such as Amplitude AI Visibility) can measure how ChatGPT, Gemini, Claude and Google's AI Overviews mention a brand, its rivals and the sources they cite. Once Wind River is set up there, those scores can be added to this tab.</p>
+          <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed"><b className="text-stone-700 dark:text-stone-200">Suggested setup:</b> brand Wind River Chimes (windriverchimes.com), with Corinthian Bells, Arabesque and Shenandoah Melodies as aliases; competitors Woodstock Chimes, ChimeTime and Astarin; prompts such as "best wind chimes", "best memorial wind chime gift", "deep tone wind chimes made in USA", "large wind chimes for outside".</p>
+        </Card>
+      </div>
+    </>
+  );
+}
+
+function Vetting({ d }) {
+  const tone = (v) => (v === 'Used' ? 'good' : v === 'Rejected' ? 'bad' : 'warn');
+  return (
+    <Card title="Source vetting log" note="Every source considered. Used: dated and primary. Used with caution: dated but third-party or thin. Rejected: undated, stale despite a current-year title, or an aggregator.">
+      <Table rows={d.research.sources_log || []} cols={[
+        { key: 'source', label: 'Source', render: (r) => <Ext href={r.url}>{r.source}</Ext> },
+        { key: 'published', label: 'Published', render: (r) => <span className="whitespace-nowrap">{r.published}</span> },
+        { key: 'verdict', label: 'Verdict', render: (r) => <Pill tone={tone(r.verdict)}>{r.verdict}</Pill> },
+        { key: 'reason', label: 'Why' },
+      ]} />
+    </Card>
+  );
+}
+
+function Freshness({ d, used }) {
+  const items = [
+    ['Search', d.search.saved_on, d.search.next_refresh ? 'next ' + fmtDate(d.search.next_refresh) : 'Semrush', used.search],
+    ['AI visibility', d.ai.saved_on, d.ai.next_refresh ? 'next ' + fmtDate(d.ai.next_refresh) : 'Semrush', used.ai],
+    ['Reviews, news, content, pricing', d.research.saved_on, 'research snapshot', used.research],
+  ];
+  return (
+    <div className="flex flex-wrap gap-2 mb-6">
+      {items.map(([label, date, extra, src]) => (
+        <span key={label} className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-1 text-xs text-stone-600 dark:text-stone-300"
+          title={'Loaded from ' + src}>
+          <Icon name="CalendarClock" className="w-3.5 h-3.5 text-stone-400" />
+          <span className="font-medium text-stone-800 dark:text-stone-100">{label}</span> saved {fmtDate(date)} · {extra}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function Dashboard({ d, used, onLock }) {
+  const initial = (location.hash || '').slice(1);
+  const [tab, setTab] = useState(TABS.some((t) => t[0] === initial) ? initial : 'overview');
+  useEffect(() => { try { history.replaceState(null, '', '#' + tab); } catch (e) {} }, [tab]);
+  const View = { overview: Overview, reviews: Reviews, news: News, content: Content, search: Search, ai: AIVis, vetting: Vetting }[tab];
+  const fallback = Object.values(used).includes('built-in snapshot');
+  return (
+    <div className="font-sans text-stone-800 dark:text-stone-200 max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <div className="flex items-start justify-between gap-4 mb-2">
+        <h1 className="font-serif text-3xl sm:text-4xl text-stone-900 dark:text-stone-50">{d.meta.title || 'Wind River competitive marketing'}</h1>
+        <button onClick={onLock} className="shrink-0 inline-flex items-center gap-1.5 text-xs text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 border border-stone-200 dark:border-stone-700 rounded-lg px-2.5 py-1.5"><Icon name="LogOut" className="w-3.5 h-3.5" />Lock</button>
+      </div>
+      <p className="text-sm text-stone-500 dark:text-stone-400 mb-4 max-w-4xl leading-relaxed">Wind River Chimes against Woodstock Chimes and ChimeTime (and Astarin for AI visibility) across reviews, news and PR, content, social, search, pricing and AI search. Every row links to the page it came from; the Source vetting tab lists what was used and what was thrown out, and why.</p>
+      <Freshness d={d} used={used} />
+      {fallback && <p className="text-[11px] text-stone-400 -mt-4 mb-5">Showing the built-in snapshot for part of this page (data.json not found or unreadable).</p>}
+      <nav role="tablist" className="flex gap-1 border-b border-stone-200 dark:border-stone-700 mb-6 overflow-x-auto">
+        {TABS.map(([id, label, icon]) => (
+          <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
+            className={'inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-2 text-sm border-b-2 -mb-px ' + (tab === id ? 'border-brand text-stone-900 dark:text-stone-50 dark:border-teal-400' : 'border-transparent text-stone-500 hover:text-stone-800 dark:hover:text-stone-200')}>
+            <Icon name={icon} className="w-4 h-4" />{label}
+          </button>
+        ))}
+      </nav>
+      <View d={d} />
+      <footer className="mt-12 pt-4 border-t border-stone-200 dark:border-stone-800 text-[11px] text-stone-400">Prepared by Communica · Search and AI data: Semrush (US) · Research sources are cited on every row.</footer>
+    </div>
+  );
+}
+
+function App() {
+  const [unlocked, setUnlocked] = useState(() => { try { return sessionStorage.getItem(UNLOCK_KEY) === PASSCODE_SHA256; } catch (e) { return false; } });
+  const [state, setState] = useState(null);
+  useEffect(() => { if (unlocked && !state) loadData().then(setState); }, [unlocked]);
+  if (!unlocked) return <Gate onUnlock={() => setUnlocked(true)} />;
+  if (!state) return <div id="boot">Loading dashboard…</div>;
+  return <Dashboard d={state.data} used={state.used} onLock={() => { try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) {} setUnlocked(false); }} />;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

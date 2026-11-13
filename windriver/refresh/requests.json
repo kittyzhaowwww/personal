@@ -1,0 +1,335 @@
+{
+  "ai_dom_wr": {
+    "tool": "execute_report",
+    "report": "domain_rank",
+    "params": {
+      "target": "windriverchimes.com",
+      "database": "us",
+      "export_columns": [
+        "domain",
+        "rank",
+        "organic_keywords",
+        "organic_traffic",
+        "organic_traffic_cost",
+        "paid_keywords",
+        "serp_ai_overview_keywords",
+        "serp_ai_overview_positions"
+      ]
+    }
+  },
+  "ai_dom_wd": {
+    "tool": "execute_report",
+    "report": "domain_rank",
+    "params": {
+      "target": "chimes.com",
+      "database": "us",
+      "export_columns": [
+        "domain",
+        "rank",
+        "organic_keywords",
+        "organic_traffic",
+        "organic_traffic_cost",
+        "paid_keywords",
+        "serp_ai_overview_keywords",
+        "serp_ai_overview_positions"
+      ]
+    }
+  },
+  "ai_dom_ct": {
+    "tool": "execute_report",
+    "report": "domain_rank",
+    "params": {
+      "target": "chimetime.com",
+      "database": "us",
+      "export_columns": [
+        "domain",
+        "rank",
+        "organic_keywords",
+        "organic_traffic",
+        "organic_traffic_cost",
+        "paid_keywords",
+        "serp_ai_overview_keywords",
+        "serp_ai_overview_positions"
+      ]
+    }
+  },
+  "ai_dom_as": {
+    "tool": "execute_report",
+    "report": "domain_rank",
+    "params": {
+      "target": "astarinchimes.com",
+      "database": "us",
+      "export_columns": [
+        "domain",
+        "rank",
+        "organic_keywords",
+        "organic_traffic",
+        "organic_traffic_cost",
+        "paid_keywords",
+        "serp_ai_overview_keywords",
+        "serp_ai_overview_positions"
+      ]
+    }
+  },
+  "ai_authority": {
+    "tool": "execute_report",
+    "report": "backlinks_comparison",
+    "params": {
+      "targets": [
+        "windriverchimes.com",
+        "chimes.com",
+        "chimetime.com",
+        "astarinchimes.com"
+      ],
+      "target_types": [
+        "root_domain",
+        "root_domain",
+        "root_domain",
+        "root_domain"
+      ],
+      "export_columns": [
+        "target",
+        "authority_score",
+        "backlinks_num",
+        "domains_num",
+        "follows_num",
+        "nofollows_num"
+      ]
+    }
+  },
+  "ai_terms": {
+    "tool": "execute_report",
+    "report": "phrase_these",
+    "params": {
+      "database": "us",
+      "phrase": "wind chimes;best wind chimes;memorial wind chimes;deep tone wind chimes;large wind chimes;personalized wind chimes;wind chimes made in usa;corinthian bells wind chimes",
+      "export_columns": [
+        "keyword",
+        "volume",
+        "cpc",
+        "competitive_density",
+        "keyword_difficulty",
+        "intent"
+      ]
+    }
+  },
+  "ai_brand_search": {
+    "tool": "execute_report",
+    "report": "phrase_these",
+    "params": {
+      "database": "us",
+      "phrase": "astarin wind chimes;astarin;wind river chimes;woodstock chimes;chimetime;chime time wind chimes;corinthian bells wind chimes",
+      "export_columns": [
+        "keyword",
+        "volume",
+        "cpc",
+        "competitive_density",
+        "keyword_difficulty",
+        "intent"
+      ]
+    }
+  },
+  "ai_s_windchimes": {
+    "tool": "execute_report",
+    "report": "phrase_organic",
+    "params": {
+      "database": "us",
+      "phrase": "wind chimes",
+      "display_limit": 10,
+      "positions_type": "all",
+      "export_columns": [
+        "position",
+        "position_type",
+        "domain",
+        "url"
+      ]
+    }
+  },
+  "ai_s_best": {
+    "tool": "execute_report",
+    "report": "phrase_organic",
+    "params": {
+      "database": "us",
+      "phrase": "best wind chimes",
+      "display_limit": 10,
+      "positions_type": "all",
+      "export_columns": [
+        "position",
+        "position_type",
+        "domain",
+        "url"
+      ]
+    }
+  },
+  "ai_s_memorial": {
+    "tool": "execute_report",
+    "report": "phrase_organic",
+    "params": {
+      "database": "us",
+      "phrase": "memorial wind chimes",
+      "display_limit": 10,
+      "positions_type": "all",
+      "export_columns": [
+        "position",
+        "position_type",
+        "domain",
+        "url"
+      ]
+    }
+  },
+  "ai_s_deeptone": {
+    "tool": "execute_report",
+    "report": "phrase_organic",
+    "params": {
+      "database": "us",
+      "phrase": "deep tone wind chimes",
+      "display_limit": 10,
+      "positions_type": "all",
+      "export_columns": [
+        "position",
+        "position_type",
+        "domain",
+        "url"
+      ]
+    }
+  },
+  "ai_s_large": {
+    "tool": "execute_report",
+    "report": "phrase_organic",
+    "params": {
+      "database": "us",
+      "phrase": "large wind chimes",
+      "display_limit": 10,
+      "positions_type": "all",
+      "export_columns": [
+        "position",
+        "position_type",
+        "domain",
+        "url"
+      ]
+    }
+  },
+  "ai_s_personalized": {
+    "tool": "execute_report",
+    "report": "phrase_organic",
+    "params": {
+      "database": "us",
+      "phrase": "personalized wind chimes",
+      "display_limit": 10,
+      "positions_type": "all",
+      "export_columns": [
+        "position",
+        "position_type",
+        "domain",
+        "url"
+      ]
+    }
+  },
+  "ai_s_usa": {
+    "tool": "execute_report",
+    "report": "phrase_organic",
+    "params": {
+      "database": "us",
+      "phrase": "wind chimes made in usa",
+      "display_limit": 10,
+      "positions_type": "all",
+      "export_columns": [
+        "position",
+        "position_type",
+        "domain",
+        "url"
+      ]
+    }
+  },
+  "ai_s_corinthian": {
+    "tool": "execute_report",
+    "report": "phrase_organic",
+    "params": {
+      "database": "us",
+      "phrase": "corinthian bells wind chimes",
+      "display_limit": 10,
+      "positions_type": "all",
+      "export_columns": [
+        "position",
+        "position_type",
+        "domain",
+        "url"
+      ]
+    }
+  },
+  "seo_wr": {
+    "tool": "execute_report",
+    "report": "domain_rank",
+    "params": {
+      "database": "us",
+      "target": "windriverchimes.com"
+    }
+  },
+  "kw_wr": {
+    "tool": "execute_report",
+    "report": "resource_organic",
+    "params": {
+      "database": "us",
+      "display_limit": 10,
+      "display_sort": "traffic_desc",
+      "export_columns": [
+        "keyword",
+        "position",
+        "volume",
+        "traffic",
+        "url"
+      ],
+      "target": "windriverchimes.com"
+    }
+  },
+  "seo_wd": {
+    "tool": "execute_report",
+    "report": "domain_rank",
+    "params": {
+      "database": "us",
+      "target": "chimes.com"
+    }
+  },
+  "kw_wd": {
+    "tool": "execute_report",
+    "report": "resource_organic",
+    "params": {
+      "database": "us",
+      "display_limit": 10,
+      "display_sort": "traffic_desc",
+      "export_columns": [
+        "keyword",
+        "position",
+        "volume",
+        "traffic",
+        "url"
+      ],
+      "target": "chimes.com"
+    }
+  },
+  "seo_ct": {
+    "tool": "execute_report",
+    "report": "domain_rank",
+    "params": {
+      "database": "us",
+      "target": "chimetime.com"
+    }
+  },
+  "kw_ct": {
+    "tool": "execute_report",
+    "report": "resource_organic",
+    "params": {
+      "database": "us",
+      "display_limit": 10,
+      "display_sort": "traffic_desc",
+      "export_columns": [
+        "keyword",
+        "position",
+        "volume",
+        "traffic",
+        "url"
+      ],
+      "target": "chimetime.com"
+    }
+  }
+}
