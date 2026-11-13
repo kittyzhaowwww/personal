@@ -952,20 +952,20 @@
         }
       ]
     },
-    "next_refresh": "2026-11-16"
+    "next_refresh": "2026-11-20"
   },
   "ai": {
-    "saved_on": "2026-11-10",
-    "next_refresh": "2026-11-16",
+    "saved_on": "2026-11-13",
+    "next_refresh": "2026-11-20",
     "source": "Semrush, US database: Google AI Overview citations (SERP feature 52), Authority Score and brand-name search volume",
     "domains": [
       {
         "brand": "Wind River Chimes",
         "domain": "windriverchimes.com",
-        "organic_keywords": 3280,
-        "organic_traffic": 21739,
-        "serp_ai_overview_keywords": 2523,
-        "serp_ai_overview_positions": 596,
+        "organic_keywords": 3251,
+        "organic_traffic": 21581,
+        "serp_ai_overview_keywords": 2564,
+        "serp_ai_overview_positions": 601,
         "brand_search_keyword": "wind river chimes",
         "own_sites": [
           "windriverchimes.com"
@@ -974,10 +974,10 @@
       {
         "brand": "Woodstock Chimes",
         "domain": "chimes.com",
-        "organic_keywords": 3411,
-        "organic_traffic": 27006,
-        "serp_ai_overview_keywords": 2549,
-        "serp_ai_overview_positions": 505,
+        "organic_keywords": 3436,
+        "organic_traffic": 27350,
+        "serp_ai_overview_keywords": 2587,
+        "serp_ai_overview_positions": 509,
         "brand_search_keyword": "woodstock chimes",
         "own_sites": [
           "chimes.com",
@@ -987,10 +987,10 @@
       {
         "brand": "ChimeTime",
         "domain": "chimetime.com",
-        "organic_keywords": 639,
-        "organic_traffic": 5770,
-        "serp_ai_overview_keywords": 490,
-        "serp_ai_overview_positions": 50,
+        "organic_keywords": 642,
+        "organic_traffic": 5772,
+        "serp_ai_overview_keywords": 494,
+        "serp_ai_overview_positions": 53,
         "brand_search_keyword": "chimetime",
         "own_sites": [
           "chimetime.com"
@@ -999,10 +999,10 @@
       {
         "brand": "Astarin",
         "domain": "astarinchimes.com",
-        "organic_keywords": 489,
+        "organic_keywords": 496,
         "organic_traffic": 661,
-        "serp_ai_overview_keywords": 345,
-        "serp_ai_overview_positions": 43,
+        "serp_ai_overview_keywords": 349,
+        "serp_ai_overview_positions": 45,
         "brand_search_keyword": "astarin wind chimes",
         "own_sites": [
           "astarinchimes.com"
@@ -1012,27 +1012,27 @@
     "authority": [
       {
         "target": "windriverchimes.com",
-        "ascore": 35,
-        "backlinks_num": 195802,
-        "domains_num": 9332
+        "ascore": 30,
+        "backlinks_num": 199543,
+        "domains_num": 10036
       },
       {
         "target": "chimes.com",
         "ascore": 37,
-        "backlinks_num": 20554,
-        "domains_num": 3315
+        "backlinks_num": 20487,
+        "domains_num": 3416
       },
       {
         "target": "chimetime.com",
-        "ascore": 11,
-        "backlinks_num": 15998,
-        "domains_num": 2916
+        "ascore": 9,
+        "backlinks_num": 16169,
+        "domains_num": 3049
       },
       {
         "target": "astarinchimes.com",
-        "ascore": 17,
-        "backlinks_num": 3513,
-        "domains_num": 1748
+        "ascore": 15,
+        "backlinks_num": 3601,
+        "domains_num": 1822
       }
     ],
     "brand_searches": [
