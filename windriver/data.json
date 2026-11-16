@@ -706,31 +706,31 @@
     ]
   },
   "search": {
-    "saved_on": "2026-11-13",
+    "saved_on": "2026-11-16",
     "source": "Semrush, US database (domain_rank and resource_organic reports)",
     "sites": [
       {
         "brand": "Wind River Chimes",
         "domain": "windriverchimes.com",
-        "organic_keywords": 3251,
-        "organic_traffic": 21581,
-        "organic_cost": 108342,
+        "organic_keywords": 3247,
+        "organic_traffic": 21561,
+        "organic_cost": 108399,
         "adwords_keywords": 8
       },
       {
         "brand": "Woodstock Chimes",
         "domain": "chimes.com",
-        "organic_keywords": 3436,
-        "organic_traffic": 27350,
-        "organic_cost": 16697,
+        "organic_keywords": 3438,
+        "organic_traffic": 28242,
+        "organic_cost": 18469,
         "adwords_keywords": 1
       },
       {
         "brand": "ChimeTime",
         "domain": "chimetime.com",
-        "organic_keywords": 642,
-        "organic_traffic": 5772,
-        "organic_cost": 3832,
+        "organic_keywords": 636,
+        "organic_traffic": 5289,
+        "organic_cost": 3612,
         "adwords_keywords": 1
       }
     ],
@@ -844,6 +844,13 @@
           "url": "https://chimes.com/collections/shop-all-decorative-wind-chimes"
         },
         {
+          "keyword": "wind chime",
+          "position": 1,
+          "search_volume": 8100,
+          "traffic": 664,
+          "url": "https://chimes.com/collections/the-woodstock-chimes-sound-room"
+        },
+        {
           "keyword": "wind chimes",
           "position": 3,
           "search_volume": 33100,
@@ -856,13 +863,6 @@
           "search_volume": 4400,
           "traffic": 580,
           "url": "https://chimes.com/collections/heroic-windbells"
-        },
-        {
-          "keyword": "woodstock wind chimes",
-          "position": 1,
-          "search_volume": 3600,
-          "traffic": 475,
-          "url": "https://chimes.com/collections/large-woodstock-chimes-products-31-to-49-inches"
         },
         {
           "keyword": "crystal suncatcher",
@@ -896,9 +896,9 @@
         },
         {
           "keyword": "wind chime",
-          "position": 1,
+          "position": 2,
           "search_volume": 8100,
-          "traffic": 664,
+          "traffic": 356,
           "url": "https://chimetime.com/collections/all-wind-chimes"
         },
         {
@@ -952,20 +952,20 @@
         }
       ]
     },
-    "next_refresh": "2026-11-20"
+    "next_refresh": "2026-11-23"
   },
   "ai": {
-    "saved_on": "2026-11-13",
-    "next_refresh": "2026-11-20",
+    "saved_on": "2026-11-16",
+    "next_refresh": "2026-11-23",
     "source": "Semrush, US database: Google AI Overview citations (SERP feature 52), Authority Score and brand-name search volume",
     "domains": [
       {
         "brand": "Wind River Chimes",
         "domain": "windriverchimes.com",
-        "organic_keywords": 3251,
-        "organic_traffic": 21581,
-        "serp_ai_overview_keywords": 2564,
-        "serp_ai_overview_positions": 601,
+        "organic_keywords": 3247,
+        "organic_traffic": 21561,
+        "serp_ai_overview_keywords": 2567,
+        "serp_ai_overview_positions": 606,
         "brand_search_keyword": "wind river chimes",
         "own_sites": [
           "windriverchimes.com"
@@ -974,10 +974,10 @@
       {
         "brand": "Woodstock Chimes",
         "domain": "chimes.com",
-        "organic_keywords": 3436,
-        "organic_traffic": 27350,
-        "serp_ai_overview_keywords": 2587,
-        "serp_ai_overview_positions": 509,
+        "organic_keywords": 3438,
+        "organic_traffic": 28242,
+        "serp_ai_overview_keywords": 2604,
+        "serp_ai_overview_positions": 513,
         "brand_search_keyword": "woodstock chimes",
         "own_sites": [
           "chimes.com",
@@ -987,10 +987,10 @@
       {
         "brand": "ChimeTime",
         "domain": "chimetime.com",
-        "organic_keywords": 642,
-        "organic_traffic": 5772,
-        "serp_ai_overview_keywords": 494,
-        "serp_ai_overview_positions": 53,
+        "organic_keywords": 636,
+        "organic_traffic": 5289,
+        "serp_ai_overview_keywords": 489,
+        "serp_ai_overview_positions": 52,
         "brand_search_keyword": "chimetime",
         "own_sites": [
           "chimetime.com"
@@ -999,9 +999,9 @@
       {
         "brand": "Astarin",
         "domain": "astarinchimes.com",
-        "organic_keywords": 496,
-        "organic_traffic": 661,
-        "serp_ai_overview_keywords": 349,
+        "organic_keywords": 503,
+        "organic_traffic": 665,
+        "serp_ai_overview_keywords": 360,
         "serp_ai_overview_positions": 45,
         "brand_search_keyword": "astarin wind chimes",
         "own_sites": [
@@ -1013,26 +1013,26 @@
       {
         "target": "windriverchimes.com",
         "ascore": 30,
-        "backlinks_num": 199543,
-        "domains_num": 10036
+        "backlinks_num": 204379,
+        "domains_num": 10662
       },
       {
         "target": "chimes.com",
         "ascore": 37,
-        "backlinks_num": 20487,
-        "domains_num": 3416
+        "backlinks_num": 20463,
+        "domains_num": 3496
       },
       {
         "target": "chimetime.com",
         "ascore": 9,
-        "backlinks_num": 16169,
-        "domains_num": 3049
+        "backlinks_num": 16385,
+        "domains_num": 3196
       },
       {
         "target": "astarinchimes.com",
         "ascore": 15,
-        "backlinks_num": 3601,
-        "domains_num": 1822
+        "backlinks_num": 3691,
+        "domains_num": 1900
       }
     ],
     "brand_searches": [
@@ -1103,36 +1103,6 @@
       "wind chimes": [
         {
           "position": 1,
-          "position_type": 52,
-          "domain": "windriverchimes.com",
-          "url": "https://windriverchimes.com/"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "chimes.com",
-          "url": "https://chimes.com/collections/shop-all-decorative-wind-chimes"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Wind_chime"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "windriverchimes.com",
-          "url": "https://windriverchimes.com/"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "www.google.com",
-          "url": "https://www.google.com/"
-        },
-        {
-          "position": 1,
           "position_type": -1,
           "domain": "windriverchimes.com",
           "url": "https://windriverchimes.com/"
@@ -1156,30 +1126,6 @@
           "url": "https://en.wikipedia.org/wiki/Wind_chime"
         },
         {
-          "position": 4,
-          "position_type": 20,
-          "domain": "www.youtube.com",
-          "url": "https://www.youtube.com/watch?v=cyIwkola82Q"
-        },
-        {
-          "position": 4,
-          "position_type": 20,
-          "domain": "www.youtube.com",
-          "url": "https://www.youtube.com/watch?v=ZhJNPpmui-Q"
-        },
-        {
-          "position": 4,
-          "position_type": 20,
-          "domain": "www.amazon.com",
-          "url": "https://www.amazon.com/live/video/082f5ca477ef4e1492ce27cc11a2b55b"
-        },
-        {
-          "position": 4,
-          "position_type": 20,
-          "domain": "www.youtube.com",
-          "url": "https://www.youtube.com/watch?v=Z1LAc5BDWfE"
-        },
-        {
           "position": 5,
           "position_type": -1,
           "domain": "www.youtube.com",
@@ -1190,30 +1136,6 @@
           "position_type": -1,
           "domain": "happygardens.com",
           "url": "https://happygardens.com/collections/mobiles-wind-chimes"
-        },
-        {
-          "position": 6,
-          "position_type": 5,
-          "domain": "www.amazon.com",
-          "url": "https://www.amazon.com/FDOCOI-Outside-Wind-Decor-Wind-Grandma-Sympathy-Housewarming/dp/B08Y91NL37"
-        },
-        {
-          "position": 6,
-          "position_type": 5,
-          "domain": "www.grandinroad.com",
-          "url": "https://www.grandinroad.com/flower-wind-chime-set-of-two/1825361"
-        },
-        {
-          "position": 6,
-          "position_type": 5,
-          "domain": "www.willsplacenc.org",
-          "url": "http://www.willsplacenc.org/donation-shop/memorial-wind-chime"
-        },
-        {
-          "position": 6,
-          "position_type": 5,
-          "domain": "www.etsy.com",
-          "url": "https://www.etsy.com/listing/1653366167/seashell-wind-chime-coastal-home-decor"
         },
         {
           "position": 7,
@@ -1241,36 +1163,6 @@
         }
       ],
       "best wind chimes": [
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "windriverchimes.com",
-          "url": "https://windriverchimes.com/"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "chimes.com",
-          "url": "https://chimes.com/"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "www.reddit.com",
-          "url": "https://www.reddit.com/r/BuyItForLife/comments/1lhy4du/what_is_the_very_best_wind_chime/"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "www.reddit.com",
-          "url": "https://www.reddit.com/r/BuyItForLife/comments/1lhy4du/what_is_the_very_best_wind_chime/"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "windriverchimes.com",
-          "url": "https://windriverchimes.com/"
-        },
         {
           "position": 1,
           "position_type": -1,
@@ -1302,40 +1194,10 @@
           "url": "https://www.bhg.com/best-wind-chimes-7370636"
         },
         {
-          "position": 5,
-          "position_type": 20,
-          "domain": "www.youtube.com",
-          "url": "https://www.youtube.com/watch?v=cyIwkola82Q"
-        },
-        {
-          "position": 5,
-          "position_type": 20,
-          "domain": "www.youtube.com",
-          "url": "https://www.youtube.com/watch?v=ZhJNPpmui-Q"
-        },
-        {
-          "position": 5,
-          "position_type": 20,
-          "domain": "www.youtube.com",
-          "url": "https://www.youtube.com/watch?v=UOpCrrD0hRE&vl=en-US&t=148"
-        },
-        {
           "position": 6,
           "position_type": -1,
           "domain": "www.homedepot.com",
           "url": "https://www.homedepot.com/b/Outdoors-Garden-Center-Outdoor-Decor-Wind-Catchers-Wind-Chimes/Best-Rated/N-5yc1vZcl2aZbwo5q"
-        },
-        {
-          "position": 6,
-          "position_type": 45,
-          "domain": "www.facebook.com",
-          "url": "https://www.facebook.com/groups/addictedtogardening/posts/2641018486082862/"
-        },
-        {
-          "position": 6,
-          "position_type": 45,
-          "domain": "www.quora.com",
-          "url": "https://www.quora.com/What-is-the-best-wind-chime"
         },
         {
           "position": 7,
@@ -1363,36 +1225,6 @@
         }
       ],
       "memorial wind chimes": [
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "remembermegiftsonline.com",
-          "url": "https://remembermegiftsonline.com/memorial-wind-chimes/"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "thewindchime.co",
-          "url": "https://thewindchime.co/collections/frontpage"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "windriverchimes.com",
-          "url": "https://windriverchimes.com/pages/memorial-chimes"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "www.laurelbox.com",
-          "url": "https://www.laurelbox.com/collections/memorial-wind-chimes"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "remembermegiftsonline.com",
-          "url": "https://remembermegiftsonline.com/memorial-wind-chimes/"
-        },
         {
           "position": 1,
           "position_type": -1,
@@ -1474,54 +1306,6 @@
           "url": "https://perfectpitchchimes.com/collections/deep-tone-wind-chimes"
         },
         {
-          "position": 3,
-          "position_type": 20,
-          "domain": "www.facebook.com",
-          "url": "https://www.facebook.com/WoodstockChimes/videos/discover-the-depth-of-deep-toned-chimes-with-a-lower-register-and-fuller-resonan/2094515154537007/"
-        },
-        {
-          "position": 3,
-          "position_type": 20,
-          "domain": "www.amazon.com",
-          "url": "https://www.amazon.com/live/video/082f5ca477ef4e1492ce27cc11a2b55b"
-        },
-        {
-          "position": 3,
-          "position_type": 20,
-          "domain": "www.youtube.com",
-          "url": "https://www.youtube.com/watch?v=s03IVmf-fKc"
-        },
-        {
-          "position": 3,
-          "position_type": 52,
-          "domain": "perfectpitchchimes.com",
-          "url": "https://perfectpitchchimes.com/collections/deep-tone-wind-chimes"
-        },
-        {
-          "position": 3,
-          "position_type": 52,
-          "domain": "www.reddit.com",
-          "url": "https://www.reddit.com/r/gardening/comments/1sulfbc/deep_tone_windchimes/"
-        },
-        {
-          "position": 3,
-          "position_type": 52,
-          "domain": "www.google.com",
-          "url": "https://www.google.com/"
-        },
-        {
-          "position": 3,
-          "position_type": 52,
-          "domain": "www.amazon.com",
-          "url": "https://www.amazon.com/Outside-WindChimes-Outdoor-Hanging-Sympathy/dp/B0DKX978TN"
-        },
-        {
-          "position": 3,
-          "position_type": 52,
-          "domain": "windriverchimes.com",
-          "url": "https://windriverchimes.com/products/corinthian-bells-78"
-        },
-        {
           "position": 4,
           "position_type": -1,
           "domain": "www.amazon.com",
@@ -1538,30 +1322,6 @@
           "position_type": -1,
           "domain": "chimetime.com",
           "url": "https://chimetime.com/collections/deep-tone-wind-chimes"
-        },
-        {
-          "position": 6,
-          "position_type": 5,
-          "domain": "www.amazon.com",
-          "url": "https://www.amazon.com/Outdoor-Relaxing-Soothing-Memorial-Sympathy/dp/B07HNWVN76"
-        },
-        {
-          "position": 6,
-          "position_type": 5,
-          "domain": "www.etsy.com",
-          "url": "https://www.etsy.com/listing/1411779800/large-50-wind-chimes-deep-tone-wind"
-        },
-        {
-          "position": 6,
-          "position_type": 5,
-          "domain": "www.youtube.com",
-          "url": "https://www.youtube.com/shorts/1YgLldwt5oY"
-        },
-        {
-          "position": 6,
-          "position_type": 5,
-          "domain": "www.homedepot.com",
-          "url": "https://www.homedepot.com/p/44-in-Black-Outdoor-Large-Deep-Sound-Wind-Chime-Memorial-Wind-Chime-with-6-Heavy-Duty-Tubes-B087N4GF7R/324090753"
         },
         {
           "position": 7,
@@ -1608,54 +1368,6 @@
           "url": "https://www.amazon.com/extra-large-wind-chimes/s?k=extra+large+wind+chimes"
         },
         {
-          "position": 3,
-          "position_type": 5,
-          "domain": "www.etsy.com",
-          "url": "https://www.etsy.com/listing/481385390/wind-chime-metal-windchimes-garden"
-        },
-        {
-          "position": 3,
-          "position_type": 5,
-          "domain": "www.amazon.com",
-          "url": "https://www.amazon.com/ASTARIN-Outdoor-Outside-Relaxing-Memorial/dp/B0B17QPY7C"
-        },
-        {
-          "position": 3,
-          "position_type": 5,
-          "domain": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/World%27s_largest_windchime"
-        },
-        {
-          "position": 3,
-          "position_type": 5,
-          "domain": "www.etsy.com",
-          "url": "https://www.etsy.com/listing/1411779800/large-50-wind-chimes-deep-tone-wind"
-        },
-        {
-          "position": 3,
-          "position_type": 52,
-          "domain": "www.lowes.com",
-          "url": "https://www.lowes.com/pd/CYIKE-66-Inch-Large-Wind-Chimes-for-Outside-Deep-Tone-6-Thickened-Aluminum-Tubes-Tuned-Relaxing-Melody-Wind-Chime-for-Garden-Patio-Decor-Great/5022316385?user=shopping&feed=yes"
-        },
-        {
-          "position": 3,
-          "position_type": 52,
-          "domain": "windriverchimes.com",
-          "url": "https://windriverchimes.com/products/corinthian-bells-78"
-        },
-        {
-          "position": 3,
-          "position_type": 52,
-          "domain": "www.google.com",
-          "url": "https://www.google.com/"
-        },
-        {
-          "position": 3,
-          "position_type": 52,
-          "domain": "www.youtube.com",
-          "url": "https://www.youtube.com/shorts/k16_aA7bTPQ"
-        },
-        {
           "position": 4,
           "position_type": -1,
           "domain": "chimetime.com",
@@ -1672,42 +1384,6 @@
           "position_type": -1,
           "domain": "www.pinterest.com",
           "url": "https://www.pinterest.com/ideas/giant-wind-chimes/942699863909/"
-        },
-        {
-          "position": 6,
-          "position_type": 20,
-          "domain": "www.amazon.com",
-          "url": "https://www.amazon.com/live/video/082f5ca477ef4e1492ce27cc11a2b55b"
-        },
-        {
-          "position": 6,
-          "position_type": 20,
-          "domain": "www.youtube.com",
-          "url": "https://www.youtube.com/watch?v=LaIpOuEhkjk"
-        },
-        {
-          "position": 6,
-          "position_type": 20,
-          "domain": "www.youtube.com",
-          "url": "https://www.youtube.com/watch?v=deRHtxyS8Vg"
-        },
-        {
-          "position": 6,
-          "position_type": 20,
-          "domain": "www.amazon.com",
-          "url": "https://www.amazon.com/live/video/0a05384691d64beba44d289dd479b03b"
-        },
-        {
-          "position": 6,
-          "position_type": 45,
-          "domain": "www.facebook.com",
-          "url": "https://www.facebook.com/groups/1429464228625698/posts/1730871268484991/"
-        },
-        {
-          "position": 6,
-          "position_type": 45,
-          "domain": "www.southernliving.com",
-          "url": "https://www.southernliving.com/best-wind-chimes-8634476"
         },
         {
           "position": 7,
@@ -1766,36 +1442,6 @@
           "url": "https://windriverchimes.com/pages/memorial-chimes"
         },
         {
-          "position": 5,
-          "position_type": 52,
-          "domain": "www.personalcreations.com",
-          "url": "https://www.personalcreations.com/product/design-130741?pla=1&universal_link=true&url_key=pcrpla1525"
-        },
-        {
-          "position": 5,
-          "position_type": 52,
-          "domain": "www.firewoodcreations.com",
-          "url": "https://www.firewoodcreations.com/collections/windchimes"
-        },
-        {
-          "position": 5,
-          "position_type": 52,
-          "domain": "windriverchimes.com",
-          "url": "https://windriverchimes.com/pages/memorial-chimes"
-        },
-        {
-          "position": 5,
-          "position_type": 52,
-          "domain": "www.google.com",
-          "url": "https://www.google.com/"
-        },
-        {
-          "position": 5,
-          "position_type": 52,
-          "domain": "www.firewoodcreations.com",
-          "url": "https://www.firewoodcreations.com/collections/windchimes"
-        },
-        {
           "position": 6,
           "position_type": -1,
           "domain": "28collective.com",
@@ -1827,36 +1473,6 @@
         }
       ],
       "wind chimes made in usa": [
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "windriverchimes.com",
-          "url": "https://windriverchimes.com/"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "www.dutchcrafters.com",
-          "url": "https://www.dutchcrafters.com/Amish-Amethyst-Series-Morning-Glory-Wind-Chime/p/51260?so=1&utm_source=google&utm_medium=organic_shopping&utm_campaign=Amish%20Amethyst%20Morning%20Glory%20Wind%20Chime&utm_term=51260&utm_content=301"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "chimetime.com",
-          "url": "https://chimetime.com/collections/wind-chimes-made-in-usa"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "windriverchimes.com",
-          "url": "https://windriverchimes.com/"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "beisswengers.com",
-          "url": "https://beisswengers.com/outdoor-living/outdoor-decor/windchimes/"
-        },
         {
           "position": 1,
           "position_type": -1,
@@ -1921,57 +1537,9 @@
       "corinthian bells wind chimes": [
         {
           "position": 1,
-          "position_type": 52,
-          "domain": "windriverchimes.com",
-          "url": "https://windriverchimes.com/collections/corinthian-bells"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "www.google.com",
-          "url": "https://www.google.com/"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "corinthian-bell.com",
-          "url": "https://corinthian-bell.com/"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "windriverchimes.com",
-          "url": "https://windriverchimes.com/collections/corinthian-bells"
-        },
-        {
-          "position": 1,
-          "position_type": 52,
-          "domain": "www.amazon.com",
-          "url": "https://www.amazon.com/live/video/06bae5f41b67404eb69c5bb9f2f7c901"
-        },
-        {
-          "position": 1,
           "position_type": -1,
           "domain": "backyardbirdsbloomfield.com",
           "url": "https://backyardbirdsbloomfield.com/products/corinthian-bells-wind-chimes-wind-river"
-        },
-        {
-          "position": 1,
-          "position_type": 20,
-          "domain": "www.youtube.com",
-          "url": "https://www.youtube.com/watch?v=TNrHbowadMM"
-        },
-        {
-          "position": 1,
-          "position_type": 20,
-          "domain": "www.youtube.com",
-          "url": "https://www.youtube.com/watch?v=xcIzjtq-hnU"
-        },
-        {
-          "position": 1,
-          "position_type": 20,
-          "domain": "www.youtube.com",
-          "url": "https://www.youtube.com/watch?v=KGes1MFbHeQ"
         },
         {
           "position": 2,
@@ -1996,30 +1564,6 @@
           "position_type": -1,
           "domain": "www.maysemfg.com",
           "url": "http://www.maysemfg.com/corinthian-bells-windchimes/55-corinthian-bells-windchime"
-        },
-        {
-          "position": 5,
-          "position_type": 38,
-          "domain": "www.facebook.com",
-          "url": "https://www.facebook.com/MarshallHardwareLLC/videos/corinthian-bells-wind-river-chimes/1305608294352542/"
-        },
-        {
-          "position": 5,
-          "position_type": 38,
-          "domain": "www.facebook.com",
-          "url": "https://www.facebook.com/WindRiverChimes/posts/the-deeper-the-resonance-the-heavier-the-chimes-physics-corinthian-bells-65-are-/1069469359274456/"
-        },
-        {
-          "position": 5,
-          "position_type": 38,
-          "domain": "www.facebook.com",
-          "url": "https://www.facebook.com/WindRiverChimes/videos/for-over-three-decades-corinthian-bells-wind-chimes-have-filled-homes-across-the/1147043670125272/"
-        },
-        {
-          "position": 5,
-          "position_type": 38,
-          "domain": "www.facebook.com",
-          "url": "https://www.facebook.com/mrskariclark/videos/these-are-the-most-beautifully-tuned-chimes-ive-ever-heard-corinthian-bells/4003199619815921/"
         },
         {
           "position": 6,
