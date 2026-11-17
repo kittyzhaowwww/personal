@@ -6,7 +6,7 @@ A standalone dashboard for Wind River Chimes, published with GitHub Pages.
 | --- | --- |
 | `index.html` | The dashboard page (React, Tailwind, Lucide from CDNs; no build step). Includes a built-in copy of the data as a fallback. |
 | `data.json` | Every number and row on the dashboard. Edit this to change what viewers see. |
-| `refresh/requests.json` | The 21 Semrush requests the weekly refresh runs. |
+| `refresh/requests.json` | The Semrush requests the monthly SEO & GEO refresh runs. |
 | `refresh/csv/` | The raw Semrush results from the latest refresh. |
 | `refresh/build_data.py` | Turns those results into `data.json` and refreshes the fallback copy inside `index.html`. |
 | `refresh/template.html` | The page without data; `build_data.py` fills it in to make `index.html`. |
