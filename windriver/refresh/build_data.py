@@ -110,7 +110,8 @@ for c, kw in SERP:
     serp[kw] = [{'position': r['Position'], 'position_type': r['Position Type'], 'domain': r['Domain'], 'url': r['Url']} for r in rs]
 ai['serp_results'] = serp
 ai['saved_on'] = TODAY
-nxt = dt.date.fromisoformat(TODAY) + dt.timedelta(days=7)
+_t = dt.date.fromisoformat(TODAY)
+nxt = dt.date(_t.year + (_t.month == 12), _t.month % 12 + 1, 1)  # refresh runs on the 1st of each month
 ai['next_refresh'] = nxt.isoformat()
 data['search']['next_refresh'] = nxt.isoformat()
 

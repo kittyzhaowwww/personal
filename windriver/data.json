@@ -1144,11 +1144,11 @@
         }
       ]
     },
-    "next_refresh": "2026-11-23"
+    "next_refresh": "2026-12-01"
   },
   "ai": {
     "saved_on": "2026-11-16",
-    "next_refresh": "2026-11-23",
+    "next_refresh": "2026-12-01",
     "source": "Semrush, US database: Google AI Overview citations (SERP feature 52), Authority Score and brand-name search volume",
     "domains": [
       {

@@ -13,14 +13,14 @@ A standalone dashboard for Wind River Chimes, published with GitHub Pages.
 
 ## How it updates
 
-A Claude scheduled task runs every week. It re-runs the Semrush requests, saves the results in `refresh/csv/`, runs `python3 windriver/refresh/build_data.py`, and commits the new `data.json` and `index.html`. GitHub Pages republishes within a minute or two.
+A Claude scheduled task runs on the 1st of every month. It re-runs the Semrush requests, saves the results in `refresh/csv/`, runs `python3 windriver/refresh/build_data.py`, and commits the new `data.json` and `index.html`. GitHub Pages republishes within a minute or two.
 
-Updated weekly: **Search & pricing** (Semrush part) and **AI visibility**.
+Updated monthly: the **SEO & GEO** tab (Semrush search and AI Search Visibility data). Other tabs are research snapshots, updated on request.
 Not updated automatically: the Oct 21, 2026 research snapshot (reviews, news, content, pricing, source vetting), because it is checked by hand against its sources.
 
 ## Editing by hand
 
-Edit `data.json` on GitHub (pencil icon) and commit. Each section has a `saved_on` date that appears in the page header. After a manual edit, `index.html`'s built-in fallback copy is older than `data.json` until the next weekly refresh; that's fine, since the page always prefers `data.json`.
+Edit `data.json` on GitHub (pencil icon) and commit. Each section has a `saved_on` date that appears in the page header. After a manual edit, `index.html`'s built-in fallback copy is older than `data.json` until the next monthly refresh; that's fine, since the page always prefers `data.json`.
 
 ## Passcode
 
