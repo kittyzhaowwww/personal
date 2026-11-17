@@ -74,9 +74,13 @@ if EMBED_ONLY:
     sys.exit(0)
 
 # ---- Search & pricing (Semrush part) ----
-SITES = [('Wind River Chimes', 'wr'), ('Woodstock Chimes', 'wd'), ('ChimeTime', 'ct')]
+SITES = [('Wind River Chimes', 'wr'), ('Woodstock Chimes', 'wd'), ('ChimeTime', 'ct'), ('Astarin', 'as')]
 sites, top = [], {}
 for brand, c in SITES:
+    if not os.path.exists(os.path.join(CSV, 'seo_' + c + '.csv')):
+        # New brand with no pull yet: keep its current row and skip its keywords.
+        sites += [x for x in data['search']['sites'] if x['brand'] == brand]
+        continue
     r = rows('seo_' + c)[0]
     need(isinstance(r.get('Organic Traffic'), int), f'seo_{c} organic traffic')
     sites.append({'brand': brand, 'domain': r['Domain'], 'organic_keywords': r['Organic Keywords'], 'organic_traffic': r['Organic Traffic'],

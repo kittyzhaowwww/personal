@@ -331,5 +331,30 @@
       ],
       "target": "chimetime.com"
     }
+  },
+  "seo_as": {
+    "tool": "execute_report",
+    "report": "domain_rank",
+    "params": {
+      "database": "us",
+      "target": "astarinchimes.com"
+    }
+  },
+  "kw_as": {
+    "tool": "execute_report",
+    "report": "resource_organic",
+    "params": {
+      "database": "us",
+      "display_limit": 10,
+      "display_sort": "traffic_desc",
+      "export_columns": [
+        "keyword",
+        "position",
+        "volume",
+        "traffic",
+        "url"
+      ],
+      "target": "astarinchimes.com"
+    }
   }
 }

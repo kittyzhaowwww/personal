@@ -287,7 +287,7 @@ function Timeline({ news }) {
     const el = ref.current; if (!el) return;
     const ro = new ResizeObserver(() => setW(el.clientWidth || 800)); ro.observe(el); return () => ro.disconnect();
   }, []);
-  const lanes = ['Wind River Chimes', 'Woodstock Chimes', 'ChimeTime'];
+  const lanes = ['Wind River Chimes', 'Woodstock Chimes', 'ChimeTime', 'Astarin'];
   const items = news.filter((r) => String(r.date).startsWith('2026')).map((r) => ({ ...r, t: Date.parse(r.date + 'T00:00:00Z') })).filter((r) => isFinite(r.t));
   const narrow = w < 520; const left = narrow ? 8 : 150; const right = 16; const laneH = narrow ? 56 : 46; const top = 8;
   const H = top + lanes.length * laneH + 28;
@@ -373,8 +373,8 @@ const TABS = [
 ];
 
 // Share of Voice: each brand's share of the three-brand total on four measures; overall = equal-weight average.
-const SOV_BRANDS = ['Wind River Chimes', 'Woodstock Chimes', 'ChimeTime'];
-const SHORT = { 'Wind River Chimes': 'Wind River', 'Woodstock Chimes': 'Woodstock', 'ChimeTime': 'ChimeTime' };
+const SOV_BRANDS = ['Wind River Chimes', 'Woodstock Chimes', 'ChimeTime', 'Astarin'];
+const SHORT = { 'Wind River Chimes': 'Wind River', 'Woodstock Chimes': 'Woodstock', 'ChimeTime': 'ChimeTime', 'Astarin': 'Astarin' };
 function computeSOV(d) {
   const B = SOV_BRANDS; const R = d.research;
   const byBrand = (list, f) => B.map((b) => { const r = (list || []).find((x) => x.brand === b); return r ? Number(r[f]) || 0 : 0; });
@@ -383,7 +383,7 @@ function computeSOV(d) {
     row('Organic search visits', 'Semrush', byBrand(d.search.sites, 'organic_traffic')),
     row('Google AI Overview citations', 'Semrush', byBrand(d.ai.domains, 'serp_ai_overview_positions')),
     row('News and PR items, 2026', 'Research log', B.map((b) => (R.news || []).filter((r) => r.brand === b && String(r.date).startsWith('2026')).length)),
-    row('Customer reviews on record', 'Brand sites and Trustpilot', B.map((b) => (R.reviews || []).filter((r) => r.brand === b).reduce((a, r) => a + (Number(r.review_count) || 0), 0))),
+    row('Customer reviews on record', 'Brand sites, Trustpilot, Walmart', B.map((b) => (R.reviews || []).filter((r) => r.brand === b).reduce((a, r) => a + (Number(r.review_count) || 0), 0))),
   ];
   const ok = parts.filter((p) => p.shares[0] !== null);
   const overall = B.map((_, i) => (ok.length ? ok.reduce((a, p) => a + p.shares[i], 0) / ok.length : null));
@@ -417,7 +417,7 @@ function Overview({ d }) {
   return (
     <>
       <div className="grid gap-4 mb-4" style={two}>
-        <BigNumber icon="Megaphone" label="Wind River Chimes Share of Voice" value={fmtPct(sov.overall[0])} sub="Wind River's average share against Woodstock Chimes and ChimeTime" />
+        <BigNumber icon="Megaphone" label="Wind River Chimes Share of Voice" value={fmtPct(sov.overall[0])} sub="Wind River's average share against Woodstock Chimes, ChimeTime and Astarin" />
         <BigNumber icon="Smile" label="Wind River Chimes Net Sentiment" value={signed(wrSent.net)} sub="Positive minus negative, as a share of its mentions" />
       </div>
       <div className="grid gap-4 mb-6" style={two}>
@@ -461,7 +461,7 @@ function Overview({ d }) {
               </React.Fragment>
             ))}
           </div>
-          <p className="text-xs text-stone-500 dark:text-stone-400 mt-6">Every mention, with its source, is in the <a href="#news" className="underline underline-offset-2">Mention feed</a> on the News &amp; PR tab.</p>
+          <p className="text-xs text-stone-500 dark:text-stone-400 mt-6">Every mention, with its source, is in the <a href="#news" className="underline underline-offset-2">Mention feed</a> on the PR &amp; Social tab.</p>
         </Card>
       </div>
       <Card title="What it means for Wind River" note="One finding per row, each with the source it rests on.">
@@ -612,7 +612,7 @@ function Search({ d }) {
     { key: 'keyword', label: 'Keyword', render: (r) => <Ext href={r.url}>{r.keyword}</Ext> },
     { key: 'position', label: 'Pos.', num: true }, { key: 'search_volume', label: 'Volume', num: true }, { key: 'traffic', label: 'Visits', num: true },
   ];
-  const kwNotes = { 'Wind River Chimes': 'Ten keywords sending the most visits. Click a keyword for the ranking page.', 'Woodstock Chimes': 'Ten keywords sending the most visits.', 'ChimeTime': 'Ten keywords sending the most visits. Watch for Corinthian Bells terms.' };
+  const kwNotes = { 'Wind River Chimes': 'Ten keywords sending the most visits. Click a keyword for the ranking page.', 'Woodstock Chimes': 'Ten keywords sending the most visits.', 'ChimeTime': 'Ten keywords sending the most visits. Watch for Corinthian Bells terms.', 'Astarin': 'Ten keywords sending the most visits. Most of Astarin\'s sales run through Amazon, which this site view doesn\'t cover.' };
   const grid = { gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 24rem), 1fr))' };
   return (
     <>
@@ -636,6 +636,9 @@ function Search({ d }) {
             <Table rows={rows || []} cols={kwCols} />
           </Card>
         ))}
+        {!(S.top_keywords || {})['Astarin'] && (
+          <Card title="Astarin" note="Top keywords will be added with the next Semrush update. Most of Astarin's sales run through Amazon, which this site-level view doesn't cover." />
+        )}
       </div>
       <div className="grid gap-4 mt-4" style={grid}>
         <Card title="Wind River's top paid-search keywords" note="Conversion value from Wind River's own Google Ads report (historical, all-time). Brand and Corinthian Bells terms lead; memorial and personalized are real clusters.">
@@ -643,7 +646,7 @@ function Search({ d }) {
         </Card>
       </div>
       <div className="grid gap-4 mt-4" style={grid}>
-        <Card title="Corinthian Bells price check ($)" note="Same chime, Wind River direct vs ChimeTime, read from both sites.">
+        <Card title="Corinthian Bells price check ($)" note="Same chime, Wind River direct vs ChimeTime, read from both sites. Woodstock and Astarin don't sell Corinthian Bells.">
           <Table rows={R.pricing || []} cols={[
             { key: 'size', label: 'Size' }, { key: 'wind_river', label: 'Wind River', num: true, render: (r) => fmtUSD(r.wind_river) },
             { key: 'chimetime', label: 'ChimeTime', num: true, render: (r) => fmtUSD(r.chimetime) },
@@ -658,7 +661,7 @@ function Search({ d }) {
         </Card>
       </div>
       <H2>Similarweb traffic rank (snapshot, Sep 2026)</H2>
-      <Card>
+      <Card note="Astarin's site isn't in this snapshot yet.">
         <Table rows={R.web_rank || []} cols={[
           { key: 'domain', label: 'Site' }, { key: 'global_rank', label: 'Global rank', num: true }, { key: 'us_rank', label: 'US rank', num: true },
           { key: 'category_rank', label: 'Home & garden rank', num: true }, { key: 'outlet', label: 'Source', render: (r) => <Ext href={r.url}>{r.outlet}</Ext> },
@@ -674,9 +677,9 @@ function SectionTitle({ children, first }) {
 function SeoGeo({ d }) {
   return (
     <>
-      <SectionTitle first>SEO: search and pricing</SectionTitle>
+      <SectionTitle first>SEO: Search and Pricing</SectionTitle>
       <Search d={d} />
-      <SectionTitle>GEO: visibility in AI answers</SectionTitle>
+      <SectionTitle>GEO: AI Search Visibility</SectionTitle>
       <AIVis d={d} />
     </>
   );
@@ -782,7 +785,7 @@ function Dashboard({ d, used, onLock }) {
         <h1 className="font-serif text-3xl sm:text-4xl text-stone-900 dark:text-stone-50">{d.meta.title || 'Wind River competitive marketing'}</h1>
         <button onClick={onLock} className="shrink-0 inline-flex items-center gap-1.5 text-xs text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 border border-stone-200 dark:border-stone-700 rounded-lg px-2.5 py-1.5"><Icon name="LogOut" className="w-3.5 h-3.5" />Lock</button>
       </div>
-      <p className="text-sm text-stone-500 dark:text-stone-400 mb-4 max-w-4xl leading-relaxed">Wind River Chimes against Woodstock Chimes and ChimeTime (and Astarin for AI visibility) across reviews, news and PR, content, social, search, pricing and AI search. Every row links to the page it came from; the Source vetting tab lists what was used and what was thrown out, and why.</p>
+      <p className="text-sm text-stone-500 dark:text-stone-400 mb-4 max-w-4xl leading-relaxed">Wind River Chimes against Woodstock Chimes, ChimeTime and Astarin across reviews, PR and social, search, AI answers and pricing. Every row links to the page it came from; the Source vetting tab lists what was used and what was thrown out, and why.</p>
       <Freshness d={d} used={used} />
       {fallback && <p className="text-[11px] text-stone-400 -mt-4 mb-5">Showing the built-in snapshot for part of this page (data.json not found or unreadable).</p>}
       <nav role="tablist" className="flex gap-1 border-b border-stone-200 dark:border-stone-700 mb-6 overflow-x-auto">
