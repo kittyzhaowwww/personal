@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Rebuild data.json (and the built-in snapshot in index.html) from fresh Semrush results.
 
+The passcode comes from the WR_DASH_PASSCODE environment variable; only encrypted
+data (data.enc.json, and the snapshot inside index.html) is ever written for publishing.
+
 Usage (from the repository root, or any folder):
     python3 windriver/refresh/build_data.py [YYYY-MM-DD]
     python3 windriver/refresh/build_data.py --embed-only   (after editing data.json or the template by hand)
@@ -15,6 +18,9 @@ import datetime as dt
 import json
 import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import crypt  # noqa: E402  (passcode encryption; needs WR_DASH_PASSCODE)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV = os.path.join(ROOT, 'refresh', 'csv')
@@ -57,12 +63,21 @@ def need(cond, msg):
 
 
 data_path = os.path.join(ROOT, 'data.json')
-data = json.load(open(data_path, encoding='utf-8'))
+PW = crypt.passcode()
+data = crypt.load_data(PW)
+
 
 def write_page(data):
+    # Publish only ciphertext: data.enc.json and the encrypted snapshot inside index.html.
+    # data.json stays local (git-ignored) as the plain working copy.
+    with open(data_path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+    env = crypt.encrypt(data, PW)
+    with open(crypt.ENC, 'w', encoding='utf-8') as f:
+        json.dump(env, f)
     template = open(os.path.join(ROOT, 'refresh', 'template.html'), encoding='utf-8').read()
     need('/*__SNAPSHOT__*/' in template, 'template placeholder')
-    snap = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    snap = json.dumps(crypt.encrypt(data, PW), separators=(',', ':'))
     with open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(template.replace('/*__SNAPSHOT__*/', snap))
 
@@ -70,7 +85,7 @@ def write_page(data):
 if EMBED_ONLY:
     # After hand edits to data.json or the template: rebuild index.html only; no Semrush data touched.
     write_page(data)
-    print('OK: index.html rebuilt from data.json')
+    print('OK: data.enc.json and index.html rebuilt (encrypted)')
     sys.exit(0)
 
 # ---- Search & pricing (Semrush part) ----
@@ -115,9 +130,7 @@ nxt = dt.date(_t.year + (_t.month == 12), _t.month % 12 + 1, 1)  # refresh runs 
 ai['next_refresh'] = nxt.isoformat()
 data['search']['next_refresh'] = nxt.isoformat()
 
-# ---- Write data.json and refresh the built-in snapshot in index.html ----
-with open(data_path, 'w', encoding='utf-8') as f:
-    json.dump(data, f, indent=2, ensure_ascii=False)
+# ---- Write data.json (local), data.enc.json and the encrypted snapshot in index.html ----
 write_page(data)
 print(f'OK: data.json and index.html rebuilt, saved_on {TODAY}, next refresh {nxt}')
 print('Wind River organic visits:', sites[0]['organic_traffic'], '| AI cited:', ai['domains'][0]['serp_ai_overview_positions'])

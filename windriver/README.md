@@ -5,10 +5,10 @@ A standalone dashboard for Wind River Chimes, published with GitHub Pages.
 | File | What it is |
 | --- | --- |
 | `index.html` | The dashboard page (React, Tailwind, Lucide from CDNs; no build step). Includes a built-in copy of the data as a fallback. |
-| `data.json` | Every number and row on the dashboard. Edit this to change what viewers see. |
+| `data.enc.json` | Every number and row on the dashboard, **encrypted** with the passcode (AES-256-GCM). |
 | `refresh/requests.json` | The Semrush requests the monthly SEO & GEO refresh runs. |
-| `refresh/csv/` | The raw Semrush results from the latest refresh. |
-| `refresh/build_data.py` | Turns those results into `data.json` and refreshes the fallback copy inside `index.html`. |
+| `refresh/build_data.py` | Turns Semrush results and edits into new encrypted `data.enc.json` and `index.html`. |
+| `refresh/crypt.py` | Decrypts `data.enc.json` to a local `data.json` for editing, and encrypts it back. |
 | `refresh/template.html` | The page without data; `build_data.py` fills it in to make `index.html`. |
 
 ## How it updates
@@ -20,14 +20,20 @@ Not updated automatically: the Oct 21, 2026 research snapshot (reviews, news, co
 
 ## Editing by hand
 
-Edit `data.json` on GitHub (pencil icon) and commit. Each section has a `saved_on` date that appears in the page header. After a manual edit, `index.html`'s built-in fallback copy is older than `data.json` until the next monthly refresh; that's fine, since the page always prefers `data.json`.
-
-## Passcode
-
-The default passcode is `WindRiver2026`. To change it, put the SHA-256 of the new passcode in `PASSCODE_SHA256` near the top of the script in **both** `refresh/template.html` and `index.html`:
+Nothing readable is published: `data.json` and the raw Semrush files are git-ignored and never committed.
 
 ```
-printf 'NewPasscode' | shasum -a 256
+export WR_DASH_PASSCODE='the passcode'
+python3 windriver/refresh/crypt.py decrypt        # data.enc.json -> data.json (local)
+# edit windriver/data.json
+python3 windriver/refresh/build_data.py --embed-only   # re-encrypts data.enc.json and index.html
+git add windriver && git commit -m "..." && git push
 ```
 
-The passcode screen keeps casual visitors out. It is not real access control: the page and `data.json` are public files.
+## Passcode and crawlers
+
+The page shows a passcode screen, and the data only exists as ciphertext until the right passcode is entered in the browser, so search engines, scrapers and AI crawlers that fetch the files get nothing readable. The page also asks crawlers not to index or use it (robots meta tag).
+
+To change the passcode: decrypt with the old one, then run `build_data.py --embed-only` with `WR_DASH_PASSCODE` set to the new one, commit, and update the passcode in both Claude scheduled tasks. Anyone with the passcode can read the data, so share it like a password.
+
+Note: commits made before Nov 17, 2026 contain the data unencrypted in this repository's history. Keep the repository private.

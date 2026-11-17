@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <title>Wind River CXM Dashboard</title>
 <!--
   Wind River Customer Experience Management (CXM) dashboard (standalone)
@@ -14,10 +14,12 @@
   - If data.json is missing or can't be read (for example when this file is opened
     straight from your computer), the page uses the snapshot built into this file,
     so viewers never see an error.
-  - Passcode: set PASSCODE_SHA256 below to the SHA-256 hash of a new passcode.
-    (Mac/Linux: printf 'NewPasscode' | shasum -a 256)
-    This screen keeps casual visitors out; it is not real security, because the
-    page and data.json are public files. See the notes in the hand-off.
+  - Data is encrypted: data.enc.json and the built-in snapshot below hold only
+    AES-256-GCM ciphertext, keyed from the passcode (PBKDF2-SHA256). The page
+    decrypts in the browser once the passcode is entered, so crawlers and
+    scrapers that fetch these files get nothing readable. The passcode itself is
+    not stored anywhere in these files. To change it, re-encrypt with
+    refresh/crypt.py (see README).
 -->
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
@@ -52,16 +54,15 @@
 <body>
 <div id="root"><div id="boot">Loading dashboard…</div></div>
 
-<!-- Built-in snapshot: used whenever data.json can't be loaded. Same shape as data.json. -->
+<!-- Built-in snapshot (encrypted): used whenever data.enc.json can't be loaded. -->
 <script type="application/json" id="wr-snapshot">/*__SNAPSHOT__*/</script>
 
 <script type="text/babel" data-presets="react">
 const { useState, useEffect, useMemo, useRef } = React;
 
 // ---------- Settings ----------
-const PASSCODE_SHA256 = '0d20ef88b4c9bd329fbdedfe31a11d0cc446550c3bcf1ec7db036e62735768ce'; // "WindRiver2026"
-const DATA_URL = 'data.json';
-const UNLOCK_KEY = 'wr-dash-unlocked';
+const DATA_URL = 'data.enc.json';
+const UNLOCK_KEY = 'wr-dash-pass'; // kept for this browser tab only (sessionStorage)
 
 // ---------- Small helpers ----------
 const BRANDS = ['Wind River Chimes', 'Woodstock Chimes', 'ChimeTime', 'Astarin'];
@@ -77,38 +78,16 @@ const fmtDate = (s) => {
 const safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//.test(u) ? u : null);
 const bare = (d) => String(d || '').replace(/^www\./, '');
 
-// SHA-256 (small, dependency-free) so the passcode check works on http, https and file://
-function sha256(ascii) {
-  const rr = (v, a) => (v >>> a) | (v << (32 - a));
-  const maxWord = Math.pow(2, 32); let result = '';
-  const words = []; const len = ascii.length * 8;
-  const hash = []; const k = []; let primeCounter = 0; const isComposite = {};
-  for (let c = 2; primeCounter < 64; c++) {
-    if (!isComposite[c]) {
-      for (let i = 0; i < 313; i += c) isComposite[i] = c;
-      hash[primeCounter] = (Math.pow(c, 0.5) * maxWord) | 0;
-      k[primeCounter++] = (Math.pow(c, 1 / 3) * maxWord) | 0;
-    }
-  }
-  const h = hash.slice(0, 8);
-  const bytes = unescape(encodeURIComponent(ascii)); let s = bytes + '\x80';
-  while (s.length % 64 - 56) s += '\x00';
-  for (let i = 0; i < s.length; i++) { const j = s.charCodeAt(i); words[i >> 2] |= j << ((3 - i) % 4) * 8; }
-  const bitLen = bytes.length * 8;
-  words[words.length] = ((bitLen / maxWord) | 0); words[words.length] = bitLen;
-  for (let j = 0; j < words.length;) {
-    const w = words.slice(j, j += 16); const old = h.slice(0);
-    for (let i = 0; i < 64; i++) {
-      const w15 = w[i - 15], w2 = w[i - 2]; const a = h[0], e = h[4];
-      const t1 = h[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & h[5]) ^ ((~e) & h[6])) + k[i]
-        + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
-      const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
-      h.unshift((t1 + t2) | 0); h[4] = (h[4] + t1) | 0; h.pop();
-    }
-    for (let i = 0; i < 8; i++) h[i] = (h[i] + old[i]) | 0;
-  }
-  for (let i = 0; i < 8; i++) for (let j = 3; j + 1; j--) { const b = (h[i] >> (j * 8)) & 255; result += (b < 16 ? '0' : '') + b.toString(16); }
-  return result;
+// AES-256-GCM decryption of the published data, key from the passcode via PBKDF2-SHA256 (Web Crypto).
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function decryptEnvelope(env, pass) {
+  if (!env || !env.ct) throw new Error('missing');
+  if (!(window.crypto && crypto.subtle)) throw new Error('nocrypto');
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(env.salt), iterations: env.iter || 310000, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(env.iv) }, key, b64(env.ct));
+  return JSON.parse(new TextDecoder().decode(plain));
 }
 
 // Lucide icon from the UMD bundle
@@ -134,16 +113,18 @@ function mergeData(fromFile, snapshot) {
   SECTION_KEYS.forEach((k) => {
     const ok = fromFile && fromFile[k] && typeof fromFile[k] === 'object';
     out[k] = ok ? fromFile[k] : snapshot[k];
-    used[k] = ok ? 'data.json' : 'built-in snapshot';
+    used[k] = ok ? 'data.enc.json' : 'built-in snapshot';
   });
   return { data: out, used };
 }
-async function loadData() {
-  const snapshot = readSnapshot();
+async function loadData(pass) {
+  // Throws 'wrong' when the passcode can't open the built-in snapshot.
+  let snapshot;
+  try { snapshot = await decryptEnvelope(readSnapshot(), pass); } catch (e) { throw new Error(e.message === 'nocrypto' ? 'nocrypto' : 'wrong'); }
   try {
     const res = await fetch(DATA_URL + '?v=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    const json = await res.json();
+    const json = await decryptEnvelope(await res.json(), pass);
     return mergeData(json, snapshot);
   } catch (e) {
     return mergeData(null, snapshot);
@@ -335,13 +316,17 @@ function Timeline({ news }) {
 
 // ---------- Passcode screen ----------
 function Gate({ onUnlock }) {
-  const [val, setVal] = useState(''); const [err, setErr] = useState(false); const [show, setShow] = useState(false);
-  const submit = (e) => {
-    e.preventDefault();
-    if (sha256(val.trim()) === PASSCODE_SHA256) {
-      try { sessionStorage.setItem(UNLOCK_KEY, PASSCODE_SHA256); } catch (x) {}
-      onUnlock();
-    } else { setErr(true); }
+  const [val, setVal] = useState(''); const [err, setErr] = useState(''); const [show, setShow] = useState(false); const [busy, setBusy] = useState(false);
+  const submit = async (e) => {
+    e.preventDefault(); if (busy) return;
+    setBusy(true); setErr('');
+    try {
+      const state = await loadData(val.trim());
+      try { sessionStorage.setItem(UNLOCK_KEY, val.trim()); } catch (x) {}
+      onUnlock(state);
+    } catch (x) {
+      setErr(x.message === 'nocrypto' ? 'This browser can’t open the dashboard. Try an up-to-date Chrome, Edge, Safari or Firefox.' : 'That passcode isn’t right. Check it and try again.');
+    } finally { setBusy(false); }
   };
   return (
     <div className="min-h-screen flex items-center justify-center px-4 font-sans">
@@ -358,8 +343,8 @@ function Gate({ onUnlock }) {
             <Icon name={show ? 'EyeOff' : 'Eye'} />
           </button>
         </div>
-        {err && <p className="text-xs text-rose-600 dark:text-rose-400 mt-2">That passcode isn’t right. Check it and try again.</p>}
-        <button type="submit" className="mt-5 w-full rounded-lg bg-brand hover:opacity-90 text-white text-sm font-medium py-2.5">View dashboard</button>
+        {err && <p className="text-xs text-rose-600 dark:text-rose-400 mt-2">{err}</p>}
+        <button type="submit" disabled={busy} className="mt-5 w-full rounded-lg bg-brand hover:opacity-90 disabled:opacity-60 text-white text-sm font-medium py-2.5">{busy ? 'Unlocking…' : 'View dashboard'}</button>
         <p className="text-[11px] text-stone-400 mt-4">Prepared by Communica for Wind River Chimes.</p>
       </form>
     </div>
@@ -787,7 +772,7 @@ function Dashboard({ d, used, onLock }) {
       </div>
       <p className="text-sm text-stone-500 dark:text-stone-400 mb-4 max-w-4xl leading-relaxed">Wind River Chimes against Woodstock Chimes, ChimeTime and Astarin across reviews, PR and social, search, AI answers and pricing. Every row links to the page it came from; the Source vetting tab lists what was used and what was thrown out, and why.</p>
       <Freshness d={d} used={used} />
-      {fallback && <p className="text-[11px] text-stone-400 -mt-4 mb-5">Showing the built-in snapshot for part of this page (data.json not found or unreadable).</p>}
+      {fallback && <p className="text-[11px] text-stone-400 -mt-4 mb-5">Showing the built-in snapshot for part of this page (data.enc.json not found or unreadable).</p>}
       <nav role="tablist" className="flex gap-1 border-b border-stone-200 dark:border-stone-700 mb-6 overflow-x-auto">
         {TABS.map(([id, label, icon]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
@@ -803,12 +788,17 @@ function Dashboard({ d, used, onLock }) {
 }
 
 function App() {
-  const [unlocked, setUnlocked] = useState(() => { try { return sessionStorage.getItem(UNLOCK_KEY) === PASSCODE_SHA256; } catch (e) { return false; } });
   const [state, setState] = useState(null);
-  useEffect(() => { if (unlocked && !state) loadData().then(setState); }, [unlocked]);
-  if (!unlocked) return <Gate onUnlock={() => setUnlocked(true)} />;
-  if (!state) return <div id="boot">Loading dashboard…</div>;
-  return <Dashboard d={state.data} used={state.used} onLock={() => { try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) {} setUnlocked(false); }} />;
+  const [checking, setChecking] = useState(() => { try { return !!sessionStorage.getItem(UNLOCK_KEY); } catch (e) { return false; } });
+  useEffect(() => {
+    if (!checking) return;
+    let pass = ''; try { pass = sessionStorage.getItem(UNLOCK_KEY) || ''; } catch (e) {}
+    loadData(pass).then(setState).catch(() => { try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) {} }).finally(() => setChecking(false));
+  }, []);
+  const lock = () => { try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) {} setState(null); };
+  if (checking) return <div id="boot">Loading dashboard…</div>;
+  if (!state) return <Gate onUnlock={setState} />;
+  return <Dashboard d={state.data} used={state.used} onLock={lock} />;
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);
