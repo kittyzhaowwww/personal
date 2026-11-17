@@ -461,15 +461,7 @@ function Overview({ d }) {
               </React.Fragment>
             ))}
           </div>
-          <div className="mt-6">
-            <Table maxH="max-h-80" rows={mentions.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)))} cols={[
-              { key: 'date', label: 'Date', render: (r) => <span className="whitespace-nowrap">{fmtDate(r.date)}</span> },
-              { key: 'brand', label: 'Brand', render: (r) => <span className="whitespace-nowrap">{SHORT[r.brand] || r.brand}</span> },
-              { key: 'sentiment', label: 'Tone', render: (r) => <Pill tone={r.sentiment === 'Positive' ? 'good' : r.sentiment === 'Negative' ? 'bad' : r.sentiment === 'Mixed' ? 'warn' : undefined}>{r.sentiment}</Pill> },
-              { key: 'summary', label: 'What it says' },
-              { key: 'outlet', label: 'Source', render: (r) => <Ext href={r.url}>{r.outlet}</Ext> },
-            ]} />
-          </div>
+          <p className="text-xs text-stone-500 dark:text-stone-400 mt-6">Every mention, with its source, is in the <a href="#news" className="underline underline-offset-2">Mention feed</a> on the News &amp; PR tab.</p>
         </Card>
       </div>
       <Card title="What it means for Wind River" note="One finding per row, each with the source it rests on.">
@@ -522,6 +514,46 @@ function Reviews({ d }) {
   );
 }
 
+function MentionFeed({ mentions }) {
+  const [brand, setBrand] = useState(''); const [q, setQ] = useState('');
+  const query = q.trim().toLowerCase();
+  const rows = mentions.filter((r) => (!brand || r.brand === brand)
+    && (!query || [r.outlet, r.brand, r.sentiment, r.theme, r.summary, r.source_type].join(' ').toLowerCase().includes(query)))
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const chips = [['', 'All'], ...SOV_BRANDS.map((b) => [b, SHORT[b]])];
+  const tone = (s) => (s === 'Positive' ? 'good' : s === 'Negative' ? 'bad' : s === 'Mixed' ? 'warn' : undefined);
+  return (
+    <Card note="Every third-party mention found in the past 12 months, newest first. Filter by brand or search any word. Customer reviews and the brands' own channels are left out.">
+      <div className="flex flex-wrap items-center gap-3 mb-4">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by brand">
+          {chips.map(([b, label]) => (
+            <button key={label} type="button" aria-pressed={brand === b} onClick={() => setBrand(b)}
+              className={'text-xs rounded-full border px-3 py-1 ' + (brand === b ? 'border-stone-800 text-stone-900 dark:border-stone-200 dark:text-stone-50' : 'border-stone-200 dark:border-stone-700 text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200')}>{label}</button>
+          ))}
+        </div>
+        <div className="relative flex-1 min-w-0 basis-56 max-w-sm">
+          <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-stone-400"><Icon name="Search" className="w-3.5 h-3.5" /></span>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search mentions…" aria-label="Search mentions"
+            className="w-full rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-950 text-sm text-stone-900 dark:text-stone-100 pl-8 pr-3 py-1.5 outline-none focus:ring-2 focus:ring-brand/30" />
+        </div>
+        <span className="text-xs text-stone-500 dark:text-stone-400">{rows.length} of {mentions.length} mentions</span>
+      </div>
+      {rows.length ? (
+        <Table rows={rows} cols={[
+          { key: 'outlet', label: 'Source', render: (r) => (
+            <div className="min-w-36"><div className="font-medium"><Ext href={r.url}>{r.outlet}</Ext></div>
+              <div className="text-stone-400">{fmtDate(r.date)} · {SHORT[r.brand] || r.brand} · {r.source_type}</div></div>) },
+          { key: 'sentiment', label: 'Sentiment', render: (r) => <Pill tone={tone(r.sentiment)}>{r.sentiment}</Pill> },
+          { key: 'theme', label: 'Theme', render: (r) => <span className="whitespace-nowrap">{r.theme}</span> },
+          { key: 'summary', label: 'What it says' },
+        ]} />
+      ) : (
+        <p className="text-xs italic text-stone-400 py-6 text-center">{brand === 'ChimeTime' && !query ? 'No third-party mentions of ChimeTime found in the past 12 months.' : 'No mentions match.'}</p>
+      )}
+    </Card>
+  );
+}
+
 function News({ d }) {
   const news = d.research.news || [];
   return (
@@ -529,6 +561,8 @@ function News({ d }) {
       <Card title="2026 timeline" note="News, PR, launches and promotions this year, by brand. Hover a dot for the headline; click to open it.">
         <Timeline news={news} />
       </Card>
+      <H2>Mention feed</H2>
+      <MentionFeed mentions={(d.cxm && d.cxm.mentions) || []} />
       <H2>All items</H2>
       <Card note="Newest first. Older items are kept only as context.">
         <Table rows={news.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)))} cols={[
@@ -714,6 +748,10 @@ function Dashboard({ d, used, onLock }) {
   const initial = (location.hash || '').slice(1);
   const [tab, setTab] = useState(TABS.some((t) => t[0] === initial) ? initial : 'overview');
   useEffect(() => { try { history.replaceState(null, '', '#' + tab); } catch (e) {} }, [tab]);
+  useEffect(() => {
+    const onHash = () => { const h = (location.hash || '').slice(1); if (TABS.some((t) => t[0] === h)) { setTab(h); window.scrollTo(0, 0); } };
+    window.addEventListener('hashchange', onHash); return () => window.removeEventListener('hashchange', onHash);
+  }, []);
   const View = { overview: Overview, reviews: Reviews, news: News, content: Content, search: Search, ai: AIVis, vetting: Vetting }[tab];
   const fallback = Object.values(used).includes('built-in snapshot');
   return (
