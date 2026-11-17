@@ -11,7 +11,7 @@
   },
   "research": {
     "saved_on": "2026-10-21",
-    "note": "Research snapshot: reviews, news and PR, content, social, pricing and source vetting.",
+    "note": "Research tabs (Overview inputs, Reviews, PR & Social, pricing, Source vetting) are re-checked weekly on Mondays by a Claude scheduled task.",
     "insights": [
       {
         "id": "i1",
@@ -887,7 +887,8 @@
         "url": "https://astarinchimes.com/blogs/explore-all-astarin-blogs",
         "checked_on": "2026-11-17"
       }
-    ]
+    ],
+    "next_refresh": "2026-11-23"
   },
   "search": {
     "saved_on": "2026-11-16",

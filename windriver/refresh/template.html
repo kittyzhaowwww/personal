@@ -754,7 +754,7 @@ function Freshness({ d, used }) {
   const items = [
     ['Search', d.search.saved_on, d.search.next_refresh ? 'next ' + fmtDate(d.search.next_refresh) : 'Semrush', used.search],
     ['AI visibility', d.ai.saved_on, d.ai.next_refresh ? 'next ' + fmtDate(d.ai.next_refresh) : 'Semrush', used.ai],
-    ['Reviews, news, content, pricing', d.research.saved_on, 'research snapshot', used.research],
+    ['Reviews, PR & social, pricing', d.research.saved_on, d.research.next_refresh ? 'next ' + fmtDate(d.research.next_refresh) : 'research snapshot', used.research],
   ];
   return (
     <div className="flex flex-wrap gap-2 mb-6">
