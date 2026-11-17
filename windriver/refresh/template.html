@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Wind River Dashboard</title>
+<title>Wind River CXM Dashboard</title>
 <!--
-  Wind River competitive marketing dashboard (standalone)
+  Wind River Customer Experience Management (CXM) dashboard (standalone)
   ------------------------------------------------------
   Files: index.html (this page) + data.json (all numbers and text).
   - Host both files in the same folder (GitHub Pages, Netlify, S3, any web server).
@@ -127,7 +127,7 @@ function Icon({ name, className = 'w-4 h-4', strokeWidth }) {
 function readSnapshot() {
   try { return JSON.parse(document.getElementById('wr-snapshot').textContent); } catch (e) { return null; }
 }
-const SECTION_KEYS = ['meta', 'research', 'search', 'ai'];
+const SECTION_KEYS = ['meta', 'research', 'search', 'ai', 'cxm'];
 function mergeData(fromFile, snapshot) {
   // Use each section from data.json when it is present and well formed; otherwise the built-in snapshot.
   const out = {}; const used = {};
@@ -347,8 +347,8 @@ function Gate({ onUnlock }) {
     <div className="min-h-screen flex items-center justify-center px-4 font-sans">
       <form onSubmit={submit} className="w-full max-w-sm rounded-2xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 p-7 shadow-sm">
         <div className="w-10 h-10 rounded-full bg-brand-soft dark:bg-stone-800 text-brand dark:text-teal-300 flex items-center justify-center mb-4"><Icon name="Lock" className="w-5 h-5" /></div>
-        <h1 className="font-serif text-2xl text-stone-900 dark:text-stone-50 mb-1">Wind River dashboard</h1>
-        <p className="text-sm text-stone-500 dark:text-stone-400 mb-5">Enter the passcode you were given to view the competitive marketing dashboard.</p>
+        <h1 className="font-serif text-2xl text-stone-900 dark:text-stone-50 mb-1">Wind River CXM dashboard</h1>
+        <p className="text-sm text-stone-500 dark:text-stone-400 mb-5">Enter the passcode you were given to view the Wind River Customer Experience Management dashboard.</p>
         <label htmlFor="pc" className="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1.5">Passcode</label>
         <div className="relative">
           <input id="pc" type={show ? 'text' : 'password'} autoFocus autoComplete="current-password" value={val}
@@ -372,20 +372,60 @@ const TABS = [
   ['content', 'Content & social', 'PenLine'], ['search', 'Search & pricing', 'Search'], ['ai', 'AI visibility', 'Sparkles'], ['vetting', 'Source vetting', 'ShieldCheck'],
 ];
 
+// Share of Voice: Wind River's share vs Woodstock Chimes and ChimeTime on four measures, averaged equally.
+function computeSOV(d) {
+  const B = ['Wind River Chimes', 'Woodstock Chimes', 'ChimeTime'];
+  const R = d.research;
+  const byBrand = (list, f) => B.map((b) => { const r = (list || []).find((x) => x.brand === b); return r ? Number(r[f]) || 0 : 0; });
+  const row = (component, source, vals) => { const tot = vals.reduce((a, b) => a + b, 0); return { component, source, vals, tot, share: tot ? vals[0] / tot : null }; };
+  const parts = [
+    row('Organic search visits', 'Semrush', byBrand(d.search.sites, 'organic_traffic')),
+    row('Google AI Overview citations', 'Semrush', byBrand(d.ai.domains, 'serp_ai_overview_positions')),
+    row('News and PR items, 2026', 'Research log', B.map((b) => (R.news || []).filter((r) => r.brand === b && String(r.date).startsWith('2026')).length)),
+    row('Customer reviews on record', 'Brand sites and Trustpilot', B.map((b) => (R.reviews || []).filter((r) => r.brand === b).reduce((a, r) => a + (Number(r.review_count) || 0), 0))),
+  ];
+  const ok = parts.filter((p) => p.share !== null);
+  return { parts, overall: ok.length ? ok.reduce((a, p) => a + p.share, 0) / ok.length : null };
+}
+const signed = (v) => (typeof v === 'number' && isFinite(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) : '—');
+
+function CxTile({ icon, label, value, sub, rows }) {
+  return (
+    <div className="rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 p-6 min-w-0">
+      <div className="flex items-center gap-2 text-sm text-stone-500 dark:text-stone-400"><Icon name={icon} className="w-4 h-4" />{label}</div>
+      <div className="font-serif text-5xl text-stone-900 dark:text-stone-50 my-2 tabular">{value}</div>
+      <div className="text-xs text-stone-500 dark:text-stone-400 mb-4 leading-relaxed">{sub}</div>
+      <div>
+        {rows.map((r, i) => (
+          <div key={i} className="border-t border-stone-100 dark:border-stone-800 py-2">
+            <div className="flex items-start justify-between gap-3 text-xs">
+              <span className="text-stone-500 dark:text-stone-400">{r.label}</span>
+              <span className="font-medium text-stone-900 dark:text-stone-100 tabular whitespace-nowrap">{r.value}</span>
+            </div>
+            <div className="h-1.5 rounded-full bg-stone-100 dark:bg-stone-800 mt-1.5 overflow-hidden">
+              <div className="h-full rounded-full bg-brand dark:bg-teal-400" style={{ width: Math.max(0, Math.min(100, r.meter)) + '%' }} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Overview({ d }) {
   const R = d.research;
-  const wr = (R.reviews || []).find((r) => r.id === 'wr_site') || {};
-  const wdTp = (R.reviews || []).find((r) => r.id === 'wd_tp') || {};
-  const seoWr = (d.search.sites || []).find((s) => s.brand === 'Wind River Chimes') || {};
-  const posts = (R.blog_posts || []).filter((r) => r.brand === 'Wind River Chimes' && String(r.date).startsWith('2026')).length;
+  const sov = computeSOV(d);
+  const sent = ((d.cxm && d.cxm.sentiment) || []).map((r) => ({ ...r, net: r.total ? ((Number(r.positive) - Number(r.negative)) / Number(r.total)) * 100 : null }));
+  const wrSent = sent.find((r) => r.brand === 'Wind River Chimes') || {};
   return (
     <>
-      <div className="grid gap-4 mb-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 11rem), 1fr))' }}>
-        <Tile icon="Star" label="Wind River rating, own site" value={wr.rating ?? '—'} sub="Stars out of 5, verified buyers" />
-        <Tile icon="MessageSquare" label="Wind River reviews, own site" value={fmtN(wr.review_count)} sub="All time" />
-        <Tile icon="StarHalf" label="Woodstock on Trustpilot" value={wdTp.rating ?? '—'} sub="Stars out of 5, small sample" />
-        <Tile icon="TrendingUp" label="Wind River organic search visits" value={fmtN(seoWr.organic_traffic)} sub={'Per month, US, Semrush, ' + fmtDate(d.search.saved_on)} />
-        <Tile icon="PenLine" label="Wind River blog posts, 2026" value={posts} sub="ChimeTime: none since mid-2024" />
+      <div className="grid gap-4 mb-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 22rem), 1fr))' }}>
+        <CxTile icon="Megaphone" label="Wind River Chimes Share of Voice" value={fmtPct(sov.overall)}
+          sub="Wind River's share vs Woodstock Chimes and ChimeTime: the average of the four shares below."
+          rows={sov.parts.map((p) => ({ label: `${p.component} · ${p.source} (${fmtN(p.vals[0])} of ${fmtN(p.tot)})`, value: fmtPct(p.share), meter: p.share === null ? 0 : p.share * 100 }))} />
+        <CxTile icon="Smile" label="Wind River Chimes Net Sentiment" value={signed(wrSent.net)}
+          sub="Positive minus negative reviews, as a share of all reviews (−100 to +100). 4–5★ positive, 3★ neutral, 1–2★ negative."
+          rows={sent.map((r) => ({ label: `${r.brand} · ${r.source}: ${fmtN(r.positive)} positive, ${fmtN(r.neutral)} neutral, ${fmtN(r.negative)} negative of ${fmtN(r.total)} (${fmtDate(r.as_of)})`, value: signed(r.net), meter: r.net === null ? 0 : (r.net + 100) / 2 }))} />
       </div>
       <Card title="What it means for Wind River" note="One finding per row, each with the source it rests on.">
         <Table rows={R.insights || []} cols={[

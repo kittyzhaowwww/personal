@@ -1,7 +1,7 @@
 {
   "_readme": "Edit the numbers and text below, save, and re-upload next to index.html. Dates are YYYY-MM-DD. Each section has its own 'saved_on' date shown in the dashboard header.",
   "meta": {
-    "title": "Wind River competitive marketing",
+    "title": "Wind River Customer Experience Management (CXM) Dashboard",
     "client": "Wind River Chimes",
     "competitors": [
       "Woodstock Chimes",
@@ -106,8 +106,8 @@
         "brand": "Wind River Chimes",
         "platform": "Own site (verified buyers)",
         "rating": 4.98,
-        "review_count": 3208,
-        "detail": "98% five-star; 0 one- or two-star",
+        "review_count": 3218,
+        "detail": "98% five-star, 2% four-star, 2 three-star, 0 one- or two-star (count as of Nov 17, 2026)",
         "outlet": "windriverchimes.com",
         "url": "https://windriverchimes.com/pages/wind-river-chimes-reviews"
       },
@@ -1597,5 +1597,30 @@
         }
       ]
     }
+  },
+  "cxm": {
+    "note": "Inputs for the Overview tiles. Share of Voice is calculated on the page from search.sites, ai.domains, research.news and research.reviews. Net Sentiment = (positive - negative) / total x 100.",
+    "sentiment": [
+      {
+        "brand": "Wind River Chimes",
+        "source": "Own site, verified buyers",
+        "positive": 3216,
+        "neutral": 2,
+        "negative": 0,
+        "total": 3218,
+        "as_of": "2026-11-17",
+        "url": "https://windriverchimes.com/pages/wind-river-chimes-reviews"
+      },
+      {
+        "brand": "Woodstock Chimes",
+        "source": "Trustpilot",
+        "positive": 4,
+        "neutral": 0,
+        "negative": 4,
+        "total": 8,
+        "as_of": "2026-10-21",
+        "url": "https://www.trustpilot.com/review/chimes.com"
+      }
+    ]
   }
 }

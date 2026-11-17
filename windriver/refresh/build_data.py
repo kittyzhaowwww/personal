@@ -3,6 +3,7 @@
 
 Usage (from the repository root, or any folder):
     python3 windriver/refresh/build_data.py [YYYY-MM-DD]
+    python3 windriver/refresh/build_data.py --embed-only   (after editing data.json or the template by hand)
 
 Input: refresh/csv/<name>.csv, one per entry in refresh/requests.json, each holding the
 raw semicolon-separated text Semrush's execute_report returned for that request.
@@ -17,7 +18,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV = os.path.join(ROOT, 'refresh', 'csv')
-TODAY = sys.argv[1] if len(sys.argv) > 1 else dt.date.today().isoformat()
+EMBED_ONLY = '--embed-only' in sys.argv
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+TODAY = ARGS[0] if ARGS else dt.date.today().isoformat()
 
 
 def num(v):
@@ -55,6 +58,20 @@ def need(cond, msg):
 
 data_path = os.path.join(ROOT, 'data.json')
 data = json.load(open(data_path, encoding='utf-8'))
+
+def write_page(data):
+    template = open(os.path.join(ROOT, 'refresh', 'template.html'), encoding='utf-8').read()
+    need('/*__SNAPSHOT__*/' in template, 'template placeholder')
+    snap = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    with open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(template.replace('/*__SNAPSHOT__*/', snap))
+
+
+if EMBED_ONLY:
+    # After hand edits to data.json or the template: rebuild index.html only; no Semrush data touched.
+    write_page(data)
+    print('OK: index.html rebuilt from data.json')
+    sys.exit(0)
 
 # ---- Search & pricing (Semrush part) ----
 SITES = [('Wind River Chimes', 'wr'), ('Woodstock Chimes', 'wd'), ('ChimeTime', 'ct')]
@@ -96,10 +113,6 @@ data['search']['next_refresh'] = nxt.isoformat()
 # ---- Write data.json and refresh the built-in snapshot in index.html ----
 with open(data_path, 'w', encoding='utf-8') as f:
     json.dump(data, f, indent=2, ensure_ascii=False)
-template = open(os.path.join(ROOT, 'refresh', 'template.html'), encoding='utf-8').read()
-need('/*__SNAPSHOT__*/' in template, 'template placeholder')
-snap = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-with open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8') as f:
-    f.write(template.replace('/*__SNAPSHOT__*/', snap))
+write_page(data)
 print(f'OK: data.json and index.html rebuilt, saved_on {TODAY}, next refresh {nxt}')
 print('Wind River organic visits:', sites[0]['organic_traffic'], '| AI cited:', ai['domains'][0]['serp_ai_overview_positions'])
