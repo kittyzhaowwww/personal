@@ -372,42 +372,32 @@ const TABS = [
   ['content', 'Content & social', 'PenLine'], ['search', 'Search & pricing', 'Search'], ['ai', 'AI visibility', 'Sparkles'], ['vetting', 'Source vetting', 'ShieldCheck'],
 ];
 
-// Share of Voice: Wind River's share vs Woodstock Chimes and ChimeTime on four measures, averaged equally.
+// Share of Voice: each brand's share of the three-brand total on four measures; overall = equal-weight average.
+const SOV_BRANDS = ['Wind River Chimes', 'Woodstock Chimes', 'ChimeTime'];
+const SHORT = { 'Wind River Chimes': 'Wind River', 'Woodstock Chimes': 'Woodstock', 'ChimeTime': 'ChimeTime' };
 function computeSOV(d) {
-  const B = ['Wind River Chimes', 'Woodstock Chimes', 'ChimeTime'];
-  const R = d.research;
+  const B = SOV_BRANDS; const R = d.research;
   const byBrand = (list, f) => B.map((b) => { const r = (list || []).find((x) => x.brand === b); return r ? Number(r[f]) || 0 : 0; });
-  const row = (component, source, vals) => { const tot = vals.reduce((a, b) => a + b, 0); return { component, source, vals, tot, share: tot ? vals[0] / tot : null }; };
+  const row = (component, source, vals) => { const tot = vals.reduce((a, b) => a + b, 0); return { component, source, vals, shares: vals.map((v) => (tot ? v / tot : null)) }; };
   const parts = [
     row('Organic search visits', 'Semrush', byBrand(d.search.sites, 'organic_traffic')),
     row('Google AI Overview citations', 'Semrush', byBrand(d.ai.domains, 'serp_ai_overview_positions')),
     row('News and PR items, 2026', 'Research log', B.map((b) => (R.news || []).filter((r) => r.brand === b && String(r.date).startsWith('2026')).length)),
     row('Customer reviews on record', 'Brand sites and Trustpilot', B.map((b) => (R.reviews || []).filter((r) => r.brand === b).reduce((a, r) => a + (Number(r.review_count) || 0), 0))),
   ];
-  const ok = parts.filter((p) => p.share !== null);
-  return { parts, overall: ok.length ? ok.reduce((a, p) => a + p.share, 0) / ok.length : null };
+  const ok = parts.filter((p) => p.shares[0] !== null);
+  const overall = B.map((_, i) => (ok.length ? ok.reduce((a, p) => a + p.shares[i], 0) / ok.length : null));
+  return { parts, overall };
 }
 const signed = (v) => (typeof v === 'number' && isFinite(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) : '—');
+const SENT_COLORS = { positive: '#2f7d4f', neutral: '#c9c6bd', negative: '#c8443c' };
 
-function CxTile({ icon, label, value, sub, rows }) {
+function BigNumber({ icon, label, value, sub }) {
   return (
-    <div className="rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 p-6 min-w-0">
+    <div className="rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 p-6">
       <div className="flex items-center gap-2 text-sm text-stone-500 dark:text-stone-400"><Icon name={icon} className="w-4 h-4" />{label}</div>
-      <div className="font-serif text-5xl text-stone-900 dark:text-stone-50 my-2 tabular">{value}</div>
-      <div className="text-xs text-stone-500 dark:text-stone-400 mb-4 leading-relaxed">{sub}</div>
-      <div>
-        {rows.map((r, i) => (
-          <div key={i} className="border-t border-stone-100 dark:border-stone-800 py-2">
-            <div className="flex items-start justify-between gap-3 text-xs">
-              <span className="text-stone-500 dark:text-stone-400">{r.label}</span>
-              <span className="font-medium text-stone-900 dark:text-stone-100 tabular whitespace-nowrap">{r.value}</span>
-            </div>
-            <div className="h-1.5 rounded-full bg-stone-100 dark:bg-stone-800 mt-1.5 overflow-hidden">
-              <div className="h-full rounded-full bg-brand dark:bg-teal-400" style={{ width: Math.max(0, Math.min(100, r.meter)) + '%' }} />
-            </div>
-          </div>
-        ))}
-      </div>
+      <div className="font-serif text-4xl text-stone-900 dark:text-stone-50 my-2 tabular">{value}</div>
+      <div className="text-xs text-stone-500 dark:text-stone-400">{sub}</div>
     </div>
   );
 }
@@ -417,15 +407,59 @@ function Overview({ d }) {
   const sov = computeSOV(d);
   const sent = ((d.cxm && d.cxm.sentiment) || []).map((r) => ({ ...r, net: r.total ? ((Number(r.positive) - Number(r.negative)) / Number(r.total)) * 100 : null }));
   const wrSent = sent.find((r) => r.brand === 'Wind River Chimes') || {};
+  const maxShare = Math.max(0.0001, ...sov.overall.map((v) => v || 0));
+  const two = { gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 22rem), 1fr))' };
   return (
     <>
-      <div className="grid gap-4 mb-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 22rem), 1fr))' }}>
-        <CxTile icon="Megaphone" label="Wind River Chimes Share of Voice" value={fmtPct(sov.overall)}
-          sub="Wind River's share vs Woodstock Chimes and ChimeTime: the average of the four shares below."
-          rows={sov.parts.map((p) => ({ label: `${p.component} · ${p.source} (${fmtN(p.vals[0])} of ${fmtN(p.tot)})`, value: fmtPct(p.share), meter: p.share === null ? 0 : p.share * 100 }))} />
-        <CxTile icon="Smile" label="Wind River Chimes Net Sentiment" value={signed(wrSent.net)}
-          sub="Positive minus negative reviews, as a share of all reviews (−100 to +100). 4–5★ positive, 3★ neutral, 1–2★ negative."
-          rows={sent.map((r) => ({ label: `${r.brand} · ${r.source}: ${fmtN(r.positive)} positive, ${fmtN(r.neutral)} neutral, ${fmtN(r.negative)} negative of ${fmtN(r.total)} (${fmtDate(r.as_of)})`, value: signed(r.net), meter: r.net === null ? 0 : (r.net + 100) / 2 }))} />
+      <div className="grid gap-4 mb-4" style={two}>
+        <BigNumber icon="Megaphone" label="Wind River Chimes Share of Voice" value={fmtPct(sov.overall[0])} sub="Wind River's average share against Woodstock Chimes and ChimeTime" />
+        <BigNumber icon="Smile" label="Wind River Chimes Net Sentiment" value={signed(wrSent.net)} sub="Positive minus negative, as a share of its reviews" />
+      </div>
+      <div className="grid gap-4 mb-6" style={two}>
+        <Card title="Share of voice" note="Each brand's average share across four measures. Measures below.">
+          <div className="grid items-center gap-x-4 gap-y-3 text-sm" style={{ gridTemplateColumns: 'max-content minmax(0, 1fr)' }}>
+            {SOV_BRANDS.map((b, i) => (
+              <React.Fragment key={b}>
+                <div className="text-stone-800 dark:text-stone-200">{SHORT[b]}</div>
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="h-7 rounded" style={{ width: ((sov.overall[i] || 0) / maxShare) * 80 + '%', minWidth: 4, background: BRAND_COLOR[b] }} />
+                  <span className="text-xs text-stone-500 dark:text-stone-400 tabular whitespace-nowrap">{fmtPct(sov.overall[i])}</span>
+                </div>
+              </React.Fragment>
+            ))}
+          </div>
+          <div className="mt-6">
+            <Table rows={sov.parts} cols={[
+              { key: 'component', label: 'Measure', render: (r) => <><div>{r.component}</div><div className="text-stone-400">{r.source}</div></> },
+              ...SOV_BRANDS.map((b, i) => ({ key: b, label: SHORT[b], num: true, render: (r) => <><div>{fmtPct(r.shares[i])}</div><div className="text-stone-400">{fmtN(r.vals[i])}</div></> })),
+            ]} />
+          </div>
+        </Card>
+        <Card title="Sentiment by brand" note="Share of each brand's star-rated reviews. 4–5★ positive, 3★ neutral, 1–2★ negative.">
+          <div className="flex flex-wrap gap-4 text-xs text-stone-500 dark:text-stone-400 mb-4">
+            {Object.entries(SENT_COLORS).map(([k, c]) => <span key={k} className="inline-flex items-center gap-1.5"><i className="inline-block w-3 h-3 rounded-sm" style={{ background: c }} />{k[0].toUpperCase() + k.slice(1)}</span>)}
+          </div>
+          <div className="grid items-center gap-x-4 gap-y-4 text-sm" style={{ gridTemplateColumns: 'max-content minmax(0, 1fr)' }}>
+            {SOV_BRANDS.map((b) => {
+              const r = sent.find((x) => x.brand === b);
+              return (
+                <React.Fragment key={b}>
+                  <div className="text-stone-800 dark:text-stone-200">{SHORT[b]}</div>
+                  {r && r.total ? (
+                    <div className="min-w-0">
+                      <div className="flex gap-0.5 h-7">
+                        {['positive', 'neutral', 'negative'].filter((k) => Number(r[k]) > 0).map((k) => (
+                          <div key={k} className="h-full rounded-sm" title={`${k}: ${fmtN(r[k])} (${fmtPct(r[k] / r.total)})`} style={{ flex: Number(r[k]), background: SENT_COLORS[k] }} />
+                        ))}
+                      </div>
+                      <div className="text-xs text-stone-500 dark:text-stone-400 mt-1">{r.source} · {fmtN(r.total)} reviews · net {signed(r.net)} · {fmtDate(r.as_of)}</div>
+                    </div>
+                  ) : <div className="text-xs italic text-stone-400">No star ratings published</div>}
+                </React.Fragment>
+              );
+            })}
+          </div>
+        </Card>
       </div>
       <Card title="What it means for Wind River" note="One finding per row, each with the source it rests on.">
         <Table rows={R.insights || []} cols={[
