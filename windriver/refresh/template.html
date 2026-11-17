@@ -368,8 +368,8 @@ function Gate({ onUnlock }) {
 
 // ---------- Tabs ----------
 const TABS = [
-  ['overview', 'Overview', 'LayoutDashboard'], ['reviews', 'Reviews', 'Star'], ['news', 'News & PR', 'Newspaper'],
-  ['content', 'Content & social', 'PenLine'], ['search', 'Search & pricing', 'Search'], ['ai', 'AI visibility', 'Sparkles'], ['vetting', 'Source vetting', 'ShieldCheck'],
+  ['overview', 'Overview', 'LayoutDashboard'], ['reviews', 'Reviews', 'Star'], ['news', 'PR & Social', 'Newspaper'],
+  ['search', 'Search & pricing', 'Search'], ['ai', 'AI visibility', 'Sparkles'], ['vetting', 'Source vetting', 'ShieldCheck'],
 ];
 
 // Share of Voice: each brand's share of the three-brand total on four measures; overall = equal-weight average.
@@ -563,6 +563,8 @@ function News({ d }) {
       </Card>
       <H2>Mention feed</H2>
       <MentionFeed mentions={(d.cxm && d.cxm.mentions) || []} />
+      <H2>Blog publishing</H2>
+      <BlogPublishing d={d} />
       <H2>All items</H2>
       <Card note="Newest first. Older items are kept only as context.">
         <Table rows={news.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)))} cols={[
@@ -576,24 +578,30 @@ function News({ d }) {
   );
 }
 
-function Content({ d }) {
-  const R = d.research;
-  const linked = (v) => <Pill tone={/^linked/i.test(String(v)) ? 'good' : undefined}>{v}</Pill>;
+function BlogPublishing({ d }) {
+  const R = d.research; const posts = R.blog_posts || [];
+  const summary = (R.blogs || []).map((b) => {
+    const chk = Date.parse(b.checked_on + 'T00:00:00Z'); const yearAgo = chk - 365 * 864e5;
+    const mine = posts.filter((p) => p.brand === b.brand);
+    const latest = mine.map((p) => p.date).sort().pop() || null;
+    return { ...b, posts_12mo: mine.filter((p) => { const t = Date.parse(p.date + 'T00:00:00Z'); return t > yearAgo && t <= chk; }).length,
+      latest, days_since: latest ? Math.round((chk - Date.parse(latest + 'T00:00:00Z')) / 864e5) : null };
+  }).sort((a, b) => b.posts_12mo - a.posts_12mo || String(b.latest).localeCompare(String(a.latest)));
   return (
-    <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 24rem), 1fr))' }}>
-      <Card title="Blog publishing" note="Wind River's 2026 posts and ChimeTime's most recent post.">
-        <Table rows={(R.blog_posts || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)))} cols={[
+    <Card note="Each brand's own blog: posts in the 12 months before the check date, and how long since the latest post. Titles link to the posts.">
+      <Table rows={summary} cols={[
+        { key: 'brand', label: 'Brand' }, { key: 'posts_12mo', label: 'Posts, last 12 months', num: true },
+        { key: 'latest', label: 'Latest post', render: (r) => <span className="whitespace-nowrap">{fmtDate(r.latest)}</span> },
+        { key: 'days_since', label: 'Days since', num: true }, { key: 'blog', label: 'Blog', render: (r) => <Ext href={r.url}>{r.blog}</Ext> },
+      ]} />
+      <div className="mt-6">
+        <Table maxH="max-h-96" rows={posts.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)))} cols={[
           { key: 'date', label: 'Date', render: (r) => <span className="whitespace-nowrap">{fmtDate(r.date)}</span> },
-          { key: 'brand', label: 'Brand' }, { key: 'title', label: 'Title', render: (r) => <Ext href={r.url}>{r.title}</Ext> },
+          { key: 'brand', label: 'Brand', render: (r) => <span className="whitespace-nowrap">{r.brand}</span> },
+          { key: 'title', label: 'Post', render: (r) => <Ext href={r.url}>{r.title}</Ext> },
         ]} />
-      </Card>
-      <Card title="Social channels" note="Accounts each brand links from its home page. Follower counts are left out: Instagram and Facebook block automated reads, so they couldn't be verified.">
-        <Table rows={R.social || []} cols={[
-          { key: 'platform', label: 'Platform' }, { key: 'wind_river', label: 'Wind River', render: (r) => linked(r.wind_river) },
-          { key: 'woodstock', label: 'Woodstock', render: (r) => linked(r.woodstock) }, { key: 'chimetime', label: 'ChimeTime', render: (r) => linked(r.chimetime) },
-        ]} />
-      </Card>
-    </div>
+      </div>
+    </Card>
   );
 }
 
@@ -752,7 +760,7 @@ function Dashboard({ d, used, onLock }) {
     const onHash = () => { const h = (location.hash || '').slice(1); if (TABS.some((t) => t[0] === h)) { setTab(h); window.scrollTo(0, 0); } };
     window.addEventListener('hashchange', onHash); return () => window.removeEventListener('hashchange', onHash);
   }, []);
-  const View = { overview: Overview, reviews: Reviews, news: News, content: Content, search: Search, ai: AIVis, vetting: Vetting }[tab];
+  const View = { overview: Overview, reviews: Reviews, news: News, search: Search, ai: AIVis, vetting: Vetting }[tab];
   const fallback = Object.values(used).includes('built-in snapshot');
   return (
     <div className="font-sans text-stone-800 dark:text-stone-200 max-w-7xl mx-auto px-4 sm:px-6 py-8">

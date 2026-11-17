@@ -357,150 +357,164 @@
     ],
     "blog_posts": [
       {
-        "id": "b0",
+        "id": "b01",
         "brand": "Wind River Chimes",
         "date": "2026-10-14",
         "title": "Breast Cancer Awareness Month: Turning Awareness Into Support",
         "outlet": "Wind River blog",
-        "url": "https://windriverchimes.com/blogs/news"
+        "url": "https://windriverchimes.com/blogs/news/breast-cancer-awareness-month-turning-awareness-into-support"
       },
       {
-        "id": "b1",
+        "id": "b02",
         "brand": "Wind River Chimes",
         "date": "2026-10-01",
         "title": "Introducing Zodiac Engravings for the Elements Wind Chime Collection",
         "outlet": "Wind River blog",
-        "url": "https://windriverchimes.com/blogs/news"
+        "url": "https://windriverchimes.com/blogs/news/introducing-zodiac-engravings-for-the-elements-wind-chime-collection"
       },
       {
-        "id": "b2",
+        "id": "b03",
         "brand": "Wind River Chimes",
         "date": "2026-09-04",
         "title": "Sympathy Gifts That Arrive Quickly",
         "outlet": "Wind River blog",
-        "url": "https://windriverchimes.com/blogs/news"
+        "url": "https://windriverchimes.com/blogs/news/sympathy-gifts-that-arrive-quickly"
       },
       {
-        "id": "b3",
+        "id": "b04",
         "brand": "Wind River Chimes",
         "date": "2026-08-20",
-        "title": "New ChimeOut Wind Chime Silencers",
+        "title": "New ChimeOut Wind Chime Silencers Help Protect Chimes During High Winds",
         "outlet": "Wind River blog",
-        "url": "https://windriverchimes.com/blogs/news"
+        "url": "https://windriverchimes.com/blogs/news/new-chimeout%E2%84%A2-wind-chime-silencers-help-protect-chimes-during-high-winds"
       },
       {
-        "id": "b4",
+        "id": "b05",
         "brand": "Wind River Chimes",
         "date": "2026-07-31",
-        "title": "How to Choose the Best Wind Chime for You",
+        "title": "[Guide] How to Choose the Best Wind Chime for You",
         "outlet": "Wind River blog",
-        "url": "https://windriverchimes.com/blogs/news"
+        "url": "https://windriverchimes.com/blogs/news/guide-how-to-choose-the-best-wind-chime-for-you"
       },
       {
-        "id": "b5",
+        "id": "b06",
         "brand": "Wind River Chimes",
         "date": "2026-06-29",
-        "title": "Musical Frequencies Explained",
+        "title": "Musical Frequencies Explained: Notes, Healing Frequencies, and Wind Chime Tunings",
         "outlet": "Wind River blog",
-        "url": "https://windriverchimes.com/blogs/news"
+        "url": "https://windriverchimes.com/blogs/news/musical-frequencies-explained-notes-healing-frequencies-and-wind-chime-tunings"
       },
       {
-        "id": "b6",
+        "id": "b07",
         "brand": "Wind River Chimes",
         "date": "2026-05-26",
         "title": "Tips for Hosting an Unforgettable Outdoor Gathering",
         "outlet": "Wind River blog",
-        "url": "https://windriverchimes.com/blogs/news"
+        "url": "https://windriverchimes.com/blogs/news/tips-for-hosting-an-unforgettable-outdoor-gathering"
       },
       {
-        "id": "b7",
+        "id": "b08",
         "brand": "Wind River Chimes",
         "date": "2026-04-28",
         "title": "How to Add Personalized Engraving to Your Wind River Chime",
         "outlet": "Wind River blog",
-        "url": "https://windriverchimes.com/blogs/news"
+        "url": "https://windriverchimes.com/blogs/news/how-to-add-personalized-engraving-to-your-wind-river-chime"
       },
       {
-        "id": "b8",
+        "id": "b09",
         "brand": "Wind River Chimes",
         "date": "2026-03-31",
-        "title": "How to Choose the Best Deep-Toned Wind Chimes",
+        "title": "How to Choose the Best Deep-Toned Wind Chimes (Buyers Guide)",
         "outlet": "Wind River blog",
-        "url": "https://windriverchimes.com/blogs/news"
-      },
-      {
-        "id": "b9",
-        "brand": "Wind River Chimes",
-        "date": "2026-02-23",
-        "title": "Wind Chime Gift Ideas for Every Occasion",
-        "outlet": "Wind River blog",
-        "url": "https://windriverchimes.com/blogs/news"
+        "url": "https://windriverchimes.com/blogs/news/how-to-choose-the-best-deep-toned-wind-chimes-buyers-guide"
       },
       {
         "id": "b10",
         "brand": "Wind River Chimes",
-        "date": "2026-01-26",
-        "title": "Elements Collection: An In-Depth Musical Analysis",
+        "date": "2026-02-23",
+        "title": "Wind Chime Gift Ideas for Every Occasion",
         "outlet": "Wind River blog",
-        "url": "https://windriverchimes.com/blogs/news"
+        "url": "https://windriverchimes.com/blogs/news/why-wind-river-chimes-make-the-best-gifts-for-every-occasion"
       },
       {
-        "id": "bct",
+        "id": "b11",
+        "brand": "Wind River Chimes",
+        "date": "2026-01-26",
+        "title": "Wind River Chimes' New Elements Collection: An In-Depth Musical Analysis",
+        "outlet": "Wind River blog",
+        "url": "https://windriverchimes.com/blogs/news/wind-river-chimes-new-elements-collection-an-in-depth-musical-analysis"
+      },
+      {
+        "id": "b12",
+        "brand": "Wind River Chimes",
+        "date": "2025-12-12",
+        "title": "Introducing the New Still Waters Ten-Tube Table Chimes from Wind River",
+        "outlet": "Wind River blog",
+        "url": "https://windriverchimes.com/blogs/news/introducing-the-new-still-waters%E2%84%A2-ten-tube-table-chimes-from-wind-river"
+      },
+      {
+        "id": "b13",
+        "brand": "Wind River Chimes",
+        "date": "2025-12-09",
+        "title": "A Love Letter to Those Who Listen for the Wind",
+        "outlet": "Wind River blog",
+        "url": "https://windriverchimes.com/blogs/news/a-love-letter-to-those-who-listen-for-the-wind"
+      },
+      {
+        "id": "b14",
+        "brand": "Wind River Chimes",
+        "date": "2025-11-26",
+        "title": "Who Makes Corinthian Bells Wind Chimes and What Makes Them Special?",
+        "outlet": "Wind River blog",
+        "url": "https://windriverchimes.com/blogs/news/who-makes-corinthian-bells-wind-chimes-and-what-makes-them-special"
+      },
+      {
+        "id": "b15",
+        "brand": "Woodstock Chimes",
+        "date": "2024-11-01",
+        "title": "Experience the Rich Resonance of Deep-Toned Chimes",
+        "outlet": "Woodstock Sound Blog",
+        "url": "https://chimes.com/blogs/sound-blog/experience-the-rich-resonance-of-deep-toned-chimes"
+      },
+      {
+        "id": "b16",
+        "brand": "Woodstock Chimes",
+        "date": "2024-10-01",
+        "title": "Illuminate Your Space with Handcrafted Capiz Wind Chimes",
+        "outlet": "Woodstock Sound Blog",
+        "url": "https://chimes.com/blogs/sound-blog/illuminate-your-space-with-handcrafted-capiz-wind-chimes"
+      },
+      {
+        "id": "b17",
+        "brand": "Woodstock Chimes",
+        "date": "2024-09-11",
+        "title": "Embrace Fall's Serenity: The Perfect Guide to Hanging Your Wind Chimes for Autumn Bliss",
+        "outlet": "Woodstock Sound Blog",
+        "url": "https://chimes.com/blogs/sound-blog/embrace-falls-serenity-the-perfect-guide-to-hanging-your-wind-chimes-for-autumn-bliss"
+      },
+      {
+        "id": "b18",
         "brand": "ChimeTime",
         "date": "2024-07-15",
         "title": "ChimeTime has a Brand-New Website!",
         "outlet": "ChimeTime blog",
-        "url": "https://chimetime.com/blogs/chimetime"
-      }
-    ],
-    "social": [
-      {
-        "platform": "Instagram",
-        "wind_river": "Linked",
-        "woodstock": "Linked",
-        "chimetime": "Not linked"
+        "url": "https://chimetime.com/blogs/chimetime/chimetime-has-a-brand-new-website"
       },
       {
-        "platform": "Facebook",
-        "wind_river": "Linked",
-        "woodstock": "Linked",
-        "chimetime": "Not linked"
+        "id": "b19",
+        "brand": "Astarin",
+        "date": "2025-03-06",
+        "title": "Looking for a meaningful gift? Astarin wind chimes are ideal for any occasion",
+        "outlet": "Astarin blog",
+        "url": "https://astarinchimes.com/blogs/explore-all-astarin-blogs/looking-for-a-meaningful-gift-astarin-wind-chimes-are-ideal-for-any-occasion"
       },
       {
-        "platform": "Pinterest",
-        "wind_river": "Linked",
-        "woodstock": "Linked",
-        "chimetime": "Not linked"
-      },
-      {
-        "platform": "TikTok",
-        "wind_river": "Linked",
-        "woodstock": "Linked",
-        "chimetime": "Not linked"
-      },
-      {
-        "platform": "YouTube",
-        "wind_river": "Linked",
-        "woodstock": "Linked",
-        "chimetime": "Not linked"
-      },
-      {
-        "platform": "LinkedIn",
-        "wind_river": "Not linked",
-        "woodstock": "Linked",
-        "chimetime": "Not linked"
-      },
-      {
-        "platform": "X",
-        "wind_river": "Account found",
-        "woodstock": "Not linked",
-        "chimetime": "Not linked"
-      },
-      {
-        "platform": "Spotify",
-        "wind_river": "Linked",
-        "woodstock": "Not linked",
-        "chimetime": "Not linked"
+        "id": "b20",
+        "brand": "Astarin",
+        "date": "2024-04-01",
+        "title": "Astarin's Exquisite 2024 Guide to Discovering Your Ideal Wind Chime",
+        "outlet": "Astarin blog",
+        "url": "https://astarinchimes.com/blogs/explore-all-astarin-blogs/embrace-tranquility-astarins-exquisite-guide-to-discovering-your-ideal-wind-chime"
       }
     ],
     "keywords": [
@@ -742,6 +756,32 @@
         "verdict": "Rejected",
         "reason": "Left out of mention sentiment by design: reviews are star ratings, not brand mentions; directories carry no opinion.",
         "url": "https://www.trustpilot.com/review/chimes.com"
+      }
+    ],
+    "blogs": [
+      {
+        "brand": "Wind River Chimes",
+        "blog": "Wind River blog",
+        "url": "https://windriverchimes.com/blogs/news",
+        "checked_on": "2026-11-17"
+      },
+      {
+        "brand": "Woodstock Chimes",
+        "blog": "Woodstock Sound Blog",
+        "url": "https://chimes.com/blogs/sound-blog",
+        "checked_on": "2026-11-17"
+      },
+      {
+        "brand": "ChimeTime",
+        "blog": "ChimeTime blog",
+        "url": "https://chimetime.com/blogs/chimetime",
+        "checked_on": "2026-11-17"
+      },
+      {
+        "brand": "Astarin",
+        "blog": "Astarin blog",
+        "url": "https://astarinchimes.com/blogs/explore-all-astarin-blogs",
+        "checked_on": "2026-11-17"
       }
     ]
   },
