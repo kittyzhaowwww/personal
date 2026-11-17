@@ -369,7 +369,7 @@ function Gate({ onUnlock }) {
 // ---------- Tabs ----------
 const TABS = [
   ['overview', 'Overview', 'LayoutDashboard'], ['reviews', 'Reviews', 'Star'], ['news', 'PR & Social', 'Newspaper'],
-  ['search', 'Search & pricing', 'Search'], ['ai', 'AI visibility', 'Sparkles'], ['vetting', 'Source vetting', 'ShieldCheck'],
+  ['search', 'SEO & GEO', 'Search'], ['vetting', 'Source vetting', 'ShieldCheck'],
 ];
 
 // Share of Voice: each brand's share of the three-brand total on four measures; overall = equal-weight average.
@@ -668,6 +668,20 @@ function Search({ d }) {
   );
 }
 
+function SectionTitle({ children, first }) {
+  return <h2 className={'font-serif text-2xl text-stone-900 dark:text-stone-50 mb-4 ' + (first ? '' : 'mt-12 pt-6 border-t border-stone-200 dark:border-stone-700')}>{children}</h2>;
+}
+function SeoGeo({ d }) {
+  return (
+    <>
+      <SectionTitle first>SEO: search and pricing</SectionTitle>
+      <Search d={d} />
+      <SectionTitle>GEO: visibility in AI answers</SectionTitle>
+      <AIVis d={d} />
+    </>
+  );
+}
+
 function AIVis({ d }) {
   const A = d.ai;
   const { rows, matrix, compare, termCount } = useMemo(() => deriveAI(A), [A]);
@@ -753,14 +767,14 @@ function Freshness({ d, used }) {
 }
 
 function Dashboard({ d, used, onLock }) {
-  const initial = (location.hash || '').slice(1);
+  const initial = (location.hash || '').slice(1) === 'ai' ? 'search' : (location.hash || '').slice(1);
   const [tab, setTab] = useState(TABS.some((t) => t[0] === initial) ? initial : 'overview');
   useEffect(() => { try { history.replaceState(null, '', '#' + tab); } catch (e) {} }, [tab]);
   useEffect(() => {
     const onHash = () => { const h = (location.hash || '').slice(1); if (TABS.some((t) => t[0] === h)) { setTab(h); window.scrollTo(0, 0); } };
     window.addEventListener('hashchange', onHash); return () => window.removeEventListener('hashchange', onHash);
   }, []);
-  const View = { overview: Overview, reviews: Reviews, news: News, search: Search, ai: AIVis, vetting: Vetting }[tab];
+  const View = { overview: Overview, reviews: Reviews, news: News, search: SeoGeo, vetting: Vetting }[tab];
   const fallback = Object.values(used).includes('built-in snapshot');
   return (
     <div className="font-sans text-stone-800 dark:text-stone-200 max-w-7xl mx-auto px-4 sm:px-6 py-8">
