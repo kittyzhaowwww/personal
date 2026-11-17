@@ -702,6 +702,46 @@
         "verdict": "Rejected",
         "reason": "Aggregators or paywalled; not primary sources",
         "url": "https://tracxn.com/d/companies/woodstock-chimes/__Mx2jw85n86ZUlepv2gpAZoYBxzeef3FyiEOanwtL3h8"
+      },
+      {
+        "id": "s13",
+        "source": "Brand mentions: 11 affiliate reviews and gift guides (ThirstyBear, Pura Vida by Brandt, Dog Notebook, Laurel Box and others)",
+        "published": "Jan–Sep 2026",
+        "verdict": "Used with caution",
+        "reason": "Dated within the past 12 months and third-party, but mostly Amazon-affiliate pages; several carry a later month in the title than their publish date. Counted once per brand per article.",
+        "url": "https://www.thirstybear.com/best-wind-chimes/"
+      },
+      {
+        "id": "s14",
+        "source": "Musician Wave: best wind chimes",
+        "published": "2022-08-25",
+        "verdict": "Rejected",
+        "reason": "Title says 2026; page last updated Aug 2022.",
+        "url": "https://www.musicianwave.com/best-wind-chimes/"
+      },
+      {
+        "id": "s15",
+        "source": "WindChimesGuide: Corinthian Bells review",
+        "published": "2023-04-17",
+        "verdict": "Rejected",
+        "reason": "Title says September 2026; page last modified Apr 2023.",
+        "url": "https://windchimesguide.com/reviews/corinthian-bells-wind-chimes/"
+      },
+      {
+        "id": "s16",
+        "source": "Burning For Success, FindThisBest, Prodtes",
+        "published": "Unknown",
+        "verdict": "Rejected",
+        "reason": "Could not be read (bot check, site error or blocked), so the date and wording couldn't be verified.",
+        "url": "https://burningforsuccess.com/best-wind-chimes/"
+      },
+      {
+        "id": "s17",
+        "source": "Customer reviews (Trustpilot, Walmart, Amazon, brand sites) and directories (BBB, Crunchbase)",
+        "published": "Various",
+        "verdict": "Rejected",
+        "reason": "Left out of mention sentiment by design: reviews are star ratings, not brand mentions; directories carry no opinion.",
+        "url": "https://www.trustpilot.com/review/chimes.com"
       }
     ]
   },
@@ -1599,27 +1639,278 @@
     }
   },
   "cxm": {
-    "note": "Inputs for the Overview tiles. Share of Voice is calculated on the page from search.sites, ai.domains, research.news and research.reviews. Net Sentiment = (positive - negative) / total x 100.",
-    "sentiment": [
+    "note": "Inputs for the Overview. Share of Voice is calculated on the page from search.sites, ai.domains, research.news and research.reviews. Sentiment by brand uses 'mentions': third-party mentions from the past 12 months, one row per brand per article, tone = Positive / Neutral / Mixed / Negative. Net sentiment = (positive - negative) / all mentions x 100.",
+    "mentions_saved_on": "2026-11-17",
+    "mentions": [
       {
+        "id": "m01",
         "brand": "Wind River Chimes",
-        "source": "Own site, verified buyers",
-        "positive": 3216,
-        "neutral": 2,
-        "negative": 0,
-        "total": 3218,
-        "as_of": "2026-11-17",
-        "url": "https://windriverchimes.com/pages/wind-river-chimes-reviews"
+        "date": "2026-08-02",
+        "outlet": "ThirstyBear",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "Corinthian Bells 44\" named Best Deep Tone Chime Overall and the final top recommendation; cons: premium price, loud in extreme wind",
+        "url": "https://www.thirstybear.com/best-wind-chimes/"
       },
       {
+        "id": "m02",
         "brand": "Woodstock Chimes",
-        "source": "Trustpilot",
-        "positive": 4,
-        "neutral": 0,
-        "negative": 4,
-        "total": 8,
-        "as_of": "2026-10-21",
-        "url": "https://www.trustpilot.com/review/chimes.com"
+        "date": "2026-08-02",
+        "outlet": "ThirstyBear",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "Amazing Grace \"a crowd favorite\" with a Best Value badge; \"Woodstock dominates the mid-range\"; minor model cons",
+        "url": "https://www.thirstybear.com/best-wind-chimes/"
+      },
+      {
+        "id": "m03",
+        "brand": "Wind River Chimes",
+        "date": "2026-09-22",
+        "outlet": "Pura Vida by Brandt",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "Corinthian Bells called \"the gold standard\"; 44\" is Best Premium Pick (Made in USA); cons: price, weight",
+        "url": "https://www.puravidabybrandt.com/best-wind-chimes/"
+      },
+      {
+        "id": "m04",
+        "brand": "Woodstock Chimes",
+        "date": "2026-09-22",
+        "outlet": "Pura Vida by Brandt",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "Amazing Grace named Best Overall, \"the best overall wind chime for most buyers\"",
+        "url": "https://www.puravidabybrandt.com/best-wind-chimes/"
+      },
+      {
+        "id": "m05",
+        "brand": "Woodstock Chimes",
+        "date": "2026-04-13",
+        "outlet": "The Weather (the-weather.com)",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "Heroic Windbell is the Premium Top Pick; Neptune praised for \"a 40-year track record in musically tuned chimes\"",
+        "url": "https://the-weather.com/best-wind-chimes/"
+      },
+      {
+        "id": "m06",
+        "brand": "Wind River Chimes",
+        "date": "2026-01-09",
+        "outlet": "Home Essentials Guide",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "Corinthian Bells \"the pinnacle of American-made wind chimes\", Best in class for American craftsmanship",
+        "url": "https://www.homeessentialsguide.com/best-wind-chimes-for-high-winds"
+      },
+      {
+        "id": "m07",
+        "brand": "Woodstock Chimes",
+        "date": "2026-01-09",
+        "outlet": "Home Essentials Guide",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "Called \"a legendary brand in this space\"; four models with minor size and sound caveats",
+        "url": "https://www.homeessentialsguide.com/best-wind-chimes-for-high-winds"
+      },
+      {
+        "id": "m08",
+        "brand": "Wind River Chimes",
+        "date": "2026-09-14",
+        "outlet": "Dog Notebook",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "Corinthian Bells 44\" \"the standard the rest of the industry is measured against\", Premium Pick for Deep Tone",
+        "url": "https://www.dognotebook.com/best-large-wind-chimes/"
+      },
+      {
+        "id": "m09",
+        "brand": "Woodstock Chimes",
+        "date": "2026-09-14",
+        "outlet": "Dog Notebook",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "Best Overall and Editor's Choice: \"for most buyers, this is the one to beat\"",
+        "url": "https://www.dognotebook.com/best-large-wind-chimes/"
+      },
+      {
+        "id": "m10",
+        "brand": "Wind River Chimes",
+        "date": "2026-07-24",
+        "outlet": "Folium Biosciences",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "Corinthian Bells is the Editor's Choice, \"the pinnacle of American handcraftsmanship\"; cons: price, needs wind",
+        "url": "https://foliumbiosciences.com/best-premium-tuned-wind-chimes-for-relaxation/"
+      },
+      {
+        "id": "m11",
+        "brand": "Woodstock Chimes",
+        "date": "2026-07-24",
+        "outlet": "Folium Biosciences",
+        "source_type": "Affiliate review",
+        "sentiment": "Mixed",
+        "summary": "Pachelbel \"one of the most consistently praised chimes\", lifetime tuning praised; Heroic Windbell \"a polarizing choice\", plastic ring and wood wear flagged",
+        "url": "https://foliumbiosciences.com/best-premium-tuned-wind-chimes-for-relaxation/"
+      },
+      {
+        "id": "m12",
+        "brand": "Wind River Chimes",
+        "date": "2026-08-17",
+        "outlet": "Cleveland Heart",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "Corinthian Bells 36\" is the overall winner and Editor's Choice; Wind River named among \"top makers\"",
+        "url": "https://www.clevelandheart.com/?p=56390"
+      },
+      {
+        "id": "m13",
+        "brand": "Woodstock Chimes",
+        "date": "2026-08-17",
+        "outlet": "Cleveland Heart",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "\"This is the chime that converts people\"; Best Value and Premium Pick; minor size and finish cons",
+        "url": "https://www.clevelandheart.com/?p=56390"
+      },
+      {
+        "id": "m14",
+        "brand": "Wind River Chimes",
+        "date": "2026-08-07",
+        "outlet": "Mayfair Farms",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "Corinthian Bells is the Editor's Choice and \"consistently ranks as the most beautiful sounding wind chime\"",
+        "url": "https://www.mayfairfarms.com/?p=43360"
+      },
+      {
+        "id": "m15",
+        "brand": "Woodstock Chimes",
+        "date": "2026-08-07",
+        "outlet": "Mayfair Farms",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "Amazing Grace \"did not disappoint\"; Heroic Windbell \"sound quality is exceptional\"; minor size and color notes",
+        "url": "https://www.mayfairfarms.com/?p=43360"
+      },
+      {
+        "id": "m16",
+        "brand": "Wind River Chimes",
+        "date": "2026-09-20",
+        "outlet": "Cappuccino Oracle",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "Corinthian Bells \"the overall top pick for their balanced sound and build\"; cons: price, size",
+        "url": "https://cappuccinooracle.com/vetted/best-wind-chimes/"
+      },
+      {
+        "id": "m17",
+        "brand": "Wind River Chimes",
+        "date": "2026-05-21",
+        "outlet": "Funeral Home Directories",
+        "source_type": "Gift guide",
+        "sentiment": "Positive",
+        "summary": "4 of 15 memorial picks; In Loving Memory is the top personalized pick",
+        "url": "https://funeralhomedirectories.com/blog/best-memorial-wind-chimes"
+      },
+      {
+        "id": "m18",
+        "brand": "Woodstock Chimes",
+        "date": "2026-05-21",
+        "outlet": "Funeral Home Directories",
+        "source_type": "Gift guide",
+        "sentiment": "Positive",
+        "summary": "8 of 15 memorial picks, including Best overall",
+        "url": "https://funeralhomedirectories.com/blog/best-memorial-wind-chimes"
+      },
+      {
+        "id": "m19",
+        "brand": "Wind River Chimes",
+        "date": "2026-05-28",
+        "outlet": "Laurel Box",
+        "source_type": "Gift guide",
+        "sentiment": "Positive",
+        "summary": "Corinthian Bells \"praised for acoustic quality and durability\"",
+        "url": "https://www.laurelbox.com/blogs/memorial-gift-guides/the-best-memorial-wind-chimes-for-remembering-a-loved-one-2026-edition"
+      },
+      {
+        "id": "m20",
+        "brand": "Woodstock Chimes",
+        "date": "2026-05-28",
+        "outlet": "Laurel Box",
+        "source_type": "Gift guide",
+        "sentiment": "Positive",
+        "summary": "Amazing Grace \"revered for its iconic melody and craftsmanship\"; personalization limited",
+        "url": "https://www.laurelbox.com/blogs/memorial-gift-guides/the-best-memorial-wind-chimes-for-remembering-a-loved-one-2026-edition"
+      },
+      {
+        "id": "m21",
+        "brand": "Wind River Chimes",
+        "date": "2026-06-28",
+        "outlet": "The Modern Field",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "Corinthian Bells is Best Overall: \"build quality is outstanding\"; con: price",
+        "url": "https://themodernfield.com/best-wind-chimes/"
+      },
+      {
+        "id": "m22",
+        "brand": "Woodstock Chimes",
+        "date": "2026-06-28",
+        "outlet": "The Modern Field",
+        "source_type": "Affiliate review",
+        "sentiment": "Positive",
+        "summary": "Amazing Grace is Best Tuned Wind Chime, \"excellent craftsmanship\"; cons: price, wood upkeep",
+        "url": "https://themodernfield.com/best-wind-chimes/"
+      },
+      {
+        "id": "m23",
+        "brand": "Wind River Chimes",
+        "date": "2026-10-12",
+        "outlet": "Suppliers Central",
+        "source_type": "Directory",
+        "sentiment": "Neutral",
+        "summary": "Supplier listing: hand-tuned in the USA since 1986, engraving available; no evaluation",
+        "url": "https://supplierscentral.com/wind-river-chimes-review-premium-wind-chime-manufacturer-and-supplier/"
+      },
+      {
+        "id": "m24",
+        "brand": "Wind River Chimes",
+        "date": "2026-10-21",
+        "outlet": "Calling All Contestants",
+        "source_type": "Sweepstakes listing",
+        "sentiment": "Neutral",
+        "summary": "Lists the 2026 Wind River monthly chime giveaway",
+        "url": "https://callingallcontestants.com/sweepstakes/cacs/2026-wind-river-chimes-monthly-wind-chime-giveaway/"
+      },
+      {
+        "id": "m25",
+        "brand": "Woodstock Chimes",
+        "date": "2026-04-01",
+        "outlet": "Truly American Made",
+        "source_type": "Directory",
+        "sentiment": "Neutral",
+        "summary": "\"Yes, Made in USA\" listing for Woodstock Chimes (Shokan, NY); no product evaluation (page says last verified April 2026)",
+        "url": "https://trulyamericanmade.com/is-made-in-usa/woodstock-chimes"
+      },
+      {
+        "id": "m26",
+        "brand": "Woodstock Chimes",
+        "date": "2026-01-07",
+        "outlet": "Gifts & Decorative Accessories",
+        "source_type": "Trade news",
+        "sentiment": "Neutral",
+        "summary": "Evergreen Enterprises acquires Woodstock Chimes; OneCoast to handle U.S. wholesale",
+        "url": "https://www.giftsanddec.com/business-news/evergreen-enterprises-acquires-iconic-outdoor-decor-brand/"
+      },
+      {
+        "id": "m27",
+        "brand": "Woodstock Chimes",
+        "date": "2026-02-10",
+        "outlet": "Richmond BizSense",
+        "source_type": "News",
+        "sentiment": "Mixed",
+        "summary": "Heritage brand \"a wonderful addition\" to Evergreen, but sold by Sullivans \"amid tariff-related pressures\"",
+        "url": "https://richmondbizsense.com/2026/02/10/local-home-and-garden-decor-company-evergreen-acquires-wind-chime-brand/"
       }
     ]
   }
