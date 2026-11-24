@@ -9,4 +9,4 @@ Personal portfolio website, hosted on GitHub Pages.
 | Projects | `projects.html` |
 
 Shared styles live in `style.css` and shared behavior (nav, dark mode, project filters) in `script.js`.
-Put photos and project screenshots in `images/` and the résumé at `resume.pdf` in the root.
+Put photos and project screenshots in `images/`. The résumé download is `resume.pdf` in the root.
