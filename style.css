@@ -273,3 +273,95 @@
 .thumb.stat b { font-family: var(--serif); font-weight: 400; font-size: 2.6rem; line-height: 1; color: var(--accent); }
 .thumb.stat span { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin-top: 8px; }
 .project .client { font-family: var(--mono); font-size: .75rem; color: var(--accent); margin-bottom: 6px; display: block; }
+
+/* ============================================================
+   GAMER THEME — neon palette, game-style headings, HUD touches.
+   Delete this block to go back to the original look.
+   ============================================================ */
+:root {
+  --bg: #f4f2fb;
+  --surface: #ffffff;
+  --text: #17142b;
+  --muted: #5f5b78;
+  --line: #e2ddf3;
+  --accent: #6d4aff;
+  --accent-2: #0ea5c6;
+  --accent-soft: #ece7ff;
+  --glow: 0 0 0 transparent;
+  --serif: "Chakra Petch", "Inter", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0d0c16;
+  --surface: #161425;
+  --text: #ecebf7;
+  --muted: #9b97b8;
+  --line: #262340;
+  --accent: #a78bfa;
+  --accent-2: #22d3ee;
+  --accent-soft: #1f1a3a;
+  --glow: 0 0 24px -6px rgba(167, 139, 250, .55);
+}
+
+/* Headings: game-UI font, gradient highlight instead of italics */
+h1, h2, .next-card h3, .contact h2 { font-weight: 600; letter-spacing: -.01em; }
+h1 em, .page-hero h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.logo span { color: var(--accent-2); }
+
+/* Subtle grid background behind the top of each page */
+.hero, .page-hero { position: relative; }
+.hero::before, .page-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center top;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+          mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+.hero > .wrap, .page-hero > .wrap { position: relative; z-index: 1; }
+
+/* Section labels look like level tags */
+.sec-num {
+  font-weight: 500; letter-spacing: .06em; padding: 2px 8px; border-radius: 4px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.page-hero .eyebrow, .sub-head { letter-spacing: .12em; text-transform: uppercase; }
+.status::before { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+
+/* Cards: HUD-style corner brackets + glow on hover */
+.fact, .skill-card, .next-card, .project { position: relative; }
+.fact::before, .skill-card::before, .next-card::before {
+  content: ""; position: absolute; inset: 8px; pointer-events: none;
+  background:
+    linear-gradient(var(--accent), var(--accent)) top left / 12px 2px,
+    linear-gradient(var(--accent), var(--accent)) top left / 2px 12px,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 12px 2px,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 2px 12px;
+  background-repeat: no-repeat; opacity: .55;
+}
+.next-card:hover, .project:hover, .btn:hover { box-shadow: var(--glow), 0 14px 30px -18px rgba(0,0,0,.35); }
+.btn.primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); border: none; color: #fff; }
+.fact b { color: var(--accent); font-family: var(--serif); }
+
+/* Stat thumbnails on projects read like score screens */
+.thumb.stat { background: linear-gradient(140deg, var(--accent-soft), var(--bg)); }
+.thumb.stat b {
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Monogram as a player card */
+.portrait.monogram {
+  font-weight: 700; border: 1px solid var(--accent);
+  background: radial-gradient(circle at 30% 20%, var(--accent-soft), var(--surface) 70%);
+  box-shadow: var(--glow);
+}
+.filter.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tag { border-radius: 4px; }
+.next-card .sec-num { display: inline-block; }

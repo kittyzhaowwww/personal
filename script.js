@@ -21,7 +21,7 @@ const root = document.documentElement, themeBtn = document.getElementById('theme
 const setTheme = t => { root.dataset.theme = t; if (themeBtn) themeBtn.textContent = t === 'dark' ? '☀' : '☾'; };
 let saved = null;
 try { saved = localStorage.getItem('theme'); } catch (e) {}
-setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+setTheme(saved || 'dark');
 if (themeBtn) themeBtn.addEventListener('click', () => {
   const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
   setTheme(t);
