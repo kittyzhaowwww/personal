@@ -1,12 +1,12 @@
-# communica
-Communica test repository for AI dashbaords
+# Portfolio
 
-## Dashboards
+Personal portfolio website, hosted on GitHub Pages.
 
-| Client | Folder | Live page |
-| --- | --- | --- |
-| Wind River Chimes | [`windriver/`](windriver/) | https://kittyzhaowwww.github.io/communica/windriver/ |
+| Page | File |
+| --- | --- |
+| Home (intro, about, skills) | `index.html` |
+| Experience | `experience.html` |
+| Projects | `projects.html` |
 
-## Portfolio
-
-Personal job-search portfolio site in [`portfolio/`](portfolio/) (Home, Experience, Projects).
+Shared styles live in `style.css` and shared behavior (nav, dark mode, project filters) in `script.js`.
+Put photos and project screenshots in `images/` and the résumé at `resume.pdf` in the root.
