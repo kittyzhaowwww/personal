@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Your Name</title>
+  <meta name="description" content="Selected projects and case studies by Your Name." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAV (same on every page) ===================== -->
+  <nav>
+    <div class="wrap">
+      <a href="index.html" class="logo">Your Name<span>.</span></a>
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <div class="nav-links">
+        <a href="index.html" data-page="index.html">Home</a>
+        <a href="experience.html" data-page="experience.html">Experience</a>
+        <a href="projects.html" data-page="projects.html">Projects</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== PAGE HEADER ===================== -->
+  <header class="page-hero">
+    <div class="wrap reveal">
+      <span class="eyebrow">Selected projects</span>
+      <h1>Things I've <em>built</em>.</h1>
+      <p class="lead">A short line about the kind of work below, e.g. "A mix of client work, side projects and open-source contributions."</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="projects">
+      <div class="wrap">
+        <div class="filters reveal">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="web">Web</button>
+          <button class="filter" data-filter="data">Data</button>
+          <button class="filter" data-filter="design">Design</button>
+        </div>
+        <div class="projects">
+          <!-- Copy one <article> block per project. data-cat must match a filter above. -->
+          <article class="project reveal" data-cat="web">
+            <div class="thumb"><!-- <img src="images/project1.png" alt="" /> -->project-1.png</div>
+            <div class="project-body">
+              <h3>Project Name</h3>
+              <p>What it is, the problem it solves, and your role. Keep it to two sentences.</p>
+              <div class="tags"><span class="tag">React</span><span class="tag">Firebase</span></div>
+              <div class="project-links"><a href="#">Live demo ↗</a><a href="#">GitHub ↗</a></div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="data">
+            <div class="thumb">project-2.png</div>
+            <div class="project-body">
+              <h3>Project Name</h3>
+              <p>A data or analysis project — what question you answered and what you found.</p>
+              <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span></div>
+              <div class="project-links"><a href="#">Write-up ↗</a><a href="#">GitHub ↗</a></div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="design">
+            <div class="thumb">project-3.png</div>
+            <div class="project-body">
+              <h3>Project Name</h3>
+              <p>A design or UX case study — the user problem, your process, the outcome.</p>
+              <div class="tags"><span class="tag">Figma</span><span class="tag">User research</span></div>
+              <div class="project-links"><a href="#">Case study ↗</a></div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="web">
+            <div class="thumb">project-4.png</div>
+            <div class="project-body">
+              <h3>Project Name</h3>
+              <p>A side project or open-source contribution that shows initiative.</p>
+              <div class="tags"><span class="tag">Node.js</span><span class="tag">PostgreSQL</span></div>
+              <div class="project-links"><a href="#">Live demo ↗</a><a href="#">GitHub ↗</a></div>
+            </div>
+          </article>
+        
+      </div>
+    
+      </div>    
+</section>
+
+    <!-- ===================== CONTACT (same on every page) ===================== -->
+<section id="contact" class="contact">
+      <div class="wrap reveal">
+        <span class="sec-num">Contact</span>
+        <h2>Let's work together.</h2>
+        <p>I'm currently looking for [role type] roles. If you think I'd be a good fit, I'd love to hear from you.</p>
+        <div class="btns">
+          <a href="mailto:you@example.com" class="btn primary">you@example.com</a>
+          <a href="resume.pdf" class="btn" download>Résumé (PDF)</a>
+        </div>
+        <div class="socials">
+          <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#" target="_blank" rel="noopener">Blog</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Your Name</span>
+      <span>Built with HTML &amp; CSS · Hosted on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

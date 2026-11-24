@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name, [Your Role]. About, skills, experience and projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAV (same on every page) ===================== -->
+  <nav>
+    <div class="wrap">
+      <a href="index.html" class="logo">Your Name<span>.</span></a>
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <div class="nav-links">
+        <a href="index.html" data-page="index.html">Home</a>
+        <a href="experience.html" data-page="experience.html">Experience</a>
+        <a href="projects.html" data-page="projects.html">Projects</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <div class="status">Open to new opportunities</div>
+        <h1>Hi, I'm Your Name —<br />a <em>[Your Role]</em> who builds things people use.</h1>
+        <p class="lead">
+          One or two sentences about what you do and what you're looking for.
+          E.g. "Frontend engineer with 3 years of experience in React and design systems, looking for a product-focused team."
+        </p>
+        <div class="btns">
+          <a href="projects.html" class="btn primary">See my work →</a>
+          <a href="resume.pdf" class="btn" download>Download résumé</a>
+        </div>
+      </div>
+      <div class="portrait reveal">
+        <!-- Replace with: <img src="images/me.jpg" alt="Photo of Your Name" /> -->
+        your-photo.jpg
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about">
+      <div class="wrap">
+        <div class="sec-head reveal"><span class="sec-num">01</span><h2>About me</h2></div>
+        <div class="about-grid">
+          <div class="reveal">
+            <p>I'm a <strong>[role]</strong> based in <strong>[City]</strong>. Write 2–3 short paragraphs: how you got into the field, what kind of problems you enjoy, and what makes you good at it.</p>
+            <p>Mention something concrete — a result you're proud of, a domain you know well, or how you work with a team.</p>
+            <p>End with what you want next: <strong>the role, team size or industry you're targeting.</strong></p>
+          </div>
+          <div class="facts reveal">
+            <div class="fact"><b>3+</b><span>Years of experience</span></div>
+            <div class="fact"><b>12</b><span>Projects shipped</span></div>
+            <div class="fact"><b>B.S.</b><span>Your Degree, University</span></div>
+            <div class="fact"><b>EN / ES</b><span>Languages</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="sec-head reveal"><span class="sec-num">02</span><h2>Skills &amp; tools</h2></div>
+        <div class="skills">
+          <div class="skill-card reveal">
+            <h3>Languages</h3>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">SQL</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Frameworks</h3>
+            <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Next.js</span><span class="tag">Tailwind</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Tools &amp; practices</h3>
+            <div class="tags"><span class="tag">Git</span><span class="tag">Figma</span><span class="tag">Docker</span><span class="tag">CI/CD</span><span class="tag">Agile</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPLORE MORE ===================== -->
+    <section id="more">
+      <div class="wrap">
+        <div class="sec-head reveal"><span class="sec-num">03</span><h2>Explore more</h2></div>
+        <div class="next-grid">
+          <a href="experience.html" class="next-card reveal">
+            <span class="sec-num">Experience</span>
+            <h3>Where I've worked</h3>
+            <p>Roles, results, and education. A one-line teaser of your current or most recent role.</p>
+            <span class="arrow">View experience →</span>
+          </a>
+          <a href="projects.html" class="next-card reveal">
+            <span class="sec-num">Projects</span>
+            <h3>What I've built</h3>
+            <p>Case studies and side projects. Mention your proudest project in one line.</p>
+            <span class="arrow">View projects →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT (same on every page) ===================== -->
+<section id="contact" class="contact">
+      <div class="wrap reveal">
+        <span class="sec-num">Contact</span>
+        <h2>Let's work together.</h2>
+        <p>I'm currently looking for [role type] roles. If you think I'd be a good fit, I'd love to hear from you.</p>
+        <div class="btns">
+          <a href="mailto:you@example.com" class="btn primary">you@example.com</a>
+          <a href="resume.pdf" class="btn" download>Résumé (PDF)</a>
+        </div>
+        <div class="socials">
+          <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#" target="_blank" rel="noopener">Blog</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Your Name</span>
+      <span>Built with HTML &amp; CSS · Hosted on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
