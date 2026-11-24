@@ -8,5 +8,5 @@ Personal portfolio website, hosted on GitHub Pages.
 | Experience | `experience.html` |
 | Projects | `projects.html` |
 
-Shared styles live in `style.css` and shared behavior (nav, dark mode, project filters) in `script.js`.
+Shared styles live in `style.css` (colors at the top) and the small menu script in `script.js`.
 Put photos and project screenshots in `images/`. The résumé download is `resume.pdf` in the root.
