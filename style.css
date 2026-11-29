@@ -372,3 +372,4 @@ a.project:hover .link { text-decoration: underline; }
   .pcard::before { content: ""; position: absolute; left: -26px; top: 30px; width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px var(--bg); }
 }
 @media (min-width: 821px) { .ptag { min-height: 4.1em; } }
+.page-hero .lead { max-width: none; }
