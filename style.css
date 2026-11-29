@@ -238,3 +238,6 @@ a.project:hover .link { text-decoration: underline; }
 .highlight li::before { content: "▸"; position: absolute; left: 4px; color: var(--accent); }
 .highlight li strong { color: var(--text); }
 @media (max-width: 820px) { .highlight { grid-template-columns: 1fr; gap: 20px; } }
+
+/* Wider intro line on inner pages */
+.page-hero .lead { max-width: 820px; }
