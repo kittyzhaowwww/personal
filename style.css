@@ -308,3 +308,17 @@ a.project:hover .link { text-decoration: underline; }
 .segtable th { background: var(--accent); color: #fff; }
 .segtable tr.pick td { background: #e4dcff; color: var(--text); font-weight: 600; }
 .segtable tr.pick td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
+
+/* Phased action plan */
+.roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 8px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.roadmap .phase { padding: 24px 22px; border-left: 1px solid var(--line); position: relative; }
+.roadmap .phase:first-child { border-left: none; }
+.roadmap .phase::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--accent); }
+.roadmap .phase:nth-child(2)::before { background: #8b74ff; }
+.roadmap .phase:nth-child(3)::before { background: #22d3ee; }
+.roadmap .when { font-family: var(--mono); font-size: .75rem; font-weight: 500; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 6px; }
+.roadmap h3 { font-family: var(--head); font-size: 1.25rem; font-weight: 700; margin: 12px 0 12px; }
+.roadmap ul { list-style: none; display: grid; gap: 10px; }
+.roadmap li { font-size: .93rem; color: var(--muted); padding-left: 22px; position: relative; }
+.roadmap li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+@media (max-width: 820px) { .roadmap { grid-template-columns: 1fr; } .roadmap .phase { border-left: none; border-top: 1px solid var(--line); } .roadmap .phase:first-child { border-top: none; } }
