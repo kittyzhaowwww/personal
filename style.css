@@ -416,3 +416,23 @@ a.project:hover .link { text-decoration: underline; }
 .request .btn { white-space: nowrap; }
 @media (max-width: 820px) { .request { grid-template-columns: 1fr; text-align: left; } }
 .contact .em-text { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Portrait: photo <-> game mode ---------- */
+.portrait.swap { padding: 0; cursor: pointer; display: block; width: 100%; font: inherit; background: #1b1440; border: 2px solid var(--accent); }
+.portrait.swap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .45s ease, transform .6s ease; }
+.portrait.swap .game { opacity: 0; transform: scale(1.04); }
+.portrait.swap:hover .game, .portrait.swap:focus-visible .game, .portrait.swap.on .game { opacity: 1; transform: scale(1); }
+.portrait.swap:hover, .portrait.swap.on { box-shadow: 0 0 0 4px rgba(91,61,245,.15), 0 18px 40px -16px rgba(34,211,238,.55); border-color: #22d3ee; }
+.portrait.swap small {
+  position: absolute; left: 12px; right: auto; bottom: 12px; text-align: left; z-index: 2;
+  font-family: var(--mono); font-size: .75rem; font-weight: 500; color: #fff;
+  background: rgba(20, 18, 42, .72); padding: 5px 10px; border-radius: 999px; backdrop-filter: blur(4px);
+}
+.portrait.swap .hint {
+  position: absolute; top: 12px; right: 12px; z-index: 2; font-family: var(--mono); font-size: .72rem; font-weight: 500;
+  color: #fff; background: var(--accent); padding: 5px 10px; border-radius: 999px; transition: opacity .3s;
+}
+.portrait.swap:hover .hint, .portrait.swap.on .hint { opacity: 0; }
+.portrait.swap .on-tap { display: none; }
+@media (hover: none) { .portrait.swap .on-hover { display: none; } .portrait.swap .on-tap { display: inline; } }
+@media (prefers-reduced-motion: reduce) { .portrait.swap img { transition: none; } }

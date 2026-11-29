@@ -20,3 +20,10 @@ document.querySelectorAll('[data-m]').forEach(el => {
   el.href = 'mailto:' + addr + q;
   if (el.classList.contains('em-text')) el.textContent = addr;
 });
+
+// Portrait: tap (or Enter/Space) toggles game mode
+const swap = document.querySelector('.portrait.swap');
+if (swap) swap.addEventListener('click', () => {
+  const on = swap.classList.toggle('on');
+  swap.setAttribute('aria-pressed', on);
+});
