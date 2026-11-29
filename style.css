@@ -209,3 +209,8 @@ a.project:hover .link { text-decoration: underline; }
   .meta { grid-template-columns: 1fr 1fr; }
   .stats, .gallery { grid-template-columns: 1fr; }
 }
+
+/* Project cards: title in the colored header, stat as the subtitle */
+.project .score h3 { font-family: var(--head); font-size: 1.45rem; font-weight: 700; color: var(--text); line-height: 1.2; margin-bottom: 6px; }
+.project .score span { font-size: .95rem; color: var(--muted); }
+.project .score span b { display: inline; font-family: var(--sans); font-size: 1rem; font-weight: 700; color: var(--accent); }
