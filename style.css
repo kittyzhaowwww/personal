@@ -303,3 +303,8 @@ a.project:hover .link { text-decoration: underline; }
 .persona2 .quote::before { font-family: Georgia, "Times New Roman", serif; font-size: 3.4rem; line-height: .8; }
 .persona2 .tag-top { white-space: nowrap; }
 .rank .r { grid-template-columns: 64px 1fr 26px; }
+
+/* Segment table: solid purple header, lighter purple for the chosen row */
+.segtable th { background: var(--accent); color: #fff; }
+.segtable tr.pick td { background: #e4dcff; color: var(--text); font-weight: 600; }
+.segtable tr.pick td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
