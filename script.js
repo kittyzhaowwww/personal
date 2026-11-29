@@ -4,7 +4,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
 // Underline the current page in the menu
 const here = location.pathname.split('/').pop() || 'index.html';
 document.querySelectorAll('.nav-links a').forEach(a => {
-  if (a.getAttribute('href') === here) a.classList.add('active');
+  const href = a.getAttribute('href');
+  if (href === here || (href === 'projects.html' && here.startsWith('project-'))) a.classList.add('active');
 });
 
 // Phone menu open/close
