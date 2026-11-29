@@ -12,3 +12,11 @@ document.querySelectorAll('.nav-links a').forEach(a => {
 const links = document.querySelector('.nav-links');
 document.querySelector('.menu-btn').addEventListener('click', () => links.classList.toggle('open'));
 links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+// Email links: the address is stored reversed and encoded so spam bots can't read it
+document.querySelectorAll('[data-m]').forEach(el => {
+  const addr = atob(el.dataset.m).split('').reverse().join('');
+  const q = el.dataset.q ? '?' + el.dataset.q.replace(/&amp;/g, '&') : '';
+  el.href = 'mailto:' + addr + q;
+  if (el.classList.contains('em-text')) el.textContent = addr;
+});
