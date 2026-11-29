@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Customer Segmentation & Growth Strategy — Kitty Zhao</title>
-  <meta name="description" content="Clustered 2M customer records, joined them with a 1,500-response survey, and built personas and a communication plan around the highest-potential segment." />
+  <meta name="description" content="Clustered 2M customer records, surveyed 1,412 drivers, and built a growth strategy around the most valuable segment." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%235b3df5'/><text x='32' y='43' font-family='Arial,sans-serif' font-weight='bold' font-size='28' fill='%23ffffff' text-anchor='middle'>KZ</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,75 +32,86 @@
       <a class="back" href="projects.html">← All projects</a><br />
       <span class="eyebrow">Case study 01</span>
       <h1>Customer Segmentation &amp; Growth Strategy</h1>
-      <p class="lead">Finding which customers a national automotive services brand should grow, and how to reach them.</p>
-      <dl class="meta"><div><dt>Client</dt><dd>National automotive services brand</dd></div><div><dt>My role</dt><dd>Graduate marketing consultant</dd></div><div><dt>Timeline</dt><dd>Summer 2023</dd></div><div><dt>Tools</dt><dd>Python, Qualtrics, Excel, Tableau</dd></div></dl>
+      <p class="lead">Finding which customers a national automotive services brand should grow, and how to win them.</p>
+      <dl class="meta"><div><dt>Client</dt><dd>National automotive services brand</dd></div><div><dt>My role</dt><dd>Graduate marketing consultant, team of 3</dd></div><div><dt>Timeline</dt><dd>Summer 2023</dd></div><div><dt>Tools</dt><dd>Python, Qualtrics, Prolific, Excel, Tableau</dd></div></dl>
     </div>
   </header>
 
   <main class="case">
+
     <section>
       <div class="wrap">
-        <div class="stats">
-          <div class="card"><b>2M</b><span>customer records segmented</span></div>
-          <div class="card"><b>1,500</b><span>survey responses analyzed</span></div>
-          <div class="card"><b>$5M</b><span>profit opportunity in the top segment</span></div>
+        <div class="sec-head"><span class="sec-num">01</span><h2>The challenge</h2></div>
+        <p>The brand wanted to grow its customers who pay out of pocket instead of through insurance, a group with a lot of room to grow. But it didn't know <strong>who these customers were, why they paid themselves, or how they chose a repair provider</strong>, so its marketing spoke to everyone the same way.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head"><h2>Highlight</h2></div>
+        <div class="card highlight">
+          <div class="big"><b>$5M</b><span>potential profit identified in the top segment</span></div>
+          <ul><li><strong>2M customer records</strong> segmented into 3 groups with K-prototype clustering in Python.</li><li><strong>1,412-response national survey</strong> on repair decisions, matched to the brand's store footprint.</li><li><strong>One clear target:</strong> the largest segment, with 52.9% of opportunities and the highest profit per job.</li></ul>
         </div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <div class="sec-head"><span class="sec-num">01</span><h2>The challenge</h2></div>
-        <p>The brand had a large customer database but no clear picture of <strong>which customers had the most room to grow</strong>, or what drove their repair decisions. Marketing spoke to everyone the same way.</p>
-      </div>
-    </section>
-
-
-    <section>
-      <div class="wrap">
         <div class="sec-head"><span class="sec-num">02</span><h2>What I did</h2></div>
         <ol class="steps">
-          <li><strong>Segmented the customer base.</strong> Ran K-prototype clustering in Python on 2M records, a method that handles numbers and categories together, and landed on 3 distinct segments.</li>
-          <li><strong>Asked customers why.</strong> Designed a 1,500-response Qualtrics survey on car repair decisions and joined the answers to the segments.</li>
-          <li><strong>Built personas.</strong> Profiled each segment by demographics, vehicle ownership and repair preferences in Excel and Tableau, creating 3 buyer personas.</li>
-          <li><strong>Audited the digital journey.</strong> Reviewed the online funnels and wrote a communication plan covering brand positioning, media mix and creative messaging.</li>
-          <li><strong>Designed for testing.</strong> Created 3 mock-ups of the payment and add-on product pages to A/B test in the online booking flow.</li>
+          <li><strong>Segmented the customer base.</strong> Ran K-prototype clustering, which handles numbers and categories together, on 2M records from 18 months of sales data.</li>
+          <li><strong>Asked drivers why.</strong> Designed a survey on motivations, add-on services and repair choices, and collected 1,412 responses spread like the brand's stores.</li>
+          <li><strong>Profiled the target.</strong> Built a persona for the most valuable segment from demographics, vehicle data and survey answers.</li>
+          <li><strong>Audited the customer journey.</strong> Mapped how drivers find, compare and book a repair, and found the brand mostly won or lost at the comparison stage.</li>
+          <li><strong>Built the strategy.</strong> Turned the findings into messaging, media, website and pricing recommendations for each segment.</li>
         </ol>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <div class="sec-head"><span class="sec-num">03</span><h2>Results</h2></div>
-        <p>The analysis sized a <strong>$5M potential profit opportunity</strong> in the largest segment and gave the team a ready-to-test plan: who to target, what to say to them, and where to improve the booking experience.</p>
+        <div class="sec-head"><span class="sec-num">03</span><h2>The three segments</h2></div>
+        <p>The clusters differ most in what they value first, and one group stands out on size and profit.</p>
+        <div class="table-scroll"><table class="segtable">
+          <tr><th>Segment</th><th>Share of opportunities</th><th>Avg. profit per job</th><th>Share of total profit</th><th>Values most</th></tr>
+          <tr class="pick"><td>Convenience-Oriented ★</td><td>52.9%</td><td>$410</td><td>41.2%</td><td>Ease, then price</td></tr>
+          <tr><td>Cost-Conscious</td><td>29.3%</td><td>$386</td><td>19.4%</td><td>Price, then quality</td></tr>
+          <tr><td>Quality-Driven</td><td>17.8%</td><td>$334</td><td>39.4%</td><td>Quality, then ease</td></tr>
+        </table></div>
+        <p class="demo-note">★ Primary target. Source: 2M records of sales data, Jan 2022 – Jun 2023.</p>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <div class="sec-head"><span class="sec-num">04</span><h2>A look at the work</h2></div>
-        <div class="gallery">
-          <figure>
-            <!-- Replace the div with: <img src="images/projects/your-file.png" alt="The 3 customer segments and how they differ" /> -->
-            <div class="slot">Add image: Segment profiles chart</div>
-            <figcaption>The 3 customer segments and how they differ</figcaption>
-          </figure>
-          <figure>
-            <!-- Replace the div with: <img src="images/projects/your-file.png" alt="One of the 3 buyer personas" /> -->
-            <div class="slot">Add image: Persona one-pager</div>
-            <figcaption>One of the 3 buyer personas</figcaption>
-          </figure>
-          <figure>
-            <!-- Replace the div with: <img src="images/projects/your-file.png" alt="Key survey result joined with segments" /> -->
-            <div class="slot">Add image: Survey findings chart</div>
-            <figcaption>Key survey result joined with segments</figcaption>
-          </figure>
-          <figure>
-            <!-- Replace the div with: <img src="images/projects/your-file.png" alt="A/B test mock-up for the booking flow" /> -->
-            <div class="slot">Add image: Booking page mock-up</div>
-            <figcaption>A/B test mock-up for the booking flow</figcaption>
-          </figure>
+        <div class="sec-head"><span class="sec-num">04</span><h2>Meet the target customer</h2></div>
+        <div class="persona card">
+          <div class="who">
+            <span class="sec-num">Persona</span>
+            <h3>The Convenience-Oriented Advocate</h3>
+            <p class="quote">"I want my car fixed without missing out on anything for the day."</p>
+          </div>
+          <div class="facts-grid">
+            <div><h4>Who</h4><p>18–34, earns $25K–75K, bachelor's degree, lives in urban or suburban areas</p></div>
+            <div><h4>Vehicle</h4><p>Second-hand, 4–6 years old, economy or mid-range</p></div>
+            <div><h4>Goal</h4><p>Find the most convenient repair with the least effort</p></div>
+            <div><h4>Expects</h4><p>A trusted brand, fast repairs, open appointments and a range of options</p></div>
+            <div><h4>Pain points</h4><p>Doesn't dig into service details, won't compare many options, and prefers mobile service</p></div>
+            <div><h4>Lifestyle</h4><p>Fast-paced, on the go, relies on tech</p></div>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">05</span><h2>Key insights</h2></div>
+        <ul class="points">
+          <li><strong>Convenience is the biggest opportunity.</strong> The convenience segment holds over half of all opportunities and earns the most per job. We recommended "fix fast without fuss" messaging and a valet pickup for repairs that must be done in a shop.</li>
+          <li><strong>Customers doubt add-on services.</strong> Survey ratings of add-ons were neutral (about 3.1 out of 5), and drivers would pay about what a $20 add-on costs at retail. We recommended selling the safety and value of the service, not just the product.</li>
+          <li><strong>Local beats national.</strong> More than half of out-of-pocket customers prefer a local specialist. We recommended store-level ads and messaging that present each location as the neighborhood expert.</li>
+        </ul>
       </div>
     </section>
 
