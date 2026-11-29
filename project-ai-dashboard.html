@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI-Powered Online Presence Dashboard — Kitty Zhao</title>
-  <meta name="description" content="A Generative AI workflow and dashboard that flags sentiment shifts and media coverage across search and AI platforms, replacing hours of manual monitoring." />
+  <title>AI-Powered CXM Dashboard — Kitty Zhao</title>
+  <meta name="description" content="A self-updating dashboard that tracks a brand against three competitors across reviews, content, SEO and AI search, including what ChatGPT, Claude and Google AI say about it." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%235b3df5'/><text x='32' y='43' font-family='Arial,sans-serif' font-weight='bold' font-size='28' fill='%23ffffff' text-anchor='middle'>KZ</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,10 +31,9 @@
     <div class="wrap">
       <a class="back" href="projects.html">← All projects</a><br />
       <span class="eyebrow">Case study 04</span>
-      <h1>AI-Powered Online Presence Dashboard</h1>
-      <p class="lead">Using Generative AI to turn hours of manual brand monitoring into one dashboard that flags what matters.</p>
-      <dl class="meta"><div><dt>Organization</dt><dd>Communica (marketing agency)</dd></div><div><dt>My role</dt><dd>Designer &amp; builder</dd></div><div><dt>Timeline</dt><dd>[Add timeframe]</dd></div><div><dt>Tools</dt><dd>Generative AI, [dashboard tool]</dd></div></dl>
-        <p class="todo">Add which AI and dashboard tools you used, how many clients it covers, and which platforms it tracks. Use screenshots with client names and data blurred or replaced with sample data.</p>
+      <h1>AI-Powered CXM Dashboard</h1>
+      <p class="lead">A self-updating competitive intelligence dashboard that tracks a premium consumer brand against three rivals across reviews, content, SEO and AI search, for about $4 a month in new spend.</p>
+      <dl class="meta"><div><dt>Client</dt><dd>Premium home &amp; garden brand (shown as the fictional "Harbor Bell")</dd></div><div><dt>My role</dt><dd>Designer &amp; builder, agency side</dd></div><div><dt>Timeline</dt><dd>Oct – Nov 2026</dd></div><div><dt>Tools</dt><dd>Claude, Semrush API, OpenAI · Anthropic · SerpAPI APIs, GitHub Actions, React</dd></div></dl>
     </div>
   </header>
 
@@ -42,9 +41,9 @@
     <section>
       <div class="wrap">
         <div class="stats">
-          <div class="card"><b>5+ hrs</b><span>of manual review saved weekly</span></div>
-          <div class="card"><b>[X]</b><span>[e.g. clients or brands monitored]</span></div>
-          <div class="card"><b>[X]</b><span>[e.g. sources or platforms tracked]</span></div>
+          <div class="card"><b>5+ hrs</b><span>of manual review saved every week</span></div>
+          <div class="card"><b>30</b><span>AI answers checked every month across ChatGPT, Claude and Google AI</span></div>
+          <div class="card"><b>~$4</b><span>a month in new spend, no new subscriptions</span></div>
         </div>
       </div>
     </section>
@@ -52,51 +51,106 @@
     <section>
       <div class="wrap">
         <div class="sec-head"><span class="sec-num">01</span><h2>The challenge</h2></div>
-        <p>Keeping track of what people, the press and AI assistants say about each client meant <strong>hours of manual checking every week</strong> across search results, news, social and AI platforms, and changes were easy to miss.</p>
+        <p>The account team needed one current view of how the client stood against its competitors. The answers were scattered across review sites, affiliate lists, news, Semrush reports and competitor storefronts. <strong>Checking them by hand took hours a week</strong> and went stale within days.</p>
+        <p>A newer question had no tool at all: when shoppers ask ChatGPT, Claude or Google's AI for the best brands, <strong>does the client come up, and which pages are the AIs reading?</strong></p>
+      </div>
+    </section>
+
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">02</span><h2>What I built</h2></div>
+        <p>A five-tab dashboard where every figure links to the page it came from.</p>
+        <table>
+          <tr><th>Tab</th><th>What it shows</th></tr>
+          <tr><td>Overview</td><td>Share of Voice and Net Sentiment scores, plus a ranked "What to act on" list of five actions by priority</td></tr>
+          <tr><td>Reviews</td><td>Review volume, ratings, and recurring praise and complaints by brand</td></tr>
+          <tr><td>Content &amp; Events</td><td>A searchable mention feed with sentiment and themes, a competitor sales tracker, blog activity and news</td></tr>
+          <tr><td>SEO &amp; GEO</td><td>Organic search, non-branded rankings, Google AI Overview citations, third-party pages scored for search and AI impact, and an AI answer monitor</td></tr>
+          <tr><td>Source vetting</td><td>Every source used or rejected, and why</td></tr>
+        </table>
+        <p class="callout"><strong>The standout feature is the AI answer monitor.</strong> Each month it asks ChatGPT, Claude and Google AI Overviews the same 10 shopper questions with live web search, tags whether each answer names the client, and links every page each AI cited.</p>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <div class="sec-head"><span class="sec-num">02</span><h2>What I did</h2></div>
-        <ol class="steps">
-          <li><strong>Built Generative AI workflows</strong> to gather brand mentions and coverage automatically instead of by hand.</li>
-          <li><strong>Classified the results with AI</strong> by sentiment and topic so trends are easy to spot.</li>
-          <li><strong>Designed the dashboard</strong> to bring search, media and AI-platform visibility into one view, with alerts when sentiment shifts.</li>
-        </ol>
+        <div class="sec-head"><span class="sec-num">03</span><h2>How it runs itself</h2></div>
+        <ul class="points">
+          <li><strong>Weekly:</strong> a Claude scheduled task re-reads reviews, blogs, news, competitor promotions and new third-party mentions, vets each source, re-ranks the action list and republishes.</li>
+          <li><strong>Monthly:</strong> a second task pulls Semrush data and scans 50 buyer searches for pages that mention the brands. A GitHub Actions job runs the AI answer monitor through the OpenAI, Anthropic and SerpAPI APIs.</li>
+          <li><strong>Secure by default:</strong> the client version is encrypted (AES-256) behind a passcode, hidden from crawlers and AI scrapers, and built for phone and tablet.</li>
+        </ul>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <div class="sec-head"><span class="sec-num">03</span><h2>Results</h2></div>
-        <p>The dashboard saves the team <strong>at least 5 hours of manual review every week</strong> and makes it faster to spot and respond to changes in how clients are seen online.</p>
+        <div class="sec-head"><span class="sec-num">04</span><h2>Results &amp; insights</h2></div>
+        <p>The dashboard turned scattered data into <strong>five specific actions</strong> the team could take to the client.</p>
+        <ul class="points">
+          <li><strong>AI credit gap:</strong> answering from memory, ChatGPT mentioned the client's flagship product line in 7 of 10 answers but named the client in only 1. With web search on, the client was named in 26 of 30 answers across the three AIs.</li>
+          <li><strong>What the AIs read:</strong> Claude cited the same three affiliate "best of" lists in 5 to 8 of its 10 answers, so those pages became outreach targets.</li>
+          <li><strong>Publisher gap:</strong> the main competitor scored 79 out of 100 on third-party visibility against the client's 72, driven by national publishers that never name the client.</li>
+          <li><strong>Pricing leak:</strong> a reseller ran the same 10% holiday discount on the client's own products with free shipping from $95, against $149 direct.</li>
+          <li><strong>Misattribution:</strong> one review site credited a client product line to a competitor, which became a direct correction request.</li>
+        </ul>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <div class="sec-head"><span class="sec-num">04</span><h2>A look at the work</h2></div>
+        <div class="sec-head"><span class="sec-num">05</span><h2>Cost</h2></div>
+        <p>About $4 a month in new spend, with no new subscriptions.</p>
+        <table>
+          <tr><th>Item</th><th>Monthly cost</th></tr>
+          <tr><td>AI answer monitor (30 answers with web search)</td><td>About $4.09</td></tr>
+          <tr><td>Hosting and automation (GitHub Pages and Actions)</td><td>$0</td></tr>
+          <tr><td>SEO data (Semrush)</td><td>Existing agency plan</td></tr>
+          <tr><td>Weekly research and updates (Claude)</td><td>Existing Claude plan</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">06</span><h2>Impact &amp; next steps</h2></div>
+        <ul class="points">
+          <li><strong>For the agency:</strong> hours of manual checking replaced by scheduled updates. PR, content and SEO teams work from one view, and the setup is reusable for other clients by swapping brands and search terms.</li>
+          <li><strong>For the client:</strong> prioritized, sourced actions instead of raw data, and a first look at how AI assistants present the brand.</li>
+          <li><strong>Next:</strong> repeated sampling of AI answers for steadier results, location-specific searches, and a template version for a second client pilot.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">07</span><h2>Try the live demo</h2></div>
+        <p>Click through the real dashboard below. Brands, outlets, links and figures are fictional or altered to protect the client.</p>
+        <iframe class="demo-frame" src="demos/cxm-dashboard.html" title="Harbor Bell CXM dashboard demo" loading="lazy"></iframe>
+        <p class="demo-note"><a class="link" href="demos/cxm-dashboard.html" target="_blank" rel="noopener">Open the dashboard full screen →</a></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">08</span><h2>A look at the work</h2></div>
         <div class="gallery">
           <figure>
-            <!-- Replace the div with: <img src="images/projects/your-file.png" alt="The main dashboard view (sample data)" /> -->
-            <div class="slot">Add image: Dashboard overview</div>
-            <figcaption>The main dashboard view (sample data)</figcaption>
+            <img src="images/projects/ai-dashboard/overview.jpg" alt="Overview: Share of Voice and Net Sentiment against three competitors" loading="lazy" />
+            <figcaption>Overview: Share of Voice and Net Sentiment against three competitors</figcaption>
           </figure>
           <figure>
-            <!-- Replace the div with: <img src="images/projects/your-file.png" alt="Sentiment shifts flagged over time" /> -->
-            <div class="slot">Add image: Sentiment trend chart</div>
-            <figcaption>Sentiment shifts flagged over time</figcaption>
+            <img src="images/projects/ai-dashboard/ai-monitor.jpg" alt="AI answer monitor: how often ChatGPT, Claude and Google AI name the brand" loading="lazy" />
+            <figcaption>AI answer monitor: how often ChatGPT, Claude and Google AI name the brand</figcaption>
           </figure>
           <figure>
-            <!-- Replace the div with: <img src="images/projects/your-file.png" alt="Brand mentions across AI platforms" /> -->
-            <div class="slot">Add image: AI platform visibility view</div>
-            <figcaption>Brand mentions across AI platforms</figcaption>
+            <img src="images/projects/ai-dashboard/timeline.jpg" alt="Content &amp; Events: news, launches and promotions by brand" loading="lazy" />
+            <figcaption>Content &amp; Events: news, launches and promotions by brand</figcaption>
           </figure>
           <figure>
-            <!-- Replace the div with: <img src="images/projects/your-file.png" alt="How the AI workflow gathers and tags mentions" /> -->
-            <div class="slot">Add image: Workflow diagram</div>
-            <figcaption>How the AI workflow gathers and tags mentions</figcaption>
+            <img src="images/projects/ai-dashboard/reviews.jpg" alt="Reviews: ratings, volume and recurring themes by brand" loading="lazy" />
+            <figcaption>Reviews: ratings, volume and recurring themes by brand</figcaption>
           </figure>
         </div>
       </div>
