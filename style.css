@@ -442,3 +442,8 @@ a.project:hover .link { text-decoration: underline; }
 .hero .lead { margin-bottom: 14px; }
 .hero .lead-cta { color: var(--text); font-weight: 600; margin-bottom: 28px; }
 .hero h1 { font-size: clamp(2rem, 4vw, 2.9rem); }
+footer .wrap { align-items: center; }
+.foot-right { display: inline-flex; align-items: center; gap: 14px; }
+footer .li { display: inline-grid; place-items: center; width: 30px; height: 30px; color: var(--muted); transition: color .15s, transform .15s; }
+footer .li:hover { color: #0a66c2; transform: translateY(-2px); }
+footer .li svg { width: 22px; height: 22px; }
