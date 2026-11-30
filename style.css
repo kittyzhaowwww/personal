@@ -436,3 +436,6 @@ a.project:hover .link { text-decoration: underline; }
 .portrait.swap .on-tap { display: none; }
 @media (hover: none) { .portrait.swap .on-hover { display: none; } .portrait.swap .on-tap { display: inline; } }
 @media (prefers-reduced-motion: reduce) { .portrait.swap img { transition: none; } }
+
+/* Square portrait, matching the original photo */
+.portrait.swap { aspect-ratio: 1 / 1; }
