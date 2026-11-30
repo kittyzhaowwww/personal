@@ -21,9 +21,19 @@ document.querySelectorAll('[data-m]').forEach(el => {
   if (el.classList.contains('em-text')) el.textContent = addr;
 });
 
-// Portrait: tap (or Enter/Space) toggles game mode
+// Game mode: dark "gamer room" theme for the whole site, remembered between pages
+const root = document.documentElement;
 const swap = document.querySelector('.portrait.swap');
-if (swap) swap.addEventListener('click', () => {
-  const on = swap.classList.toggle('on');
-  swap.setAttribute('aria-pressed', on);
-});
+const modeBtn = document.querySelector('.mode-btn');
+function setMode(on) {
+  root.classList.toggle('game', on);
+  try { localStorage.setItem('mode', on ? 'game' : 'normal'); } catch (e) {}
+  if (swap) { swap.classList.toggle('on', on); swap.setAttribute('aria-pressed', on); }
+  if (modeBtn) {
+    modeBtn.setAttribute('aria-pressed', on);
+    modeBtn.querySelector('.mode-label').textContent = on ? 'Exit game mode' : 'Game mode';
+  }
+}
+setMode(root.classList.contains('game'));
+if (swap) swap.addEventListener('click', () => setMode(!root.classList.contains('game')));
+if (modeBtn) modeBtn.addEventListener('click', () => setMode(!root.classList.contains('game')));
