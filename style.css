@@ -521,3 +521,9 @@ footer .wrap { justify-content: space-between; }
   .extras { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) { .branches { grid-template-columns: 1fr; } .langs { grid-template-columns: 1fr 1fr 1fr; } }
+
+/* Skill tree without the player card: plain 2x2 grid */
+.tree { grid-template-columns: 1fr; }
+.branches::before, .branch::before, .branch::after, .branch:nth-child(odd)::before, .branch:nth-child(odd)::after { content: none !important; }
+@media (max-width: 980px) { .branches { padding-left: 0; } }
+.extras { grid-template-columns: 1fr 1fr; } @media (max-width: 980px) { .extras { grid-template-columns: 1fr; } }
