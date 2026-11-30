@@ -439,3 +439,5 @@ a.project:hover .link { text-decoration: underline; }
 
 /* Square portrait, matching the original photo */
 .portrait.swap { aspect-ratio: 1 / 1; }
+.hero .lead { margin-bottom: 14px; }
+.hero .lead-cta { color: var(--text); font-weight: 600; margin-bottom: 28px; }
