@@ -447,3 +447,9 @@ footer .wrap { align-items: center; }
 footer .li { display: inline-grid; place-items: center; width: 30px; height: 30px; color: var(--muted); transition: color .15s, transform .15s; }
 footer .li:hover { color: #0a66c2; transform: translateY(-2px); }
 footer .li svg { width: 22px; height: 22px; }
+
+/* Contact + footer aligned to the left */
+.contact { text-align: left; }
+.contact p { margin: 0 0 24px; max-width: none; }
+.contact .btns { justify-content: flex-start; }
+footer .wrap { justify-content: flex-start; gap: 10px 28px; }
