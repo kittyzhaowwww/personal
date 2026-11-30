@@ -1,0 +1,4 @@
+# ai.txt — no permission is given to use any content on this site
+# (text, images, code or data) to train or improve AI models.
+User-Agent: *
+Disallow: /
