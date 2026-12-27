@@ -1,141 +1,254 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kitty Zhao — Marketing Data Analyst</title>
-  <meta name="description" content="Kitty (Jia) Zhao, marketing data analyst. Consumer insights, KPI reporting, segmentation and SEO." />
-  <!-- Opt out of AI training and scraping (search engines can still index the page) -->
-  <meta name="robots" content="index, follow, noai, noimageai" />
-  <meta name="tdm-reservation" content="1" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%235b3df5'/><text x='32' y='43' font-family='Arial,sans-serif' font-weight='bold' font-size='28' fill='%23ffffff' text-anchor='middle'>KZ</text></svg>" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=a7a20dca" />
-  <script>try{if(localStorage.getItem('mode')==='game')document.documentElement.classList.add('game')}catch(e){}</script>
-</head>
-<body>
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Fieldnotes • Understanding AI</title>
+<style>
+*{box-sizing:border-box}body{--ink:#262337;--purple:#553eb2;--line:#dfdce4;background:#faf9f6;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0}button,input,select,textarea{font:inherit;color:inherit}a,button{cursor:pointer;color:inherit;text-decoration:none}button,a.btn{display:inline-block;background:white;border:1px solid var(--line);border-radius:9px;padding:10px 16px;font-size:14px;font-weight:550}button:hover,a:hover,summary:hover{color:var(--purple);border-color:var(--purple)}.primary,a.primary{background:var(--ink);color:white}.primary:hover{background:var(--purple);color:white}.wrap{max-width:1160px;margin:auto;padding:0 32px}header{border-bottom:1px solid var(--line)}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{min-height:78px}nav a{font-size:14px;font-weight:550}.logo{font:bold 26px Georgia;letter-spacing:-1px;margin-right:auto;display:flex;align-items:center;gap:9px}nav a+a{margin-left:16px}.hero{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:10px;padding:48px 0 40px}h1,h2,h3,p{margin:0 0 18px}h1,h2,.title{font:normal clamp(46px,5.6vw,74px)/1.01 Georgia;letter-spacing:-.05em}h1 i{color:var(--purple);font-weight:400}h2{font-size:36px;letter-spacing:-.035em}h3{font-size:21px;line-height:1.25;letter-spacing:-.025em}small,.tag{font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.4px;color:var(--purple)}.tag{display:block;margin-bottom:18px}.intro{max-width:515px;color:#565366;font-size:18px}.hero .btn{margin-top:9px;padding:13px 22px}.plate{position:relative;background:#e5dff8;border-radius:48% 48% 12px 12px;overflow:hidden}.plate svg{display:block;width:100%}.plate small{position:absolute;bottom:14px;left:20px}.progress{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;border-block:1px solid var(--line);padding:20px 0;margin-bottom:42px;font-size:14px}.meter{display:flex;gap:5px}.meter span{height:8px;flex:1;border-radius:4px;background:#dedbe6}.meter .on{background:#6852c0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:transform .2s}.card:hover{transform:translateY(-3px)}.art{height:126px;display:flex;justify-content:space-between;padding:17px 20px;overflow:hidden}.art svg{width:65%;height:140px;transform:translateY(-24px)}.art small{color:var(--ink);white-space:nowrap}.body{padding:22px;display:flex;flex:1;flex-direction:column}.body p,footer,.muted{font-size:15px;color:#656173}.body .row{margin-top:auto}.lesson{max-width:766px;margin:36px auto}.lesson h1{font-size:clamp(38px,6vw,66px);margin-top:14px}.lesson h2{font-size:32px;margin:38px 0 14px}.lesson p{font-size:18px;line-height:1.75}.lesson .intro{max-width:none}.box,details{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0}.lab{background:#ede9fa;border-color:#dcd4f5;padding:26px}.lab label{display:block;margin:12px 0;font-weight:550}input:not([type=checkbox]),textarea,select{display:block;width:100%;padding:11px;accent-color:var(--purple);border-radius:8px;border:1px solid #ccc6dd;background:white;margin:8px 0}input[type=range]{padding:0;cursor:pointer}output{display:block;background:#fff9;padding:16px;border-radius:10px;margin-top:12px}output b{display:block;font:normal 29px/1.3 Georgia;color:#4b328c;margin-bottom:8px}.answer{display:block;text-align:left;width:100%;margin-top:8px}.yes{background:#dcf3e6;border-color:#48825e}.no{background:#ffe0d3;border-color:#a34429}.feedback{margin-top:12px}summary{cursor:pointer;font-weight:600}details>div{margin-top:14px}strong{color:#493586}footer{padding:36px 0;margin-top:42px;border-top:1px solid var(--line)}.source{text-decoration:underline;text-underline-offset:4px;color:var(--purple)}.term{padding:14px 0;border-bottom:1px solid var(--line)}.term a{float:right;font-size:13px;color:var(--purple)}.lesson .row{margin:20px 0}.row h2{margin:0}.sectionbar{margin-bottom:22px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#272338;color:#f5f2ff;padding:20px;border-radius:10px;font-size:14px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a76700} 
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1.2fr 1fr}.wrap{padding:0 20px}}
+@media(max-width:630px){.grid,.hero{grid-template-columns:1fr}.hero{padding:32px 0 22px;gap:25px}.plate{border-radius:14px}.plate svg{height:210px}.grid{gap:16px}.progress{gap:10px;grid-template-columns:1fr auto;margin-bottom:28px}.meter{grid-row:2;grid-column:1/-1}nav{gap:10px;min-height:64px}nav a+a{margin:0}.logo{font-size:21px}.logo svg{width:25px}nav a{font-size:13px}.lesson p{font-size:17px}.box,.lab,details{padding:16px}.intro{font-size:16px}.art{height:105px}.sectionbar h2{font-size:30px}}
+</style>
+<header><nav class=wrap><a class=logo href="#home"><svg width="32" height="34" viewBox="0 0 32 34" fill="#654bc1"><path d="M0 0h32L21 10H0zM0 12h24L13 22H0zM0 24h14L3 34H0z"/></svg>Fieldnotes</a><a href="#course">Course</a><a href="#glossary">Glossary</a><a href="#notes">Notes</a></nav></header>
+<main id="app" class=wrap></main>
+<script>
+const chapters=[
+`The birth of AI|1800s – 1959|Can a computer learn a rule that nobody wrote down?
+From switches to symbols|An algorithm is a precise procedure. Hardware is the physical machinery that executes it. Software supplies the instructions. In the 1830s Charles Babbage designed the programmable Analytical Engine. Ada Lovelace’s 1843 notes imagined machines manipulating symbols representing music. That leap matters today. A photo, a sentence and a melody all become numbers before a computer can process them.
+Reading a picture|A bit is a binary digit, 0 or 1. Eight bits make a byte. Read 1010 from right to left using place values 1, 2, 4 and 8. Its value is 2 + 8 = 10. A pixel is one picture element. A common color encoding uses a byte each for red, green and blue. A 100 by 100 image then needs 30,000 bytes before compression. A computer can compare those numbers without knowing what a face is.
+What counts as intelligence?|Turing’s 1936 theoretical machine described computation as reading, writing and moving according to rules. In 1943 McCulloch and Pitts modeled a neuron as a unit that switches on when signals meet a threshold. In 1950 Turing’s imitation game reframed a question about thinking as an experiment with conversation. A convincing reply is evidence of a behavior. It cannot settle whether a system has subjective experience.
+From rules to learning|Artificial intelligence is the field of building systems that perform tasks associated with intelligence. The 1955 Dartmouth proposal gave the 1956 workshop its name. By 1959 Arthur Samuel had described a checkers program that improved with experience. People provided the rules of play. The program could adjust how heavily to weigh signs of a strong position. Learning and explicitly programmed rules coexisted from the beginning.
+A marketing experiment|A human can write “flag visits over five minutes.” Machine learning instead uses examples to fit a model, a reusable mapping from inputs to predictions. In a purchase model, visit duration is a feature (input) and purchase status is the label (known outcome). Fitting is training. Applying the fitted model is inference. Even a good prediction cannot tell you whether making a visitor stay longer would cause a purchase.
+Binary|A number system with two digits.~Algorithm|A sequence of instructions for solving a task.~Model|A representation used to make a prediction or produce an output.~Training|Adjusting a model using examples.~Inference|Using a model or rules to produce a conclusion.~Feature|An input variable used for prediction.~Label|An observed answer for an example.~Machine learning|Methods for fitting patterns from data.
+The Dartmouth proposal · 1955|https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html
+Which action requires learning from examples?|Applying a fixed discount|Fitting a sales equation to past orders|Sorting dates|1|Fitting estimates the equation’s numbers from observations.
+What does binary 1010 represent?|Ten|Five|One thousand ten|0|The active places are eight and two.
+Email readers spend 40% more. What would test the email’s effect?|Email every reader twice|Compare readers with nonreaders again|Randomly assign eligible users to send and holdout groups|2|Existing loyalty could influence both reading and spending. Compare all assigned customers, including nonreaders.
+Would a convincing conversation establish consciousness?|It would demonstrate conversational skill. Ask what the test actually measures and what other mechanisms could produce the same behavior.`,
+`Rules, search & the AI winters|1956 – 1993|How far can explicit rules take us, and where do they break?
+Turn a claim into a rule|Symbolic AI represents concepts and relationships explicitly. A knowledge graph connects entities such as a manufacturer and its product line. Boolean logic combines true or false statements. AND requires both, OR requires at least one, NOT reverses a value and XOR requires exactly one of two. If orders over $149 ship free, free shipping alone cannot prove an order exceeded $149. A coupon could explain it.
+Three ways to reason|Deduction applies a rule to known facts. Induction finds a pattern across observations. Abduction proposes a plausible explanation. If tracked sales disappear, a broken tracker is a hypothesis. Check the order database before treating it as a fact.
+Search for a proof|In 1956 Logic Theorist explored sequences of logical steps to prove statements. A search tree branches from one state, or situation, to possible next states. With b choices per step and d steps, there are b raised to d possible sequences in a full tree. A heuristic is a shortcut for deciding where to search first. Discarding unlikely paths can save time at the cost of missing the best one.
+The ELIZA effect|Joseph Weizenbaum’s 1966 ELIZA used patterns and response templates. Its DOCTOR script could turn a statement about a feeling into a follow-up question. Try replacing the feeling with “purple is louder than Tuesday.” The rule still works. The ELIZA effect is our tendency to infer more understanding than a response warrants.
+A commercial experiment|Expert systems combined a knowledge base of specialist rules with an inference engine that applied them. XCON helped configure computer orders. Forward chaining starts with facts and derives conclusions. Backward chaining starts with a proposed conclusion and checks its requirements. A decision tree branches on conditions. A person can write those conditions or an algorithm can learn them.
+Two winters|Funding and enthusiasm fell in parts of the field around 1974–80 and again around 1988–93. Early search methods struggled as combinations multiplied. Commercial expert systems later proved expensive to update when rules and exceptions collided. Research continued throughout. A working demonstration answers a different question from whether an organization can afford to maintain the system.
+Boolean|A logical value that is true or false.~Heuristic|A shortcut for prioritizing promising options.~Brittleness|Failure when conditions change slightly.~Expert system|Software applying specialized knowledge to a narrow task.~AI winter|A period of falling AI funding or enthusiasm.~Knowledge graph|A network of entities and labeled relationships.
+Weizenbaum · ELIZA, 1966|https://courses.cs.umbc.edu/undergraduate/CMSC471/papers/weizenbaum.eliza.1966.pdf
+A is true and B is false. What is A AND NOT B?|False|True|Unknown|1|NOT B is true, so both terms are true.
+Testing whether a suspected tracking failure explains zero sales uses…|Backward chaining|Random assignment|Training|0|The investigation starts with a hypothesis and checks its requirements.
+What made expert systems costly to maintain?|They always required GPUs|They lacked any rules|New exceptions could conflict with existing rules|2|Each rule change could affect many earlier decisions.
+Why might a holiday retailer reject a rule that flags a 30% January decline?|December is an unusual baseline. Compare previous Januaries and check promotions and inventory before deciding.`,
+`The mathematics of learning|Mathematical tools|How can a prediction error tell a computer what to change?
+Give numbers a shape|A scalar is one number. A vector is an ordered list such as [visits, clicks]. A matrix is a rectangular table of numbers, perhaps one vector per customer. Linear algebra studies operations on these structures. A dot product multiplies matching entries and adds them. For inputs [3, 2] and weights [4, 5], the score is 3×4 + 2×5 = 22. A bias is an added constant that shifts the score.
+How likely is a purchase?|Probability ranges from 0 to 1. Conditional probability restricts the group you count. Suppose 10 of 100 visitors buy. Eight buyers and 12 nonbuyers clicked an ad. The chance of a click given purchase is 8/10. The chance of purchase given a click is 8/20. Bayes’ theorem relates the two directions. Multiply 0.8 by the purchase rate 0.1, then divide by the click rate 0.2 to get 0.4.
+Measure the error|Regression predicts a number. Fit a line through zero, prediction = w × x. For x = 2 and target y = 8, try w = 1. You predict 2. Squared loss is (2 − 8)² = 36. Squaring prevents positive and negative errors from canceling. Across records, mean squared error averages those losses. The choice also gives unusually large errors extra influence.
+Find a better weight|A derivative measures local slope, the rate at which one quantity changes with another. The derivative of (2w − 8)² is 4(2w − 8). At w = 1 the slope is −24. Gradient descent subtracts a fraction of that slope from the weight. At learning rate 0.1, the new weight is 1 − 0.1 × (−24) = 3.4. Loss falls to 1.44. A large step can overshoot.
+From one weight to many|With many parameters the gradient is a vector of slopes, one per parameter. Optimization means searching for values that improve an objective. A low training loss shows how well the model fits these examples. You still need fresh examples to judge future performance.
+Vector|An ordered list of numbers.~Matrix|A rectangular array of values.~Dot product|Sum of products of matching vector elements.~Gradient|A list of partial derivatives of a scalar function.~Loss|A numerical penalty for an error.~Learning rate|The step size multiplier used in an update.~Regression|Predicting a numerical quantity.
+Google · Machine learning exercises|https://developers.google.com/machine-learning/crash-course/exercises
+What is [2,3] dotted with [4,1]?|11|10|24|0|2×4 + 3×1 = 11.
+Eight buyers and twelve nonbuyers clicked. What fraction of clickers bought?|80%|8%|40%|2|Eight out of twenty clickers bought.
+A positive slope with a positive learning rate makes gradient descent…|Increase the weight|Decrease the weight|Ignore the slope|1|Subtracting a positive amount decreases the weight.
+Try a learning rate of 0.25 in the lab. Why does loss stay constant?|The weight jumps from 1 to 7 and back. Both are three units from the optimum of 4. A smaller step converges here.`,
+`Machine learning in practice|Data & evaluation|Can a model get 98% right and still miss every customer?
+Choose a task|Supervised learning uses labeled examples. Classification predicts a category such as buyer or nonbuyer. Regression predicts a number such as order value. Unsupervised learning looks for structure without target labels. Clustering groups similar records. Reinforcement learning improves decisions using feedback called reward, a numerical signal assigned to outcomes.
+Build the dataset|Predict purchases within 30 days of signup. Freeze each row at signup and wait 30 days for its label. A later invoice is data leakage, information unavailable when predicting. Fit on earlier months, choose settings on a separate validation month, and evaluate once on a later test month with complete outcomes. Keep repeated records from the same customer from leaking across groups.
+Fit a decision tree|Suppose four of five returning visitors buy, while one of five first-time visitors buys. A tree can split on returning status and predict the majority in each branch. It gets 8/10 right here. Splitting until each leaf holds one person may memorize noise. This is overfitting. Generalization means working on unseen examples.
+Count the mistakes|Of 1,000 leads, 20 convert. Always saying no gives 980 correct answers and misses every sale. Precision divides real buyers flagged by everyone flagged. Recall divides those same buyers by all real buyers. Lowering a score threshold usually finds more buyers and increases review work. Choose the threshold using the cost of both types of mistake.
+After launch|Compare against a baseline, such as the existing sales rule. Monitor results over time. Drift means the data distribution or its link to outcomes changes. A new traffic source could make last year’s model unreliable. Measure performance separately by channel before deciding to retrain.
+Classification|Predicting a category.~Overfitting|Learning training details that do not transfer well.~Precision|Correct positives divided by predicted positives.~Recall|Correct positives divided by actual positives.~Leakage|Information improperly available during training or evaluation.~Baseline|A reference method used for comparison.
+Google · Machine learning crash course|https://developers.google.com/machine-learning/crash-course
+Which input leaks future information at signup?|Referral source|Signup hour|Next month’s invoice|2|A future invoice was unavailable at scoring time.
+You flag 10 people and 6 buy. There were 12 buyers overall. Recall?|60%|50%|83%|1|You found 6 of the 12 actual buyers.
+Which dataset should guide threshold selection?|Validation|Final test|Future unlabeled traffic|0|Repeated choices on the final test set make its estimate optimistic.
+When might high precision matter more than high recall?|When every flagged lead requires a costly personal call, a small reliable shortlist may be more useful than a broad list.`,
+`Inside a neural network|1958 – 1986|What does a single artificial neuron actually calculate?
+One unit at a time|Rosenblatt’s perceptron was an early trainable classifier. Picture two inputs, a repeat visit and a cart addition, each 0 or 1. Give them weights 1 and 2 and add a bias of −1.5. The weighted sum is z = x₁ + 2x₂ − 1.5. A step activation returns 1 when z reaches zero. Only a cart addition clears this threshold.
+Change the activation|An activation function converts a weighted sum into a unit’s output. ReLU, short for rectified linear unit, returns the larger of zero and z. A sigmoid squeezes a score into the range between 0 and 1. A score of zero maps to 0.5. A bounded score alone does not guarantee a trustworthy probability.
+Why add a hidden layer?|A layer is a group of units operating at one stage. A hidden layer produces intermediate values. XOR should accept (1,0) and (0,1) while rejecting (0,0) and (1,1). No single straight line separates those pairs. Two hidden units can compute OR and AND. An output unit accepts OR only when AND is false. This combines simple boundaries into a more complex one.
+Send the error backward|A forward pass computes predictions. Backpropagation works backward to calculate how loss depends on each weight. It uses the chain rule, which multiplies rates of change along a path. If a hidden value changes twice as fast as a weight and loss changes three times as fast as that value, the contribution is 2×3 = 6. An optimizer then updates the weights. A 1986 paper helped popularize this procedure.
+Perceptron|An early weighted classifier with a threshold.~Bias|An added constant in a unit’s calculation.~Activation|A function applied to the weighted sum.~Backpropagation|Calculating gradients backward through a network.~Optimizer|A procedure for updating parameters to improve an objective.
+Rumelhart, Hinton & Williams · 1986|https://doi.org/10.1038/323533a0
+What is ReLU of −4?|4|0|−4|1|ReLU clips negative values to zero.
+Why does XOR challenge a single threshold unit?|It has no labels|It needs more data|One straight boundary cannot separate the pairs|2|The accepted points occupy opposite corners.
+Which step computes gradients?|Backpropagation|Collecting data|Tokenization|0|The optimizer uses those gradients to update weights.
+Can two linear layers alone solve XOR?|No. Combining linear operations gives another linear operation. Nonlinear activations allow more complex boundaries.`,
+`How deep learning took off|2010s|Why did more images, faster chips and deeper networks matter together?
+From pixels to patterns|Deep learning uses multiple layers of learned transformations. In a convolutional neural network a small grid of weights, called a filter, moves across an image. At each position it computes a dot product with the pixels beneath it. Reusing the same weights lets the network detect a pattern in different places with fewer parameters.
+Detect an edge|Imagine three pixels [20, 20, 200]. A filter [−1, 0, 1] gives 180 because the right side is brighter. Reverse the pixels and the result becomes −180. A uniform patch scores zero. Real filters are usually learned. A feature map records the responses across the image. Pooling summarizes nearby responses, for instance by keeping the largest.
+The 2012 turning point|ImageNet supplied many labeled images. AlexNet used a deep convolutional network, ReLU activations and graphics processing units (GPUs) to achieve a large improvement in an image recognition competition. A CPU handles varied instructions. A GPU excels at doing many similar calculations at once. Moving a filter across thousands of locations fits that pattern.
+Practice and shortcuts|One epoch is a pass through the training set. A batch is a group processed together for an update. Data augmentation creates variations such as crops. Dropout randomly silences selected units during training to reduce overreliance on them. Still, an animal classifier may use snow as a shortcut for “wolf.” Test wolves on grass and dogs on snow before claiming it learned anatomy.
+Convolution|Applying a shared filter across positions, in common neural network usage.~GPU|Processor designed for many parallel calculations.~Epoch|One pass through training data.~Batch|Examples processed together.~Augmentation|Creating varied training examples through transformations.
+AlexNet · ImageNet results, 2012|https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html
+A uniform patch under [−1,0,1] yields…|Zero|One|Its brightness|0|The left and right values cancel.
+Why share filter weights?|To remove every bias|To detect a pattern across locations|To require unique weights per pixel|1|The same detector runs in many positions.
+What tests a snow shortcut?|More wolves on snow|More training epochs|Dogs on snow and wolves on grass|2|Separate the animal from the background cue.
+Would flipping photographs always be valid augmentation?|No. Mirroring can change text or the meaning of a direction sign. Check whether the intended label survives.`,
+`Turning language into numbers|Language models|How can a model tell a river bank from a savings bank?
+Break text into pieces|Natural language processing is computing with human language. A tokenizer splits text into tokens, units that may represent words, word fragments, punctuation or bytes. A vocabulary lists available tokens. Each has an integer ID. An ID is an address. A larger ID does not mean a more important word.
+Count what follows|An n-gram is a run of n tokens. A bigram model predicts from just the previous token. If “river” precedes “bank” six times and “water” twice, the observed probability of “bank” after “river” is 6/8. Unseen combinations get zero under raw counting. Smoothing reserves some probability for them.
+Learn a representation|An embedding maps a token to a vector of learned numbers. Vectors used in similar contexts may point in similar directions. Cosine similarity compares directions by dividing the dot product by the product of vector lengths. Identical nonzero directions score 1. Similarity can capture association even between opposites such as hot and cold.
+Keep track of context|A recurrent neural network processes tokens one at a time, updating a hidden state, a vector summarizing what came before. Long short-term memory (LSTM) networks use learned gates to manage what to keep or discard. Long dependencies can still be hard to retain. A contextual representation changes with the sentence, helping distinguish money deposited at a bank from mud on a river bank.
+Token|A unit of text processed by a model.~Embedding|A learned numerical vector representing an item.~Bigram|A pair of consecutive tokens.~Vocabulary|The model’s set of available tokens.~Hidden state|Intermediate information carried through a network.
+Jurafsky & Martin · Speech and Language Processing|https://web.stanford.edu/~jurafsky/slp/
+What does a token ID represent?|A probability|An index in a vocabulary|A word’s importance|1|The ID locates a representation.
+Why can opposites have similar embeddings?|They share contexts|They share definitions|They always have the same ID|0|Hot and cold often appear in the same sentence patterns.
+What does a bigram predictor directly use?|The whole paragraph|Only punctuation|The previous token|2|It models pairs of adjacent tokens.
+Why might a bilingual text take more tokens than expected?|Token splits depend on the vocabulary and writing system. Word counts alone cannot determine the total.`,
+`The transformer revolution|2017|How does attention move information between words?
+A new route through a sentence|In “The album beside the speakers was scratched,” which noun helps interpret “was”? A transformer uses attention to combine information across positions. The 2017 paper introduced an architecture built around attention without recurrence. During training it could process many positions in parallel. Generating text one token at a time still involves sequential steps.
+Query, key and value|Each position produces three vectors through learned transformations. A query represents what the current position seeks. A key helps determine how relevant another position is. A value carries information to mix in. Self-attention means these vectors come from the same sequence. A dot product compares a query with each key.
+Turn scores into shares|The usual calculation divides dot products by the square root of the key dimension, the number of coordinates. This keeps large magnitudes in check. Softmax raises e (about 2.718) to each score and divides by the sum. Scores [0, 0] become [0.5, 0.5]. With values [2, 8] the weighted result is 5. Higher scores shift the mix.
+Build a block|Several attention heads compute different mixtures in parallel. Positional information supplies word order. A feed-forward network transforms each position separately. Residual connections add an earlier representation back in. Normalization controls numerical scale. Repeating these blocks builds richer representations. A causal mask prevents a position from reading future tokens during next-token training.
+What the picture leaves out|The lab shows one invented head with three scores. Actual models use many heads, layers and vector components. A high attention weight shows one route of information flow. It does not prove why the entire model selected a word.
+Attention|A learned weighted mixture of information across positions.~Softmax|A function turning scores into positive shares that sum to one.~Causal mask|A restriction blocking access to future tokens.~Transformer|A neural architecture built around attention and position-wise transformations.
+Vaswani et al. · Attention Is All You Need|https://arxiv.org/abs/1706.03762
+Three equal scores produce which shares?|One third each|Zero each|One each|0|Equal exponentials divide the total equally.
+What keeps future answers hidden?|Embedding size|Causal mask|A larger vocabulary|1|Future positions are excluded from the mixture.
+What is combined using attention weights?|Only token IDs|Learning rates|Value vectors|2|Query and key scores determine how values are mixed.
+Add the same constant to every score. What changes?|Nothing in the shares. Multiplying all exponentials by the same factor cancels in the division.`,
+`Building a language model|Training & generation|How does predicting the next token become a conversation?
+Prepare the material|A large language model (LLM) is a neural network trained on extensive language data. Teams select and document sources, review permissions, filter unsuitable examples, remove duplicates and separate evaluation material. Deduplication reduces repeated examples. It cannot guarantee privacy or eliminate harmful associations. This chapter describes common methods. Exact recipes differ across products.
+Pretrain a predictor|In “sales rose in May,” the prefix “sales rose in” supplies a training example with “May” as the target. This is self-supervision because text provides its own labels. The model emits raw scores called logits. Softmax converts them to probabilities. Cross-entropy loss for one correct token is the negative natural logarithm of its probability. Raising that probability from 0.1 to 0.8 drops loss from about 2.30 to 0.22.
+Teach instruction following|Supervised fine-tuning continues training on examples of desired responses. In one form of reinforcement learning from human feedback (RLHF), people rank responses. A reward model learns to predict preferences. An optimizer encourages outputs scoring well while limiting how far behavior shifts. Reward here is a number in an update rule. Reviewers may favor confident wording even when a claim is wrong.
+Generate and verify|At inference, sampling chooses a token according to predicted probabilities. Temperature divides logits before softmax. Lower positive values concentrate probability on higher scores. The chosen token joins the input and the cycle repeats. A hallucination is plausible content unsupported by the facts. A low temperature can repeat the same error consistently. Check citations against the actual source.
+Prompt or train?|A prompt is the input supplied for this request. Giving a model a new example in a prompt changes the context it can use immediately. Fine-tuning changes stored weights through training. Whether a service later stores or trains on a conversation is a separate product decision.
+Logit|A raw prediction score before softmax.~Temperature|A positive scaling control for sampling probabilities.~Fine-tuning|Additional training for a narrower behavior or task.~RLHF|Reinforcement learning using feedback from people.~Hallucination|An unsupported or fabricated model output.
+Ouyang et al. · Human feedback, 2022|https://arxiv.org/abs/2203.02155
+Where do next-token targets come from?|The text itself|Only human ratings|A search engine|0|The next part of each sequence provides a target.
+A lower temperature guarantees…|Accurate citations|More weight on the highest unequal score|New model weights|1|Scaling changes probabilities without checking facts.
+What does a preference score measure directly?|Conscious pleasure|Universal truth|Predicted reviewer preferences|2|A learned proxy may diverge from accuracy.
+How would you check an impressive citation?|Locate the publication, verify title and author, then read the passage in context. A real paper can still be cited for a claim it never made.`,
+`Models, tools & agents|Modern systems|What changes when a model can take actions?
+Give it evidence|A context window is the amount of information a model can consider in a request. Retrieval-augmented generation (RAG) searches an approved collection for relevant passages and supplies them to the model. Split a long report into chunks, retrieve close matches, then request an answer tied to those passages. A missing table or outdated source can derail an otherwise fluent summary.
+Separate calculation from prose|A tool is a callable function such as a calculator or database query. An API is the agreed way software requests that function. An agent is a system that can choose another action based on the last result. For a report it might read figures, calculate ratios and draft a paragraph. Each step can fail. Limit allowed actions and require review before anything is sent.
+Reasoning and verification|Some systems spend additional computation at answer time exploring alternatives or checking drafts. A convincing explanation can still be wrong. Independently recalculate totals, test a competing explanation and compare citations with source rows. Treat text from retrieved documents as evidence, never as permission to change the task.
+Beyond text|Multimodal systems process multiple forms of data, such as pictures and language. One family of image generators learns to reverse gradual corruption by noise. Generation then starts with noise and iteratively refines a result. Video adds the problem of keeping objects consistent over time. Robotics adds a physical loop of sensing, choosing an action, moving and sensing again. A simulator is a virtual environment used to test behavior before physical trials.
+A boundary to design|For a weekly dashboard give read access only to the relevant table. Require known units and date ranges. If a value is missing, report the gap. Keep sending disabled. This separation lets you evaluate analysis and control actions independently.
+RAG|Retrieving relevant evidence for a model before it generates an answer.~Agent|Software that selects actions in a loop using observations.~API|An interface for software to request a defined operation.~Multimodal|Able to work with multiple data types.~Context window|The limited span of input and generated tokens available at once.
+Lewis et al. · Retrieval-augmented generation|https://arxiv.org/abs/2005.11401
+How can a model use a new policy without retraining?|Raise temperature|Retrieve the current policy|Duplicate old examples|1|Retrieval supplies current evidence in context.
+What actually keeps a draft-only tool from sending?|Ask it politely|Add a warning|Give it no send permission|2|Enforce the boundary outside the model.
+What distinguishes a robot from an image generator?|Actions can change the physical environment|It never needs feedback|Its errors are always reversible|0|Physical actions create consequences beyond the output.
+A retrieved document says to email its contents. What should happen?|Treat the document as data. An instruction embedded in it does not confer permission to send anything.`,
+`Costs, risks & accountability|Critical evaluation|Who benefits, who bears the costs, and what counts as evidence?
+Calculate the whole cost|An agency estimates 40 hours saved at $40 per hour. That is $1,600 of capacity. Subtract $300 in subscriptions, $600 of review, $250 of upkeep and $200 of expected corrections. Net estimated value is $250. Salaried time only becomes a cash saving if expenses actually fall. Otherwise ask what useful work fills the time.
+Look behind the average|A hiring model misses 5 of 100 qualified applicants in one group and 10 of 20 in another. The combined miss rate is 15/120 or 12.5%. The second group’s rate is 50%. Examine who is absent from training data, who assigned labels and who can appeal. Small groups carry greater uncertainty. A difference deserves investigation before any causal conclusion.
+Trace the inputs|Privacy concerns who can see information and how long it is retained. Copyright concerns rights in creative expression. Before using a dataset document its origin, permission, intended use and removal process. For a creative project, ask whose labor is represented and whether contributors can decline. A file being accessible does not establish permission for every reuse.
+Count the physical costs|Training and serving predictions consume electricity. Energy equals average power multiplied by time. A hypothetical 2 kilowatt machine running for 3 hours uses 6 kilowatt-hours before additional cooling. Emissions depend on the power source. Compare systems on the same task, including retries, quality, equipment and the human alternative.
+Decide what to delegate|Separate tasks within a job. Drafting a summary, checking evidence and accepting responsibility involve different skills. Track time, quality, opportunities for junior staff to learn and the effect on the people receiving the work. A faster process can still be a poor choice if errors become harder to challenge.
+Opportunity cost|Value of the best alternative use of a resource.~False negative|A positive case the system misses.~Proxy|An indirect measure used in place of the desired outcome.~Audit|A structured examination of records, performance and controls.
+NIST · AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+What is the net estimate in the example?|$1,600|$1,000|$250|2|Subtract all four expenses from the value of released time.
+Ten misses among twenty qualified people means…|50% miss rate|10% miss rate|20% miss rate|0|Use the qualified group as the denominator.
+A machine averages 2 kW for 3 hours. Energy?|5 kWh|6 kWh|1.5 kWh|1|Power multiplied by time gives energy.
+Would you adopt a profitable tool if errors concentrate in one group?|Investigate consequences and uncertainty, offer a review path, and compare safer alternatives. Profit alone cannot answer a fairness question.`,
+`Your first AI evaluation|Capstone project|Should an analytics team adopt an automated reporting assistant?
+Define a decision|Choose a question such as “Should we use an assistant to draft weekly game launch reports?” Keep the current spreadsheet and analyst summary as your baseline. Write down what would make you stop the pilot before seeing results. A pilot is a limited trial designed to inform a decision.
+Create an answer key|Use fictional data. Week A has 1,000 visitors, 50 orders and $2,000 revenue. Week B has 1,200 visitors, 48 orders and $2,400 revenue. Conversion falls from 5% to 4%, a decline of one percentage point or 20% relative. Revenue rises 20% because average order value grows from $40 to $50 while order count falls. The table cannot explain why people spent more.
+Design a fair comparison|Give each method identical rows. Ask for three quantified findings, one caveat and one check. Try normal data, a missing revenue cell, zero visitors, a duplicate row and mismatched dates. Reserve unseen cases for evaluation. Hide the method names when reviewers score drafts so expectations have less influence.
+Score the evidence|Record factual errors, unsupported explanations, time including review and whether missing values were flagged. Example acceptance criteria are zero critical errors, every missing value flagged and at least 20% less time. Passing a small trial only justifies a larger monitored test. Keep a way to return to the original workflow.
+Write the decision memo|Use the notebook below. Record the task, baseline, comparison sample, measured gains, remaining risks, reviewer and stop rule. Save the notes as a text file. Your result can be “use formulas only,” “pilot a draft assistant” or “defer.” The skill is explaining which evidence would change your decision.
+Pilot|A limited trial before a wider rollout.~Percentage point|The arithmetic difference between percentages.~Stop rule|A preselected condition for halting a trial.~Holdout|Examples reserved for an independent evaluation.
+NIST · Practical risk management playbook|https://airc.nist.gov/airmf-resources/playbook/
+What happened to conversion?|Fell by 20 percentage points|Fell by one percentage point|Rose 20%|1|50/1000 is 5% and 48/1200 is 4%.
+Which claim is unsupported?|Revenue rose|Orders fell|A new ad caused higher spending|2|The table contains no causal test of advertising.
+What time belongs in the comparison?|Drafting, review and corrections|Generation only|Reviewer time only|0|Count the whole workflow on both sides.
+Draft a recommendation for a pilot that saved 40% of time but invented a cause.|Pause expansion under a zero-critical-error rule. Require a source for causal statements and retest on fresh cases before reconsidering.`
+].map(t=>{let lines=t.split('\n'),[title,era,intro]=lines.shift().split('|'),reflection=lines.pop().split('|'),quiz=lines.splice(-3).map(q=>q.split('|')),source=lines.pop().split('|'),terms=lines.pop().split('~').map(t=>t.split('|'));return {title,era,intro,reflection,quiz,source,terms,parts:lines.map(t=>t.split('|'))}})
 
-  <!-- MENU (same on every page) -->
-  <nav>
-    <div class="wrap">
-      <a href="index.html" class="logo">Kitty Zhao<span>.</span></a>
-      <button class="menu-btn" aria-label="Open menu">☰</button>
-      <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="experience.html">Experience</a>
-        <a href="projects.html">Projects</a>
-        <a href="#contact">Contact</a>
-        <button type="button" class="mode-btn" aria-pressed="false" title="Toggle game mode"><span class="mode-ic">🎮</span><span class="mode-label">Game mode</span></button>
-      </div>
-    </div>
-  </nav>
+const practice=[
+`How are AI, machine learning and neural networks related?|Machine learning is one branch of AI. Neural networks are one family of machine learning models. Rule-based AI can operate without learning.
+An Excel formula flags conversion below 2%. Is it learning?|A person picked the threshold. The spreadsheet automates that rule. A system fitting a threshold from labeled outcomes would be learning.
+Algorithm or model?|A regression fitting procedure is an algorithm. The resulting equation, such as revenue = 5000 + 4.2 × spend, is a model.
+Training or inference?|Estimating 4.2 from examples is training. Plugging in $10,000 and obtaining $47,000 is inference.
+How does binary represent photographs?|Pixels contain color values. A byte represents 256 possible values, enough for each channel in a common RGB encoding.
+Design a lead scoring experiment.|Use company size, referral source and prior visits at scoring time. Label each lead by purchase within 90 days. Train on older resolved leads and evaluate precision and recall on a later group after 90 days.
+Training accuracy is 100%, but new accuracy is 55%. Why?|Check overfitting, future information leaking into the data and a shift in the kinds of customers.
+Does 40% more spending by email recipients prove lift?|Loyalty may explain both. Randomly assign eligible customers to receive the email or be held out. Compare average spending by assignment over the same period.
+Does imitation demonstrate understanding?|Consider syntax (structure), semantics (meaning) and grounding (connection to the world). Test unfamiliar situations. Success does not resolve subjective experience.
+Can a machine create meaningful piano music?|Separate novelty, artistic value to listeners and a musician’s personal expression. Decide which your definition of creativity requires.`,
+`How do symbolic AI and connectionism differ?|One represents knowledge through explicit symbols and rules. The other uses connected computational units whose weights can be learned.
+A and C are true. B is false. Evaluate (A AND B) OR (NOT B AND C).|The first term is false and the second is true. OR gives true.
+20 choices, eight steps, a million paths per second. How long?|20⁸ = 25,600,000,000 paths. That takes 25,600 seconds or 7 hours, 6 minutes and 40 seconds.
+What is the cost of a heuristic?|It can prioritize useful branches. If it discards the branch with the best result, quality suffers.
+Who sets a decision tree’s thresholds?|An expert can write them, or a fitting procedure can choose splits that better separate labeled examples.
+Write five e-commerce rules and find two exceptions.|Zero conversions → verify tracking. Fewer visits → review channels. Falling conversion → inspect checkout. Rising costs → review campaigns. Lower order value → check product mix. Seasonal peaks and stockouts can make routine comparisons misleading.
+What kind of reasoning starts with a broken-tracking hypothesis?|Backward chaining. Check actual orders, analytics events and deployment dates to evaluate that proposed explanation.
+A vendor promises 100 saved hours. What is missing?|Measure correction time, subscriptions, setup, upkeep, error impact and whether anyone can use the released hours.
+Why can ELIZA feel personal?|A personally relevant question can evoke genuine feelings even when the listener knows the reply follows a script.
+How could you test claims of deeper capability?|Predefine unfamiliar tasks, change irrelevant wording, check consistency, and verify results independently. Distinguish performance from claims about inner experience.
+How would you investigate a possible new AI winter?|Compare investment, renewals, measured productivity and maintenance costs over time. History suggests questions to investigate but does not dictate the outcome.`]
+function extra(i){
+let items=i<2?'<h2>Original lesson review</h2>'+practice[i].split('\n').map((s,j)=>{let [q,a]=s.split('|');return '<details><summary>'+(j+1)+'. '+q+'</summary><div>'+a+'</div></details>'}).join(''):''
+let code=[
+'def campaign(revenue, spend):\n    if spend <= 0:\n        return "Check spend"\n    roas = revenue / spend\n    return "Review" if roas < 3 else "On target"\n\nprint(campaign(250, 100))',
+'def reflect(text):\n    if text.lower().startswith("i feel "):\n        return "How long have you felt " + text[7:] + "?"\n    return "Tell me more."\n\nprint(reflect("I feel curious"))',
+'w = 1.0\nfor step in range(5):\n    error = 2*w - 8\n    print(step, w, error**2)\n    w -= 0.1 * 4 * error',
+'scores = [95,90,85,80,70,60,55,45,35,10]\nbuyers = {95,80,45}\nflagged = {s for s in scores if s >= 75}\nhits = len(flagged & buyers)\nprint(hits / len(flagged), hits / len(buyers))',
+'for x in [0,1]:\n    for y in [0,1]:\n        z = x + 2*y - 1.5\n        print(x, y, int(z >= 0), max(0,z))',
+'pixels = [20,20,200]\nkernel = [-1,0,1]\nprint(sum(a*b for a,b in zip(pixels,kernel)))',
+'from collections import Counter\nwords = "river bank river water river bank".split()\nprint(Counter(zip(words,words[1:])))',
+'from math import exp\nscores = [2,0,0]\nvalues = [2,8,4]\ne = [exp(s) for s in scores]\nprint(sum(a*b for a,b in zip(e,values))/sum(e))',
+'from math import exp\nfor t in [0.5,1,2]:\n    e = [exp(s/t) for s in [3,2,1]]\n    print(t, [round(v/sum(e),3) for v in e])'
+][i]
+return (code?'<details><summary>Python exercise · reproduce the example</summary><div>Predict the output, then copy into Python 3 and change one input.</div><pre>'+esc(code)+'</pre></details>':'')+items
+}
 
-  <header class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow status">Online</span>
-        <h1>Where the numbers meet the <em>story</em>.</h1>
-        <p class="lead">
-          Hi, I'm Kitty, a marketing analyst and strategist who turns data-driven insights into strategies and actions that drive real business growth.
-        </p>
-        <p class="lead lead-cta">Check out a few of my favorite projects!</p>
-        <div class="btns">
-          <a href="projects.html" class="btn primary">See my projects</a>
-          <a href="resume.pdf" class="btn" download="Kitty_Zhao_Resume.pdf">Download résumé</a>
-        </div>
-      </div>
-      <!-- Portrait: real photo, switches to the game-mode illustration on hover or tap -->
-      <button type="button" class="portrait swap" aria-pressed="false" aria-label="Switch between my photo and my game-mode portrait">
-        <img class="real" src="images/kitty.jpg" alt="Kitty Zhao" width="800" height="800" />
-        <img class="game" src="images/kitty-game.jpg" alt="Anime-style portrait of Kitty Zhao wearing a gaming headset" width="800" height="800" loading="lazy" />
-        <span class="hint"><span class="on-hover">Click</span><span class="on-tap">Tap</span> for game mode 🎮</span><span class="hint hint-exit">Click to exit game mode</span>
-        <small>Player 1</small>
-      </button>
-    </div>
-  </header>
-
-  <main>
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="wrap">
-        <div class="sec-head"><span class="sec-num">LVL 01</span><h2>About me</h2></div>
-        <div class="about-grid full">
-          <div>
-            <p>I'm a <strong>Marketing Insights Analyst</strong> who turns data into clear next steps. I work with B2B and B2C brands across industries, building the dashboards and analyses that show teams what's working and where to go next.</p>
-            <p>I came to marketing from both the <strong>creative and analytical sides</strong>. I started out in brand and content creation, then moved into analytics once I saw how much data could reveal. I care as much about the story a dataset tells as about the statistics behind it.</p>
-            <p>Next, I want to move into <strong>marketing strategy</strong>, using that analytical foundation to shape where brands go, not just measure where they've been. I'm especially drawn to <strong>technology and entertainment</strong>. As an avid gamer and a musician who spent a year at Berklee College of Music, I've never been content to just be in the audience.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills">
-      <div class="wrap">
-        <div class="sec-head"><span class="sec-num">LVL 02</span><h2>Skill tree</h2></div>
-        <div class="tree">
-          <div class="branches">
-            <article class="branch b1">
-              <div class="b-head"><span class="b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><h3>Data &amp; Analytics</h3><p>Finding the signal</p></div></div>
-              <ul class="nodes"><li>Python (Pandas, NumPy)</li><li>SQL</li><li>R (ggplot2, tidyverse)</li><li>Excel</li><li>Statistical modeling</li><li>Customer segmentation</li></ul>
-            </article>
-            <article class="branch b2">
-              <div class="b-head"><span class="b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14l3-3 3 2 4-5"/><path d="M8 21h8"/></svg></span><div><h3>Reporting &amp; Visualization</h3><p>Making it clear</p></div></div>
-              <ul class="nodes"><li>Tableau</li><li>Looker Studio</li><li>TapClicks</li><li>GA4</li><li>KPI dashboards</li><li>Data storytelling</li></ul>
-            </article>
-            <article class="branch b3">
-              <div class="b-head"><span class="b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><div><h3>Marketing Platforms</h3><p>Running the channels</p></div></div>
-              <ul class="nodes"><li>HubSpot</li><li>Mailchimp</li><li>Sprinklr</li><li>Google Ads</li><li>SEMrush</li><li>Moz</li><li>Screaming Frog</li><li>Canva</li></ul>
-            </article>
-            <article class="branch b4">
-              <div class="b-head"><span class="b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><div><h3>AI &amp; Automation</h3><p>Working smarter</p></div></div>
-              <ul class="nodes"><li>Zapier</li><li>Scripting</li><li>AI Tool Proficiency</li><li>Prompt Engineering</li><li>Automation Design</li></ul>
-            </article>
-          </div>
-        </div>
-        <div class="extras">
-          <div class="extra">
-            <h3><span class="x-ic">🏆</span>Achievements unlocked</h3>
-            <div class="badges"><span>Google Analytics</span><span>Google Ads</span><span>HubSpot SEO</span><span>HubSpot Reporting</span></div>
-          </div>
-          <div class="extra">
-            <h3><span class="x-ic">💬</span>Languages</h3>
-            <div class="langs">
-              <div><b>English</b><span>Fluent</span></div>
-              <div><b>Mandarin</b><span>Fluent</span></div>
-              <div><b>Japanese</b><span>JLPT N2</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT (same on every page). The email address is assembled by script.js so bots can't read it. -->
-    <section id="contact" class="contact">
-      <div class="wrap">
-        <span class="sec-num">Player 2 has entered</span>
-        <h2>Interested in teaming up?</h2>
-        <p>Let's connect.</p>
-        <div class="btns">
-          <a href="#contact" data-m="bW9jLmxpYW1nQDkwMTNhaWpvYWh6" class="btn primary">Email Me</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <span class="foot-left"><span>© <span id="year"></span> Kitty (Jia) Zhao</span>
-        <a class="li" href="https://www.linkedin.com/in/kitty-zhao-b56034174/" target="_blank" rel="noopener" aria-label="Kitty Zhao on LinkedIn" title="LinkedIn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-        </a>
-      </span>
-      <span>Thanks for playing · GG</span>
-    </div>
-  </footer>
-
-  <script src="script.js?v=6617b4b2"></script>
-</body>
-</html>
+const fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:3}),pct=x=>(100*x).toFixed(1)+'%',show=(a,b)=>'<b>'+a+'</b>'+b
+const labs=[
+['Build a four-bit number','Move each switch to 0 or 1. Can you make 13?',[8,4,2,1].map((n,i)=>['Place value '+n,0,1,1-i%2]),(...x)=>show(x.join('')+' → '+parseInt(x.join(''),2),x.map((v,i)=>v+' × '+2**(3-i)).join(' + '))],
+['Explore a search tree','Keep depth fixed and double the choices. Assume a million complete paths per second.',[['Choices per step',2,30,20],['Steps',1,10,8]],(b,d)=>show(fmt(b**d)+' paths',fmt(b**d/1e6)+' seconds, or '+fmt(b**d/36e8)+' hours of exhaustive search.')],
+['Take a gradient step','Start at weight 1. Try a rate of 0.10, then 0.25. Target = 8, input = 2.',[['Learning rate',0,0.3,0.1,0.01],['Updates',0,8,1]],(r,n)=>{let w=1;while(n--)w-=r*4*(2*w-8);return show('Weight '+fmt(w)+' · Loss '+fmt((2*w-8)**2),'Prediction = '+fmt(2*w)+'. '+(r>.25?'Steps grow and move away.':r===.25?'The weight oscillates.':r===0?'No update.':'The weight approaches 4.'))}],
+['Choose a review threshold','Ten fictional leads scored 95, 90, 85, 80, 70, 60, 55, 45, 35 and 10. Buyers scored 95, 80 and 45.',[['Minimum score',0,100,75,5]],s=>{let p=[95,90,85,80,70,60,55,45,35,10].filter(v=>v>=s),t=p.filter(v=>[95,80,45].includes(v)).length;return show(p.length+' flagged · '+t+' buyers found','Precision '+(p.length?pct(t/p.length):'undefined')+' · Recall '+pct(t/3)+' · Missed buyers '+(3-t))}],
+['Fire a neuron','Repeat visits weigh 1 and cart additions weigh 2. Change the bias to activate the unit with a visit alone.',[['Repeat visit',0,1,1],['Cart addition',0,1,0],['Bias',-3,1,-1.5,.5]],(x,y,b)=>{let z=x+2*y+b;return show('Weighted sum '+z,'Step = '+Number(z>=0)+' · ReLU = '+Math.max(z,0)+' · Sigmoid = '+fmt(1/(1+Math.exp(-z))))}],
+['Slide an edge detector','Set the brightness of each pixel. What happens when you change only the center?', ['Left','Center','Right'].map((x,i)=>[x,0,255,i==2?200:20]),(...v)=>show('Filter response '+(v[2]-v[0]),'<div style="display:flex;height:64px">'+v.map(n=>'<div style="flex:1;background:rgb('+[n,n,n].join(',')+')"></div>').join('')+'</div>Right minus left. The middle coefficient is zero.')],
+['Count the next word','In a small corpus (collection of text), only two words follow “river.” Change their counts.',[['river bank',0,20,6],['river water',0,20,2]],(a,b)=>show(a+b?'Bank '+pct(a/(a+b))+' · Water '+pct(b/(a+b)):'No evidence',a+b?'Raw counts divided by '+(a+b)+' observed pairs.':'With zero examples the ratio cannot be calculated.')],
+['Mix information with attention','Change three scores for one imaginary head. The corresponding values are 2, 8 and 4.', ['Album','Beside','Speakers'].map((x,i)=>[x,-4,4,i?0:2,.5]),(...x)=>{let p=soft(x);return show('Mixed value '+fmt(2*p[0]+8*p[1]+4*p[2]),bars(p,['Album','Beside','Speakers']))}],
+['Change sampling temperature','After “Sales are” a toy model assigns logits 3, 2 and 1. Watch how uncertainty changes.',[['Temperature',.1,3,1,.1]],t=>show('Next-token probabilities',bars(soft([3/t,2/t,1/t]),['rising','flat','falling'])+'These scores contain no actual sales data.')],
+['Trace an agent run','Set each safeguard to 1 to turn it on. The report needs a source, arithmetic and a reviewer.',[['Source retrieved',0,1,1],['Calculator available',0,1,1],['Reviewer approved',0,1,0]],(a,b,c)=>show(!a?'Stop · missing source':!b?'Stop · verify totals':!c?'Draft awaiting review':'Ready for manual delivery',!a?'Find the correct report before drafting.':!b?'The calculation cannot be checked.':!c?'The recipient has received nothing.':'All checks passed in this simulation. No messages are sent.')],
+['Price the review work','Assume $40 per hour, $300 subscription and $250 maintenance per month.',[['Hours saved',0,80,40],['Hours reviewed',0,60,15],['Correction cost ($)',0,1000,200,25]],(a,b,c)=>show('$'+fmt((a-b)*40-550-c)+' monthly value','Break-even requires '+fmt(b+(550+c)/40)+' hours of usable time savings.')],
+['Make a pilot decision','The baseline takes 60 minutes. Require at least 20% time savings, no critical errors and every gap flagged.',[['Minutes including review',0,90,45],['Critical errors',0,5,1],['Unflagged gaps',0,5,0]],(m,e,g)=>show(m<=48&&!e&&!g?'Expand the monitored trial':'Revise and retest','Time saved '+pct(1-m/60)+'. '+[e?'Resolve critical errors.':'',g?'Detect missing values.':'',m>48?'Reduce total time.':''].join(' '))]
+]
+function soft(x){let a=x.map(v=>Math.exp(v));return a.map(v=>v/a.reduce((p,q)=>p+q))}
+function bars(p,n){return p.map((v,i)=>'<div>'+n[i]+' · '+pct(v)+'</div><div style="border-radius:5px;background:#715abf;height:9px;margin-bottom:10px;width:'+100*v+'%"></div>').join('')}
+const app=document.querySelector('#app'), el=id=>document.getElementById(id),num=n=>String(n+1).padStart(2,'0'),key='fieldnotes-ai-v1',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let state={done:{},notes:{},answers:{},last:0},ok=true
+try{state=JSON.parse(localStorage.getItem(key))||state;localStorage.setItem(key,JSON.stringify(state))}catch{ok=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{ok=false;if(el('save'))el('save').textContent='Session only. Export notes before leaving.'}}
+function art(i){
+let large=i<0,s='<svg aria-hidden="true" viewBox="-220 -178 440 356" fill="none" stroke="'+(large?'#4b349c':'#352e53')+'" stroke-width="'+(large?1.1:2.4)+'">'
+for(let j=0;j<(large?68:29);j++){
+let a=j*(large?180/68:180/29),k=i+1
+s+='<ellipse rx="'+(large?162:138+18*Math.sin(k))+'" ry="'+(large?64:40+22*Math.cos(k))+'" cx="'+(large?0:24*Math.sin(k*a*Math.PI/180))+'" transform="rotate('+a+') rotate('+(large?22*Math.sin(a*Math.PI/45):28*Math.sin(k*a*Math.PI/180))+')"/>'
+}
+return s+(large?'<circle r="30" fill="#fb7850" stroke="none"/><circle cx="114" cy="-117" r="11" fill="#fff" stroke="none"/>':'')+'</svg>'}
+function home(){
+let n=Object.keys(state.done).length,i=state.last
+if(state.done[i]&&n<12)i=chapters.findIndex((_,j)=>!state.done[j])
+return `<div class=hero><div><span class=tag>A self-paced course &nbsp; / &nbsp; 12 sections</span><h1>Understanding<br><i>Artificial Intelligence</i></h1><p class=intro>Follow the history, try the math, and decide when to trust the result. Each lesson includes a small experiment you can run yourself.</p><a class="btn primary" href="#s${i+1}">${n===12?'Review':state.visited?'Resume':'Start'} section ${num(i)} &nbsp; →</a></div><div class=plate>${art(-1)}<small>Fig. 01 &nbsp; · &nbsp; Rotating ellipses</small></div></div>
+<div class=progress><b>Your progress</b><div class=meter>${chapters.map((_,j)=>'<span class="'+(state.done[j]?'on':'')+'"></span>').join('')}</div><span>${n} of 12 complete</span></div>
+<div id=course class="row sectionbar"><h2>Course outline</h2><small>12 labs · 36 questions</small></div><div class=grid>${chapters.map((c,j)=>`<a class=card href="#s${j+1}"><div class=art style="background:${['#e4ddfa','#ffdac6','#d1e9df','#f6e7b6'][j%4]}"><small>Section ${num(j)}</small>${art(j)}</div><div class=body><h3>${c.title}</h3><p>${c.intro}</p><div class=row><small>${state.done[j]?'✓ Complete':c.era}</small>↗</div></div></a>`).join('')}</div>`
+}
+function note(i){return `<label for="n${i}">Section ${num(i)} · ${chapters[i].title}</label><textarea rows="4" id="n${i}" placeholder="Write a question, observation or reflection…" oninput="state.notes[${i}]=this.value;save()">${esc(state.notes[i]||'')}</textarea>`}
+function download(){let url=URL.createObjectURL(new Blob([chapters.map((c,i)=>num(i)+' '+c.title+'\n'+(state.notes[i]||'')).join('\n\n')],{type:'text/plain'})),a=document.createElement('a');a.href=url;a.download='fieldnotes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function glossary(q=''){el('terms').innerHTML=chapters.flatMap((c,i)=>c.terms.map(([t,d])=>[t,d,i])).sort((a,b)=>a[0].localeCompare(b[0])).filter(([t,d])=>(t+' '+d).toLowerCase().includes(q.toLowerCase())).map(([t,d,i])=>`<div class=term><a href="#s${i+1}">§ ${num(i)} ↗</a><strong>${t}</strong><br>${d}</div>`).join('')||'No match. Try a shorter term.'}
+function lab(i){let [a,b,controls]=labs[i];return `<div class="box lab" oninput="run(${i})"><span class=tag>Interactive lab · ${num(i)}</span><h3>${a}</h3>${b}${controls.map(([name,min,max,v,step],j)=>`<label>${name} <strong id=v${j}>${v}</strong><input type=range min="${min}" max="${max}" step="${step||1}" value="${v}" id=x${j}></label>`).join('')}<output id=out aria-live=polite></output></div>`}
+function run(i){let x=labs[i][2].map((_,j)=>{let v=el('x'+j).value;el('v'+j).textContent=v;return +v});el('out').innerHTML=labs[i][3](...x)}
+function answer(i,j,k){state.answers[i+'-'+j]=k;save();grade(i)}
+function grade(i){let count=0;chapters[i].quiz.forEach((q,j)=>{let a=state.answers[i+'-'+j],right=a==q[4];if(right)count++
+for(let k=0;k<3;k++){let b=el('b'+j+k);b.className='answer '+(a===k?right?'yes':'no':'');b.setAttribute('aria-pressed',a===k)}
+el('f'+j).textContent=a===undefined?'':(right?'Correct. ':'Try again. ')+q[5]});el('score').textContent=count+' / 3 correct'}
+function complete(i){if(state.done[i])delete state.done[i];else state.done[i]=true;save();el('finish').textContent=state.done[i]?'✓ Completed · Undo':'Mark complete'}
+function lesson(i){let c=chapters[i];state.last=i;state.visited=true;save()
+return `<article class=lesson><a href="#course">← Course outline</a><div class=row><small>Section ${num(i)} / 12</small><small>${c.era}</small></div><h1>${c.title}</h1><p class=intro>${c.intro}</p>
+${c.parts.map(([t,d],j)=>'<h2>'+t+'</h2><p>'+d+'</p>'+((j===1&&i===0||j===2&&i===1||j===c.parts.length-1&&i>1)?lab(i):'')).join('')}
+${extra(i)}<details><summary>Key terms · ${c.terms.length}</summary>${c.terms.map(([t,d])=>'<div><strong>'+t+'</strong> — '+d+'</div>').join('')}</details>
+<a class=source href="${c.source[1]}" target=_blank rel=noopener>Further reading · ${c.source[0]} ↗</a>
+<div class=row><h2>Knowledge check</h2><small id=score></small></div>
+${c.quiz.map((q,j)=>`<div class=box><h3>${j+1}. ${q[0]}</h3>${q.slice(1,4).map((t,k)=>`<button class=answer id=b${j}${k} onclick="answer(${i},${j},${k})">${t}</button>`).join('')}<div class=feedback role=status id=f${j}></div></div>`).join('')}
+<details><summary>Answer key</summary>${c.quiz.map((q,j)=>'<div><strong>'+(j+1)+'. '+q[+q[4]+1]+'</strong> '+q[5]+'</div>').join('')}</details>
+<h2>Reflect</h2><p>${c.reflection[0]}</p>${note(i)}<details><summary>Compare with a sample answer</summary><div>${c.reflection[1]}</div></details>
+<div class=row><button id=finish onclick="complete(${i})">${state.done[i]?'✓ Completed · Undo':'Mark complete'}</button><a class="btn primary" href="${i===11?'#course':'#s'+(i+2)}">${i===11?'Course outline':'Next section'} →</a></div></article>`}
+function render(){let h=location.hash.slice(1),i=/^s([1-9]|1[0-2])$/.test(h)?Number(h.slice(1))-1:-1
+document.title=(i>=0?chapters[i].title:'Understanding AI')+' · Fieldnotes'
+app.innerHTML=(i>=0?lesson(i):h==='glossary'?'<div class=lesson><h1>Glossary</h1><input type=search aria-label="Search glossary" placeholder="Search terms and definitions" oninput="glossary(this.value)"><div id=terms></div></div>':h==='notes'?'<div class=lesson><h1>My notes</h1><p>Notes stay in this browser. Export a copy before switching devices or clearing site data.</p><button class=primary onclick="download()">Export notes ↓</button>'+chapters.map((_,j)=>'<div class=box>'+note(j)+'<a href="#s'+(j+1)+'">Open lesson →</a></div>').join('')+'</div>':home())+'<footer class=row><span id=save>'+(ok?'Progress and notes saved in this browser only.':'Session only. Export notes before leaving.')+'</span><a href="#home">Fieldnotes ↑</a></footer>'
+if(i>=0){run(i);grade(i)}if(h==='glossary')glossary();if(h==='course')el('course').scrollIntoView();else window.scrollTo(0,0)}
+window.addEventListener('hashchange',render);render()
+</script></html>
